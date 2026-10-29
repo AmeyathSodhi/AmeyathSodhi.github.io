@@ -1,34 +1,16 @@
 ---
-title: "My Name"       # the title of the index page
+title: "Ameyath Sodhi"
 about:
-  # template types
-  #template: jolla
   template: trestles
-  #template: broadside
-  # image details
-  image: files/profile-pic.jpg
-  image-width: 20em            # to adjust size
-  image-shape: round           # to make round
-  
-  links:
-    # add others
-    - icon: linkedin
-      href: https://www.linkedin.com/school/claremont-mckenna-college/posts/?feedView=all
-    - icon: twitter-x
-      href: https://x.com/CMCnews
+  image: files/profile.png
+  image-width: 20em
+  image-shape: round
 
+  links:
+    - icon: linkedin
+      href: https://www.linkedin.com/in/ameyath-sodhi/
 ---
 
-I am a ... blah blah
+I'm a senior at Claremont McKenna College studying Economics and Data Science, with an interest in growth equity.
 
-## Education
-
-Institution | City, State
-B.A in Degree | start - finish
-
-## Experience
-
-Organization A | Title | start - finish
-
-Organization b | Title | start - finish
-
+[Download my resume](files/resume.pdf)
