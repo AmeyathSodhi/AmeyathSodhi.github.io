@@ -1,115 +1,55 @@
 ---
-title: "This is the pages/project/index page title"
+title: "Who Emits, and From What?"
+subtitle: "How the composition of global greenhouse gas emissions has changed since 1990"
 ---
 
-This is a Quarto website.
-
-## This is a header
-
-With content ... 
-
-### And a sub-header 
-
-And more content ... 
-
-### And a code block 
-
-```{r, loading-libraries-and-functions}
+```{r, setup}
 #| message: false
 #| warning: false
 #| include: false
 
 # libraries
 library(here)
-library(ggplot2) 
-library(dplyr) 
-source(here::here("pages", "project", "src", "functions", "save_plot_as_png.R"))
+
+knitr::opts_knit$set(root.dir = here())
 ```
 
-
-```{r, getting-data}
+```{r, make-part1-figures}
 #| message: false
 #| warning: false
 #| include: false
 
-# call script to read clean/wrangle and write data for later use 
-source(here::here("pages", "project", "src", "data", "data_cleaning.R"))
-
-# read data
-mtcars <- readRDS(here::here("pages", "project", "data", "mtcars.Rds"))
+# Build the Part 1 figures from the saved, cleaned data and save them as .png
+# files to pages/project/figs/. The data are downloaded and cleaned separately by
+# pages/project/src/data/01_get_wdi.R and 02_clean_wdi.R (run those first),
+# so rendering this page does not call the World Bank API.
+source(here("pages", "project", "src", "04_part1_regions.R"))
 ```
 
-```{r, plot-mpg-by-hp}
-#| echo: false
-#| message: false
-#| warning: false
+## Introduction
 
-# create plot
-# recommendation: always save plots as png so that you have an easily accessible
-# plot file available for other purpose (slide, sharing, etc.); extracting plots
-# from a webpage manually is more difficult 
-# then embed the png into the webpage 
+[WRITE: intro]
 
-p <- 
-  mtcars |>
-  ggplot(mapping = aes(x = hp, y = mpg)) +
-  geom_point()
-```
+## Where emissions come from
 
-```{r, saveplot-mpg}
-#| message: false
-#| warning: false
-#| include: false
+![](/pages/project/figs/fig01_region_area.png){width=100% fig-alt="Stacked area chart of global greenhouse gas emissions by region, 1990 to 2024."}
 
-# save the plot as a .png file using the save_plot_as_png()
-save_plot_as_png(
-  plot = p,
-  file_name = "mpg-by-hp.png"
-)
-```
+Figure 1: Global greenhouse gas emissions by region, 1990–2024
 
-## Plot Header
+Figure 1 shows annual global greenhouse gas emissions (Gt CO₂e), with seven regional layers stacked to make up the world total. Total emissions rose from 31.4 Gt in 1990 to 51.5 Gt in 2024. There were brief dips after the 2009 financial crisis and during COVID-19 in 2020. East Asia & Pacific drove most of the growth, roughly tripling from 7 Gt to 21 Gt. North America and Europe & Central Asia stayed flat or declined, while South Asia, the Middle East, Africa and Latin America all grew steadily.
 
-![Caption Text](/pages/project/figs/mpg-by-hp.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+![](/pages/project/figs/fig02_region_share_bar.png){width=100% fig-alt="Stacked bar chart of each region's share of world emissions in 1990, 2005, and 2024."}
 
+[WRITE: description of graph 2]
 
-## Plot Explanation
+![](/pages/project/figs/fig03_region_share_dumbbell.png){width=100% fig-alt="Dumbbell chart of the change in each region's share of world emissions from 1990 to 2024."}
 
-Blah, blah, blah ...
+[WRITE: description of graph 3]
 
+## Data source
 
-```{r, plot-mpg-by-wt-for-cyl}
-#| echo: false
-#| message: false
-#| warning: false
+Data: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. This site is not affiliated with or endorsed by the World Bank.
 
-# create plot for subset
-p <- 
-  mtcars |>
-  # get only 6 cylinder cars
-  filter(cyl %in% 4:6) |>
-  ggplot(mapping = aes(x = wt, y = mpg)) +
-  geom_point()
-```
+Code: `pages/project/src/data/01_get_wdi.R`, `pages/project/src/data/02_clean_wdi.R`, `pages/project/src/04_part1_regions.R`.
 
-<!-- SAVE PLOT AS PNG -->
-
-```{r, saveplot-cyl-subset}
-#| message: false
-#| warning: false
-#| include: false
-
-# save the plot as a .png file using the save_plot_as_png()
-save_plot_as_png(
-  plot = p,
-  file_name = "mpg-by-wt-for-cyl.png"
-)
-```
-
-## Plot Header
-
-![Caption Text](/pages/project/figs/mpg-by-wt-for-cyl.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
-
-## Plot Explanation
-
-Blah, blah, blah ...
+*This page is a work in progress.*

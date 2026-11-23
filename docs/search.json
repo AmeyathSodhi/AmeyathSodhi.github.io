@@ -58,43 +58,29 @@
   {
     "objectID": "pages/project/index.html",
     "href": "pages/project/index.html",
-    "title": "This is the pages/project/index page title",
+    "title": "Who Emits, and From What?",
     "section": "",
-    "text": "This is a Quarto website. This pages/project/index.qmd file could very well contain all of your plots and your entire data story if your goal is present such a story linearly. If so, you can remove teh content needed for the pages/page01.qmd file and adjust your _quarto.yml file to remove the Drop down tab from the navbar (left). If your story is linear, just be careful to arrange your headers, plots, and written content in the order they should appear."
+    "text": "[WRITE: intro]"
   },
   {
-    "objectID": "pages/project/index.html#this-is-a-header",
-    "href": "pages/project/index.html#this-is-a-header",
-    "title": "This is the pages/project/index page title",
-    "section": "This is a header",
-    "text": "This is a header\nWith content …\n\nAnd a sub-header\nAnd more content …\n\n\nAnd a code block"
+    "objectID": "pages/project/index.html#introduction",
+    "href": "pages/project/index.html#introduction",
+    "title": "Who Emits, and From What?",
+    "section": "",
+    "text": "[WRITE: intro]"
   },
   {
-    "objectID": "pages/project/index.html#plot-header",
-    "href": "pages/project/index.html#plot-header",
-    "title": "This is the pages/project/index page title",
-    "section": "Plot Header",
-    "text": "Plot Header\n\n\n\nCaption Text"
+    "objectID": "pages/project/index.html#where-emissions-come-from",
+    "href": "pages/project/index.html#where-emissions-come-from",
+    "title": "Who Emits, and From What?",
+    "section": "Where emissions come from",
+    "text": "Where emissions come from\n\nFigure 1: Global greenhouse gas emissions by region, 1990–2024\nFigure 1 shows annual global greenhouse gas emissions (Gt CO₂e), with seven regional layers stacked to make up the world total. Total emissions rose from 31.4 Gt in 1990 to 51.5 Gt in 2024. There were brief dips after the 2009 financial crisis and during COVID-19 in 2020. East Asia & Pacific drove most of the growth, roughly tripling from 7 Gt to 21 Gt. North America and Europe & Central Asia stayed flat or declined, while South Asia, the Middle East, Africa and Latin America all grew steadily.\n\n[WRITE: description of graph 2]\n\n[WRITE: description of graph 3]"
   },
   {
-    "objectID": "pages/project/index.html#plot-explanation",
-    "href": "pages/project/index.html#plot-explanation",
-    "title": "This is the pages/project/index page title",
-    "section": "Plot Explanation",
-    "text": "Plot Explanation\nBlah, blah, blah …"
-  },
-  {
-    "objectID": "pages/project/index.html#plot-header-1",
-    "href": "pages/project/index.html#plot-header-1",
-    "title": "This is the pages/project/index page title",
-    "section": "Plot Header",
-    "text": "Plot Header\n\n\n\nCaption Text"
-  },
-  {
-    "objectID": "pages/project/index.html#plot-explanation-1",
-    "href": "pages/project/index.html#plot-explanation-1",
-    "title": "This is the pages/project/index page title",
-    "section": "Plot Explanation",
-    "text": "Plot Explanation\nBlah, blah, blah …"
+    "objectID": "pages/project/index.html#data-source",
+    "href": "pages/project/index.html#data-source",
+    "title": "Who Emits, and From What?",
+    "section": "Data source",
+    "text": "Data source\nData: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. This site is not affiliated with or endorsed by the World Bank.\nCode: pages/project/src/data/01_get_wdi.R, pages/project/src/data/02_clean_wdi.R, pages/project/src/04_part1_regions.R.\nThis page is a work in progress."
   }
 ]

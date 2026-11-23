@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>This is the pages/project/index page title</title>
+<title>Who Emits, and From What?</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -153,7 +153,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">This is the pages/project/index page title</h1>
+<h1 class="title">Who Emits, and From What?</h1>
+<p class="subtitle lead">How the composition of global greenhouse gas emissions has changed since 1990</p>
 </div>
 
 
@@ -170,44 +171,25 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This is a Quarto website. This pages/project/index.qmd file could very well contain all of your plots and your entire data story if your goal is present such a story linearly. If so, you can remove teh content needed for the pages/page01.qmd file and adjust your _quarto.yml file to remove the Drop down tab from the navbar (left). If your story is linear, just be careful to arrange your headers, plots, and written content in the order they should appear.</p>
-<section id="this-is-a-header" class="level2">
-<h2 class="anchored" data-anchor-id="this-is-a-header">This is a header</h2>
-<p>With content …</p>
-<section id="and-a-sub-header" class="level3">
-<h3 class="anchored" data-anchor-id="and-a-sub-header">And a sub-header</h3>
-<p>And more content …</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>[WRITE: intro]</p>
 </section>
-<section id="and-a-code-block" class="level3">
-<h3 class="anchored" data-anchor-id="and-a-code-block">And a code block</h3>
+<section id="where-emissions-come-from" class="level2">
+<h2 class="anchored" data-anchor-id="where-emissions-come-from">Where emissions come from</h2>
+<p><img src="../../pages/project/figs/fig01_region_area.png" class="img-fluid" style="width:100.0%" alt="Stacked area chart of global greenhouse gas emissions by region, 1990 to 2024."></p>
+<p>Figure 1: Global greenhouse gas emissions by region, 1990–2024</p>
+<p>Figure 1 shows annual global greenhouse gas emissions (Gt CO₂e), with seven regional layers stacked to make up the world total. Total emissions rose from 31.4 Gt in 1990 to 51.5 Gt in 2024. There were brief dips after the 2009 financial crisis and during COVID-19 in 2020. East Asia &amp; Pacific drove most of the growth, roughly tripling from 7 Gt to 21 Gt. North America and Europe &amp; Central Asia stayed flat or declined, while South Asia, the Middle East, Africa and Latin America all grew steadily.</p>
+<p><img src="../../pages/project/figs/fig02_region_share_bar.png" class="img-fluid" style="width:100.0%" alt="Stacked bar chart of each region's share of world emissions in 1990, 2005, and 2024."></p>
+<p>[WRITE: description of graph 2]</p>
+<p><img src="../../pages/project/figs/fig03_region_share_dumbbell.png" class="img-fluid" style="width:100.0%" alt="Dumbbell chart of the change in each region's share of world emissions from 1990 to 2024."></p>
+<p>[WRITE: description of graph 3]</p>
 </section>
-</section>
-<section id="plot-header" class="level2">
-<h2 class="anchored" data-anchor-id="plot-header">Plot Header</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../../pages/project/figs/mpg-by-hp.png" class="img-fluid figure-img" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
-<figcaption>Caption Text</figcaption>
-</figure>
-</div>
-</section>
-<section id="plot-explanation" class="level2">
-<h2 class="anchored" data-anchor-id="plot-explanation">Plot Explanation</h2>
-<p>Blah, blah, blah …</p>
-<!-- SAVE PLOT AS PNG -->
-</section>
-<section id="plot-header-1" class="level2">
-<h2 class="anchored" data-anchor-id="plot-header-1">Plot Header</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../../pages/project/figs/mpg-by-wt-for-cyl.png" class="img-fluid figure-img" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
-<figcaption>Caption Text</figcaption>
-</figure>
-</div>
-</section>
-<section id="plot-explanation-1" class="level2">
-<h2 class="anchored" data-anchor-id="plot-explanation-1">Plot Explanation</h2>
-<p>Blah, blah, blah …</p>
+<section id="data-source" class="level2">
+<h2 class="anchored" data-anchor-id="data-source">Data source</h2>
+<p>Data: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. This site is not affiliated with or endorsed by the World Bank.</p>
+<p>Code: <code>pages/project/src/data/01_get_wdi.R</code>, <code>pages/project/src/data/02_clean_wdi.R</code>, <code>pages/project/src/04_part1_regions.R</code>.</p>
+<p><em>This page is a work in progress.</em></p>
 
 
 </section>
