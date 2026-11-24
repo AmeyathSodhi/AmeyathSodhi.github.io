@@ -19,11 +19,20 @@ knitr::opts_knit$set(root.dir = here())
 #| warning: false
 #| include: false
 
-# Build the Part 1 figures from the saved, cleaned data and save them as .png
-# files to pages/project/figs/. The data are downloaded and cleaned separately by
-# pages/project/src/data/01_get_wdi.R and 02_clean_wdi.R (run those first),
+# Build the Part 1 figures (regions) from the saved, cleaned data and save them
+# as .png files to pages/project/figs/. The data are downloaded and cleaned
+# separately by pages/project/src/data/01_get_wdi.R and 02_clean_wdi.R,
 # so rendering this page does not call the World Bank API.
 source(here("pages", "project", "src", "04_part1_regions.R"))
+```
+
+```{r, make-part2-figures}
+#| message: false
+#| warning: false
+#| include: false
+
+# Build the Part 2 figures (which countries lead) and save them as .png files
+source(here("pages", "project", "src", "05_part2_countries.R"))
 ```
 
 ## Introduction
@@ -46,10 +55,24 @@ Figure 1 shows annual global greenhouse gas emissions (Gt CO₂e), with seven re
 
 [WRITE: description of graph 3]
 
+## Which countries lead
+
+![](/pages/project/figs/fig04_rank_bump.png){width=100% fig-alt="Bump chart of how the ranking of the largest emitting countries changed from 1990 to 2024, highlighting countries that rose or fell five or more places."}
+
+[WRITE: description of graph 4]
+
+![](/pages/project/figs/fig05_country_share_heatmap.png){width=100% fig-alt="Heatmap of each of the 15 largest emitters' share of world emissions by year, 1990 to 2024."}
+
+[WRITE: description of graph 5]
+
+![](/pages/project/figs/fig06_emissions_vs_population.png){width=100% fig-alt="Scatter plot of each country's share of world emissions against its share of world population in 2024, for countries with at least one million people."}
+
+[WRITE: description of graph 6]
+
 ## Data source
 
-Data: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. This site is not affiliated with or endorsed by the World Bank.
+Data: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. Since 2024 the World Bank groups Afghanistan and Pakistan with the Middle East & North Africa region. This site is not affiliated with or endorsed by the World Bank.
 
-Code: `pages/project/src/data/01_get_wdi.R`, `pages/project/src/data/02_clean_wdi.R`, `pages/project/src/04_part1_regions.R`.
+Code: `pages/project/src/data/01_get_wdi.R`, `pages/project/src/data/02_clean_wdi.R`, `pages/project/src/04_part1_regions.R`, `pages/project/src/05_part2_countries.R`.
 
 *This page is a work in progress.*

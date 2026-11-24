@@ -77,10 +77,17 @@
     "text": "Where emissions come from\n\nFigure 1: Global greenhouse gas emissions by region, 1990–2024\nFigure 1 shows annual global greenhouse gas emissions (Gt CO₂e), with seven regional layers stacked to make up the world total. Total emissions rose from 31.4 Gt in 1990 to 51.5 Gt in 2024. There were brief dips after the 2009 financial crisis and during COVID-19 in 2020. East Asia & Pacific drove most of the growth, roughly tripling from 7 Gt to 21 Gt. North America and Europe & Central Asia stayed flat or declined, while South Asia, the Middle East, Africa and Latin America all grew steadily.\n\n[WRITE: description of graph 2]\n\n[WRITE: description of graph 3]"
   },
   {
+    "objectID": "pages/project/index.html#which-countries-lead",
+    "href": "pages/project/index.html#which-countries-lead",
+    "title": "Who Emits, and From What?",
+    "section": "Which countries lead",
+    "text": "Which countries lead\n\n[WRITE: description of graph 4]\n\n[WRITE: description of graph 5]\n\n[WRITE: description of graph 6]"
+  },
+  {
     "objectID": "pages/project/index.html#data-source",
     "href": "pages/project/index.html#data-source",
     "title": "Who Emits, and From What?",
     "section": "Data source",
-    "text": "Data source\nData: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. This site is not affiliated with or endorsed by the World Bank.\nCode: pages/project/src/data/01_get_wdi.R, pages/project/src/data/02_clean_wdi.R, pages/project/src/04_part1_regions.R.\nThis page is a work in progress."
+    "text": "Data source\nData: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. Since 2024 the World Bank groups Afghanistan and Pakistan with the Middle East & North Africa region. This site is not affiliated with or endorsed by the World Bank.\nCode: pages/project/src/data/01_get_wdi.R, pages/project/src/data/02_clean_wdi.R, pages/project/src/04_part1_regions.R, pages/project/src/05_part2_countries.R.\nThis page is a work in progress."
   }
 ]

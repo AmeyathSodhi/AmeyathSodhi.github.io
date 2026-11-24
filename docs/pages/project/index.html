@@ -85,7 +85,7 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../../index.html"> 
-<span class="menu-text">My Name or Site Title</span></a>
+<span class="menu-text">Ameyath Sodhi</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../now.html"> 
@@ -101,38 +101,17 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../../pages/project/index.html" aria-current="page"> 
-<span class="menu-text">Project Title</span></a>
+<span class="menu-text">Project: Who Emits?</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-project-title-wdd" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Project Title w/DD</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-project-title-wdd">    
-        <li>
-    <a class="dropdown-item" href="../../pages/project/page01.html">
- <span class="dropdown-text">This is the pages/project/page01.qmd title</span></a>
-  </li>  
-    </ul>
-  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://mygithub.com/"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/AmeyathSodhi"> <i class="bi bi-github" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://www.linkedin.com/school/claremont-mckenna-college/posts/?feedView=all"> <i class="bi bi-linkedin" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://x.com/CMCnews"> <i class="bi bi-twitter-x" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://bsky.app/profile/cmc.edu"> <i class="bi bi-bluesky" role="img">
+    <a class="nav-link" href="https://www.linkedin.com/in/ameyath-sodhi/"> <i class="bi bi-linkedin" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -185,10 +164,19 @@ ul.task-list li input[type="checkbox"] {
 <p><img src="../../pages/project/figs/fig03_region_share_dumbbell.png" class="img-fluid" style="width:100.0%" alt="Dumbbell chart of the change in each region's share of world emissions from 1990 to 2024."></p>
 <p>[WRITE: description of graph 3]</p>
 </section>
+<section id="which-countries-lead" class="level2">
+<h2 class="anchored" data-anchor-id="which-countries-lead">Which countries lead</h2>
+<p><img src="../../pages/project/figs/fig04_rank_bump.png" class="img-fluid" style="width:100.0%" alt="Bump chart of how the ranking of the largest emitting countries changed from 1990 to 2024, highlighting countries that rose or fell five or more places."></p>
+<p>[WRITE: description of graph 4]</p>
+<p><img src="../../pages/project/figs/fig05_country_share_heatmap.png" class="img-fluid" style="width:100.0%" alt="Heatmap of each of the 15 largest emitters' share of world emissions by year, 1990 to 2024."></p>
+<p>[WRITE: description of graph 5]</p>
+<p><img src="../../pages/project/figs/fig06_emissions_vs_population.png" class="img-fluid" style="width:100.0%" alt="Scatter plot of each country's share of world emissions against its share of world population in 2024, for countries with at least one million people."></p>
+<p>[WRITE: description of graph 6]</p>
+</section>
 <section id="data-source" class="level2">
 <h2 class="anchored" data-anchor-id="data-source">Data source</h2>
-<p>Data: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. This site is not affiliated with or endorsed by the World Bank.</p>
-<p>Code: <code>pages/project/src/data/01_get_wdi.R</code>, <code>pages/project/src/data/02_clean_wdi.R</code>, <code>pages/project/src/04_part1_regions.R</code>.</p>
+<p>Data: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. Since 2024 the World Bank groups Afghanistan and Pakistan with the Middle East &amp; North Africa region. This site is not affiliated with or endorsed by the World Bank.</p>
+<p>Code: <code>pages/project/src/data/01_get_wdi.R</code>, <code>pages/project/src/data/02_clean_wdi.R</code>, <code>pages/project/src/04_part1_regions.R</code>, <code>pages/project/src/05_part2_countries.R</code>.</p>
 <p><em>This page is a work in progress.</em></p>
 
 
