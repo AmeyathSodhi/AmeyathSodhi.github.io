@@ -6,15 +6,30 @@
 $font-family-sans-serif: "Inter", system-ui, -apple-system, sans-serif;
 $headings-font-family:   "Source Serif 4", Georgia, serif;
 
-// Colours: matched to the project palette (sand, slate, teal, terracotta)
-$body-bg:        #F6F2EA;   // warm sand background
-$body-color:     #2B2B2B;   // soft black text
-$headings-color: #23394A;   // deep slate
-$link-color:     #3A6F80;   // muted teal
-$navbar-bg:      #23394A;   // slate navbar
-$navbar-fg:      #F6F2EA;
-$navbar-hl:      #E3A04F;   // saffron highlight on hover/active
-$footer-bg:      #F6F2EA;
+// Colours: dark climate palette, matched to the figures
+// (pages/project/src/functions/theme_climate.R)
+$clim-bg:      #0E1613;   // deep green-charcoal, same as the figure background
+$clim-surface: #15201C;   // slightly lighter panels (navbar, code, callouts)
+$clim-border:  #26342F;
+$clim-text:    #DDE5E0;   // off-white body text
+$clim-muted:   #A3B1AA;   // secondary text
+$clim-green:   #3BAE95;   // teal-green accent
+$clim-green-lt:#9DDCC9;   // light green for links
+$clim-amber:   #E8B04B;   // used sparingly: matches "share rose" in the figures
+
+$body-bg:          $clim-bg;
+$body-color:       $clim-text;
+$headings-color:   #F3F6F2;
+$link-color:       $clim-green-lt;
+$text-muted:       $clim-muted;
+$border-color:     $clim-border;
+$code-color:       $clim-green-lt;
+$navbar-bg:        #0A110E;
+$navbar-fg:        #C9D4CE;
+$navbar-hl:        $clim-green-lt;
+$footer-bg:        $clim-bg;
+$footer-fg:        $clim-muted;
+$toc-color:        $clim-muted;
 
 /*-- scss:rules --*/
 
@@ -30,40 +45,60 @@ h1.title {
   letter-spacing: -0.01em;
 }
 .subtitle {
-  color: #5A6B78;
+  color: $clim-muted;
   font-family: "Inter", sans-serif;
   font-weight: 400;
 }
 h2 {
-  margin-top: 2.5rem;
+  margin-top: 2.75rem;
   padding-bottom: 0.4rem;
-  border-bottom: 2px solid #C0583F;   // terracotta accent line
+  border-bottom: 2px solid $clim-green;   // green accent line
+}
+h3 {
+  color: $clim-green-lt;
 }
 
-// Figures sit on white "cards" so the white chart backgrounds look intentional
+// Figures share the page background, so no white cards; a thin border
+// separates each figure from the text around it
 main img:not(.about-image) {
-  background: #FFFFFF;
-  padding: 14px;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(35, 57, 74, 0.10);
-  margin: 1rem 0 0.75rem 0;
+  background: $clim-bg;
+  border: 1px solid $clim-border;
+  border-radius: 8px;
+  margin: 1.25rem 0 0.75rem 0;
 }
 
-// Figure titles (the bold line under each chart)
-main p > strong:only-child {
-  color: #23394A;
+// Figure labels (e.g. "Figure 1: ...")
+.figure-caption, figcaption {
+  color: $clim-muted;
 }
 
 // Navbar
 .navbar {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid $clim-border;
+  box-shadow: none;
 }
 .navbar-brand, .navbar .nav-link {
   font-weight: 500;
+}
+
+// Code and callouts sit on a slightly lighter surface
+pre, code, .callout {
+  background-color: $clim-surface;
+}
+
+// Tables
+.table {
+  --bs-table-color: #{$clim-text};
+  --bs-table-border-color: #{$clim-border};
 }
 
 // Links
 a {
   text-decoration: none;
   &:hover { text-decoration: underline; }
+}
+
+// Text selection in the accent colour
+::selection {
+  background: rgba($clim-green, 0.35);
 }

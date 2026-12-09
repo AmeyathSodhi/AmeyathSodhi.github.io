@@ -10,64 +10,27 @@
 # Output:   pages/project/figs/fig01_region_area.png
 #           pages/project/figs/fig02_region_share_bar.png
 #           pages/project/figs/fig03_region_share_dumbbell.png
-# Notes:    Run 01_get_wdi.R and 02_clean_wdi.R first. Run from project root.
+# Notes:    Run 01_get_wdi.R and 02_clean_wdi.R first.
 #           Regional totals = sum of countries in each region (excludes land
 #           use / LULUCF and international aviation and shipping).
+#           Titles state each figure's main message rather than its topic
+#           (course slides on titles; Borkin et al., 2016).
 # ---------------------------------------------------------------------------
 
+library(here)
 library(dplyr)
 library(tidyr)
 library(forcats)
 library(scales)
 library(ggplot2)
 
-# ---- Shared settings ---------------------------------------------------------
+# Shared theme, palette and save function
+source(here("pages", "project", "src", "functions", "theme_climate.R"))
+
 # No source caption on the figures; attribution goes in a note on the page.
 
-theme_project <- function(base_size = 12) {
-  theme_minimal(base_size = base_size) +
-    theme(
-      plot.title            = element_text(face = "bold", size = rel(1.15)),
-      plot.subtitle         = element_text(colour = "grey30", margin = margin(b = 8)),
-      plot.title.position   = "plot",
-      panel.grid.minor      = element_blank(),
-      legend.position       = "bottom",
-      legend.title          = element_blank()
-    )
-}
-
-# Shorter region names; same order and colours in every figure.
-# Note: since 2024 the World Bank groups Afghanistan and Pakistan with the
-# Middle East & North Africa (previously South Asia).
-short_region <- function(x) {
-  case_when(
-    grepl("^Middle East", x)   ~ "Middle East, N. Africa, Afg. & Pak.",
-    grepl("^Latin America", x) ~ "Latin America & Carib.",
-    TRUE ~ x
-  )
-}
-
-# Palette carries the story: warm = regions whose share grew,
-# muted neutrals = roughly stable, cool blues = regions whose share fell.
-# Order = stacking order from the bottom up (growers sit on the baseline).
-region_cols <- c(
-  "East Asia & Pacific"                 = "#C0583F",  # terracotta
-  "South Asia"                          = "#E3A04F",  # saffron
-  "Middle East, N. Africa, Afg. & Pak." = "#EDC79B",  # peach
-  "Sub-Saharan Africa"                  = "#CFC6B6",  # sand
-  "Latin America & Carib."              = "#A9B8A3",  # sage
-  "Europe & Central Asia"               = "#2F5D8A",  # navy
-  "North America"                       = "#86AACB"   # steel blue
-)
-
-save_fig <- function(plot, name, width = 9, height = 5.5) {
-  dir.create("pages/project/figs", recursive = TRUE, showWarnings = FALSE)
-  ggsave(file.path("pages/project/figs", paste0(name, ".png")),
-         plot, width = width, height = height, dpi = 300, bg = "white")
-}
-
 # ---- Data --------------------------------------------------------------------
-cw <- readRDS("pages/project/data/cleaned/countries_wide.Rds") |>
+cw <- readRDS(here("pages", "project", "data", "cleaned", "countries_wide.Rds")) |>
   mutate(region = factor(short_region(region), levels = names(region_cols)))
 
 base_year <- 1990
@@ -83,35 +46,59 @@ region_year <- cw |>
 
 # =============================================================================
 # FIG 1. World emissions by region over time (stacked area)
+#   - regions labelled directly at the right edge, so no legend to look up
+#   - y-axis starts at zero: the stack is a part-to-whole total, and a
+#     truncated axis would distort the size of each layer
 # =============================================================================
-# Label each layer at its vertical middle in the final year
+world_start <- sum(region_year$ghg[region_year$year == base_year])
+world_end   <- sum(region_year$ghg[region_year$year == latest])
+eap_add     <- with(region_year,
+                    ghg[year == latest   & region == "East Asia & Pacific"] -
+                    ghg[year == base_year & region == "East Asia & Pacific"])
+growth_pct  <- round(100 * (world_end / world_start - 1))
+eap_pct     <- round(100 * eap_add / (world_end - world_start))
+
 f1_labels <- region_year |>
   filter(year == latest) |>
   arrange(region) |>                            # bottom layer (East Asia) first
-  mutate(top = cumsum(ghg), mid = (top - ghg / 2) / 1000)
+  mutate(top = cumsum(ghg), mid = (top - ghg / 2) / 1000,
+         # highlighted regions take their fill colour; grey (context) regions
+         # use one light grey so every label stays readable on the dark page
+         lab_col = ifelse(region %in% c("East Asia & Pacific",
+                                        "Europe & Central Asia", "North America"),
+                          region_cols[as.character(region)], clim$subtext))
 
 x_breaks <- sort(unique(c(seq(base_year, latest, by = 5), latest)))
 
 fig01 <- ggplot(region_year, aes(year, ghg / 1000, fill = fct_rev(region))) +
-  geom_area(colour = "white", linewidth = 0.25) +
-  geom_text(data = f1_labels, aes(x = latest + 0.6, y = mid, label = region),
-            inherit.aes = FALSE, hjust = 0, size = 3.3, colour = "grey20") +
+  geom_area(colour = clim$bg, linewidth = 0.3) +
+  geom_text(data = f1_labels,
+            aes(x = latest + 0.6, y = mid, label = region, colour = lab_col),
+            inherit.aes = FALSE, hjust = 0, size = 3.4, fontface = "bold") +
   scale_fill_manual(values = region_cols) +
+  scale_colour_identity() +
   scale_y_continuous(labels = label_number(suffix = " Gt"),
-                     expand = expansion(mult = c(0, 0.04))) +   # starts at zero
+                     expand = expansion(mult = c(0, 0.04))) +
   scale_x_continuous(breaks = x_breaks, expand = c(0, 0)) +
-  coord_cartesian(xlim = c(base_year, latest), clip = "off") +   # gridlines stop at data
-  labs(title = "Global greenhouse gas emissions by region",
-       subtitle = paste0("Billion tonnes of CO2-equivalent per year, ", base_year, "-", latest),
+  coord_cartesian(xlim = c(base_year, latest), clip = "off") +
+  labs(title = paste0("Global emissions rose ", growth_pct, "% after ", base_year,
+                      ", and East Asia & Pacific supplied ", eap_pct,
+                      "% of the increase"),
+       subtitle = paste0("Annual greenhouse gas emissions by World Bank region, ",
+                         "billion tonnes of CO₂-equivalent, ",
+                         base_year, "–", latest),
        x = NULL, y = NULL) +
-  theme_project() +
+  theme_climate() +
   theme(legend.position = "none",
         panel.grid.major.x = element_blank(),
-        plot.margin = margin(10, 175, 10, 10))
-save_fig(fig01, "fig01_region_area", width = 10, height = 5.8)
+        plot.margin = margin(14, 200, 12, 14))
+save_fig(fig01, "fig01_region_area", width = 10.5, height = 5.8)
 
 # =============================================================================
 # FIG 2. Regional shares in three snapshot years (100% stacked bar)
+#   - legend order matches the left-to-right order of the bar segments
+#     (Huestegge & Philipp, 2011)
+#   - every slice labelled, so the x-axis and gridlines are removed
 # =============================================================================
 snap_years <- unique(c(base_year, 2005, latest))
 
@@ -120,12 +107,8 @@ region_share <- region_year |>
   mutate(share = ghg / sum(ghg)) |>
   ungroup()
 
-# Dark text on light slices, white text on dark slices
-dark_slices <- c("East Asia & Pacific", "Europe & Central Asia")
-
 # Round shares to whole percents that add up to exactly 100 in each year
-# (largest-remainder method: round down, then give the leftover points to
-# the slices with the largest remainders).
+# (largest-remainder method).
 round_to_100 <- function(x) {
   raw  <- x * 100
   out  <- floor(raw)
@@ -143,30 +126,36 @@ fig02_data <- region_share |>
   mutate(pct = round_to_100(share)) |>
   ungroup() |>
   mutate(year_f  = factor(year, levels = rev(snap_years)),
-         label   = ifelse(share >= 0.035, paste0(pct, "%"), ""),   # label all but tiny slices
-         txt_col = ifelse(region %in% dark_slices, "white", "grey15"))
+         label   = ifelse(share >= 0.035, paste0(pct, "%"), ""),
+         txt_col = text_on(region_cols[as.character(region)]))
 
 fig02 <- ggplot(fig02_data, aes(share, year_f, fill = region)) +
-  geom_col(width = 0.65, colour = "white", linewidth = 0.4,
-           position = position_stack(reverse = TRUE)) +           # first region on the left
+  geom_col(width = 0.68, colour = clim$bg, linewidth = 0.6,
+           position = position_stack(reverse = TRUE)) +
   geom_text(aes(label = label, colour = txt_col, group = region),
-            position = position_stack(vjust = 0.5, reverse = TRUE), size = 3.3) +
+            position = position_stack(vjust = 0.5, reverse = TRUE),
+            size = 3.4, fontface = "bold") +
   scale_fill_manual(values = region_cols) +
   scale_colour_identity() +
-  scale_x_continuous(labels = percent, breaks = seq(0, 1, 0.25),
-                     expand = expansion(mult = c(0, 0.02))) +     # room for "100%"
-  labs(title = "Each region's share of world greenhouse gas emissions",
-       subtitle = "Share of the global total in selected years",
+  scale_x_continuous(expand = expansion(mult = c(0, 0.01))) +
+  labs(title = "East Asia & Pacific replaced Europe & Central Asia as the largest source of emissions",
+       subtitle = "Each region's share of global greenhouse gas emissions in selected years",
        x = NULL, y = NULL) +
-  theme_project() +
-  theme(panel.grid.major  = element_blank(),        # every slice is labelled,
-        axis.text.x       = element_blank(),        # so no x-axis or gridlines
-        plot.margin = margin(10, 20, 10, 10)) +
-  guides(fill = guide_legend(nrow = 2, byrow = TRUE))             # legend reads in bar order
-save_fig(fig02, "fig02_region_share_bar", width = 10, height = 4.8)
+  theme_climate() +
+  theme(panel.grid.major = element_blank(),
+        axis.text.x      = element_blank(),
+        axis.text.y      = element_text(colour = clim$text, face = "bold",
+                                        size = rel(1.05))) +
+  guides(fill = guide_legend(nrow = 2, byrow = TRUE))
+save_fig(fig02, "fig02_region_share_bar", width = 10.5, height = 4.8)
 
 # =============================================================================
 # FIG 3. Change in each region's share, 1990 vs latest (dumbbell)
+#   - the difference is shown directly ("+20 pts") so readers do not have
+#     to compute it (Boger et al., 2021)
+#   - arrow colour repeats the page-wide meaning: amber = gained share,
+#     green = lost share, grey = changed by under 1 point
+#   - "1990" and "2024" labelled on the top row instead of a legend
 # =============================================================================
 dumb <- region_share |>
   filter(year %in% c(base_year, latest)) |>
@@ -174,53 +163,65 @@ dumb <- region_share |>
   pivot_wider(names_from = year, values_from = share, names_prefix = "y") |>
   rename(start = !!paste0("y", base_year), end = !!paste0("y", latest)) |>
   mutate(region = as.character(region)) |>
-  # Change in points uses the same rounded percentages shown in graph 2,
-  # so the two graphs never disagree (e.g. 22% -> 42% reads as +20 pts).
+  # Change uses the same rounded percentages shown in figure 2,
+  # so the two figures never disagree (e.g. 22% -> 42% reads as +20 pts).
   left_join(fig02_data |> filter(year == base_year) |>
               transmute(region = as.character(region), pct_start = pct), by = "region") |>
   left_join(fig02_data |> filter(year == latest) |>
               transmute(region = as.character(region), pct_end = pct), by = "region") |>
   mutate(
-    region  = fct_reorder(factor(region, levels = names(region_cols)), end),
-    change  = pct_end - pct_start,                         # percentage points
-    chg_lab = case_when(change == 1  ~ "+1 pt",
-                        change == -1 ~ "\u22121 pt",
-                        change > 0   ~ paste0("+", change, " pts"),
-                        change < 0   ~ paste0("\u2212", abs(change), " pts"),
-                        TRUE         ~ "no change"),
-    # stop the arrow just short of the 2024 dot so the head stays visible
-    arrow_end = end - sign(end - start) * 0.006,
-    lab_x     = pmax(start, end) + 0.015
+    region    = fct_reorder(factor(region, levels = names(region_cols)), end),
+    change    = pct_end - pct_start,
+    direction = case_when(change >= 1  ~ "rose",
+                          change <= -1 ~ "fell",
+                          TRUE         ~ "flat"),
+    chg_lab   = case_when(change == 1  ~ "+1 pt",
+                          change == -1 ~ "−1 pt",
+                          change > 0   ~ paste0("+", change, " pts"),
+                          change < 0   ~ paste0("−", abs(change), " pts"),
+                          TRUE         ~ "no change"),
+    arrow_end = end - sign(end - start) * 0.007,
+    lab_x     = pmax(start, end) + 0.018
   )
 
-dumb_long <- dumb |>
-  pivot_longer(c(start, end), names_to = "when", values_to = "share") |>
-  mutate(when = factor(ifelse(when == "start", base_year, latest),
-                       levels = c(base_year, latest)))
+dir_cols <- c(rose = clim$rose, fell = clim$fell, flat = clim$context2)
 
-year_cols <- setNames(c("#BDBDBD", "#2B2B2B"), c(base_year, latest))  # neutral: light = then, dark = now
+top_row <- dumb |> filter(region == levels(dumb$region)[nlevels(dumb$region)])
+eap_chg <- dumb$change[dumb$region == "East Asia & Pacific"]
+eca_chg <- dumb$change[dumb$region == "Europe & Central Asia"]
 
-fig03 <- ggplot(dumb) +
-  # arrow from 1990 to latest (skipped when the change is under 1 point)
-  geom_segment(data = filter(dumb, abs(change) >= 1),
-               aes(x = start, xend = arrow_end, y = region, yend = region),
-               colour = "grey60", linewidth = 0.9,
-               arrow = arrow(length = unit(0.16, "cm"), type = "closed")) +
-  geom_point(data = dumb_long, aes(share, region, colour = when), size = 3.8) +
-  geom_text(aes(x = lab_x, y = region, label = chg_lab),
-            hjust = 0, size = 3.3, colour = "grey25") +
-  scale_colour_manual(values = year_cols) +
-  scale_y_discrete(limits = levels(dumb$region)) +                  # keep the sort order
-  scale_x_continuous(labels = percent, limits = c(0, NA),          # starts at 0%
-                     expand = expansion(mult = c(0, 0.12))) +       # room for labels
-  labs(title = "Change in each region's share of world emissions",
-       subtitle = paste0("Share of global greenhouse gas emissions, ", base_year, " vs. ", latest,
-                         "; pts = percentage points"),
+fig03 <- ggplot(dumb, aes(y = region)) +
+  geom_segment(data = filter(dumb, direction != "flat"),
+               aes(x = start, xend = arrow_end, yend = region, colour = direction),
+               linewidth = 1.1,
+               arrow = arrow(length = unit(0.17, "cm"), type = "closed")) +
+  geom_point(aes(x = start), shape = 21, size = 3.6, stroke = 1.1,
+             colour = clim$context2, fill = clim$bg) +
+  geom_point(aes(x = end, fill = direction), shape = 21, size = 3.9,
+             stroke = 0.6, colour = clim$bg) +
+  geom_text(aes(x = lab_x, label = chg_lab, colour = direction),
+            hjust = 0, size = 3.5, fontface = "bold") +
+  # year labels above the top row replace a legend
+  geom_text(data = top_row, aes(x = start, label = base_year),
+            nudge_y = 0.45, size = 3.2, colour = clim$subtext) +
+  geom_text(data = top_row, aes(x = end, label = latest),
+            nudge_y = 0.45, size = 3.2, colour = clim$text, fontface = "bold") +
+  scale_colour_manual(values = dir_cols, guide = "none") +
+  scale_fill_manual(values = dir_cols, guide = "none") +
+  scale_y_discrete(limits = levels(dumb$region), expand = expansion(add = c(0.6, 0.9))) +
+  scale_x_continuous(labels = percent, limits = c(0, NA),
+                     expand = expansion(mult = c(0, 0.14))) +
+  labs(title = paste0("East Asia & Pacific gained ", eap_chg,
+                      " points of world emissions as Europe & Central Asia lost ",
+                      abs(eca_chg)),
+       subtitle = paste0("Each region's share of global greenhouse gas emissions, ",
+                         base_year, " (hollow) to ", latest,
+                         " (filled); pts = percentage points"),
        x = NULL, y = NULL) +
-  theme_project() +
+  theme_climate() +
   theme(panel.grid.major.y = element_blank(),
-        legend.position = "top", legend.justification = "left")
-save_fig(fig03, "fig03_region_share_dumbbell", width = 9.5, height = 5)
+        axis.text.y = element_text(colour = clim$text))
+save_fig(fig03, "fig03_region_share_dumbbell", width = 10, height = 5.2)
 
 # ---- Numbers behind the figures (for your own writing) ----------------------
 cat("\nWorld total (Gt CO2e):\n")

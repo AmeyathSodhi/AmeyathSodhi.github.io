@@ -37,6 +37,5 @@ website:
 format:
   html:
     theme:
-      light:
-        - cosmo
-        - styles/custom.scss
+      - darkly
+      - styles/custom.scss
