@@ -10,7 +10,8 @@ about:
     - icon: linkedin
       href: https://www.linkedin.com/in/ameyath-sodhi/
 ---
+My name is Ameyath, I'm a senior at Claremont McKenna College studying Economics and Data Science. I'm interested in a career in growth equity, where I hope to work with companies that are scaling and the people building them.
 
-I'm a senior at Claremont McKenna College studying Economics and Data Science, with an interest in growth equity.
+Outside of school, I play on CMC's club lacrosse team and follow Soccer and Formula 1 closely. I've also been interested in sustainable technologies for some time, especially how economies change the way they produce and use energy. That interest led me to this project, which looks at how countries' energy profiles have shifted alongside their economic development. 
 
 [Download my resume](files/resume.pdf)

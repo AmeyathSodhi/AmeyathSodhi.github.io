@@ -1,13 +1,15 @@
 ---
-title: "This is the about.qmd page title"
+title: "My Motivation"
 ---
 
-This is a Quarto website.
+## Why this project
 
-## This is a header
+My interest in sustainable technologies made climate data a natural place to start. Studying economics, I've learned that growth and emissions tend to move together, and I wanted to see that relationship in the actual numbers and this project provides just that oppurtunity. 
 
-With content ... 
+## What I wanted to find out
 
-### And a sub-header 
+I set out to see how the world's carbon emissions have shifted between regions and countries since 1990. Total emissions tell only part of the story. Who is producing the most harmful emissions, and how that has changed, says a lot about where economic growth has happened over the last three decades.
 
-And more content ... 
+## What I hope readers take away
+
+I hope readers come away with a clearer sense of how much the map of global emissions has changed since 1990, and why that matters when we talk about who is responsible for reducing global emissions

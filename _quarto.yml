@@ -5,8 +5,7 @@ project:
   output-dir: docs
   render:
     - "index.qmd"                    # index/landing page
-    - "about.qmd"                    # about page
-    - "now.qmd"                      # now page
+    - "about.qmd"                    # motivation page
     - "pages/"                       # page files
     - "!pages/project/page01.qmd"    # don't render the template example page
     - "!posts/"                      # don't render blog posts
@@ -16,33 +15,28 @@ project:
 
 website:
   navbar:
-    left: # left side of navbar
-      - href: index.qmd               # index/home page
+    left:
+      - href: index.qmd
         text: "Ameyath Sodhi"
 
-      - href: now.qmd                 # now page
-        text: Now
+      - href: about.qmd
+        text: "My Motivation"
 
-      - href: about.qmd               # about page
-        text: About
-
-      - href: files/resume.pdf        # resume
+      - href: files/resume.pdf
         text: Resume
 
-      - text: "Project: Who Emits?"   # data visualization project
+      - text: "Project: Shifting Sources"
         href: pages/project/index.qmd
 
-    right: # right side of navbar
+    right:
       - icon: github
         href: https://github.com/AmeyathSodhi
       - icon: linkedin
         href: https://www.linkedin.com/in/ameyath-sodhi/
 
-# format and style
 format:
   html:
     theme:
       light:
-        - cosmo                 # base theme
-        - styles/custom.scss    # custom scss
-        
+        - cosmo
+        - styles/custom.scss

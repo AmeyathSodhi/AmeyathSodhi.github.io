@@ -21,39 +21,39 @@
     "text": "Plot Header"
   },
   {
-    "objectID": "now.html",
-    "href": "now.html",
-    "title": "This is my now.qmd page title",
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "My Motivation",
     "section": "",
-    "text": "This is a Quarto website."
+    "text": "My interest in sustainable technologies made climate data a natural place to start. Studying economics, I’ve learned that growth and emissions tend to move together, and I wanted to see that relationship in the actual numbers and this project provides just that oppurtunity."
   },
   {
-    "objectID": "now.html#this-is-a-header",
-    "href": "now.html#this-is-a-header",
-    "title": "This is my now.qmd page title",
-    "section": "This is a header",
-    "text": "This is a header\nWith content …\n\nAnd a sub-header\nAnd more content …\nMy Now page\nMy Project page\nGo back home"
+    "objectID": "about.html#why-this-project",
+    "href": "about.html#why-this-project",
+    "title": "My Motivation",
+    "section": "",
+    "text": "My interest in sustainable technologies made climate data a natural place to start. Studying economics, I’ve learned that growth and emissions tend to move together, and I wanted to see that relationship in the actual numbers and this project provides just that oppurtunity."
+  },
+  {
+    "objectID": "about.html#what-i-wanted-to-find-out",
+    "href": "about.html#what-i-wanted-to-find-out",
+    "title": "My Motivation",
+    "section": "What I wanted to find out",
+    "text": "What I wanted to find out\nI set out to see how the world’s carbon emissions have shifted between regions and countries since 1990. Total emissions tell only part of the story. Who is producing the most harmful emissions, and how that has changed, says a lot about where economic growth has happened over the last three decades."
+  },
+  {
+    "objectID": "about.html#what-i-hope-readers-take-away",
+    "href": "about.html#what-i-hope-readers-take-away",
+    "title": "My Motivation",
+    "section": "What I hope readers take away",
+    "text": "What I hope readers take away\nI hope readers come away with a clearer sense of how much the map of global emissions has changed since 1990, and why that matters when we talk about who is responsible for reducing global emissions"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Ameyath Sodhi",
     "section": "",
-    "text": "I’m a senior at Claremont McKenna College studying Economics and Data Science, with an interest in growth equity.\nDownload my resume"
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "This is the about.qmd page title",
-    "section": "",
-    "text": "This is a Quarto website."
-  },
-  {
-    "objectID": "about.html#this-is-a-header",
-    "href": "about.html#this-is-a-header",
-    "title": "This is the about.qmd page title",
-    "section": "This is a header",
-    "text": "This is a header\nWith content …\n\nAnd a sub-header\nAnd more content …"
+    "text": "My name is Ameyath, I’m a senior at Claremont McKenna College studying Economics and Data Science. I’m interested in a career in growth equity, where I hope to work with companies that are scaling and the people building them.\nOutside of school, I play on CMC’s club lacrosse team and follow Soccer and Formula 1 closely. I’ve also been interested in sustainable technologies for some time, especially how economies change the way they produce and use energy. That interest led me to this project, which looks at how countries’ energy profiles have shifted alongside their economic development.\nDownload my resume"
   },
   {
     "objectID": "pages/project/index.html",
