@@ -217,8 +217,8 @@ fig05 <- ggplot(slope) +
             fontface = ifelse(slope$group == "Stable", "plain", "bold")) +
   annotate("segment", x = -0.45, xend = 1.5, y = 10.5, yend = 10.5,
            colour = clim$rule, linewidth = 0.4, linetype = "dashed") +
-  annotate("text", x = 0.5, y = 10.5, label = "Top 10", vjust = -0.5,
-           colour = clim$subtext, size = 3.3) +
+  annotate("text", x = -0.43, y = 10.5, label = "Top 10 above this line", vjust = 1.6,
+           hjust = 0, colour = clim$subtext, size = 3.1) +
   annotate("text", x = 0, y = 0, label = base_year, colour = clim$subtext,
            fontface = "bold", size = 4) +
   annotate("text", x = 1, y = 0, label = latest, colour = clim$text,
