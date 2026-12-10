@@ -28,9 +28,8 @@
 #     2023); values printed on the bars (Boger et al., 2021).
 #   - Colour only what the message is about; grey for context; direct
 #     labels instead of legends (Boger et al., 2021; attention slides).
-#   - Heatmap: on a dark page lighter reads as "more", and the legend says
-#     so (Schloss et al., 2019); hue and lightness ramp together
-#     (Liu & Heer, 2018).
+#   - Heatmap: darker = larger, stated in the legend (Schloss et al., 2019);
+#     hue and lightness ramp together (Liu & Heer, 2018).
 #   - Dot chart: position on a common scale is read most accurately
 #     (Cleveland & McGill, 1984; Heer & Bostock, 2010).
 # ---------------------------------------------------------------------------
@@ -242,7 +241,10 @@ save_fig(fig05, "fig05_rank_slope", width = 9, height = 7.5)
 # FIG 6. How large the biggest emitters' shares are (heatmap)
 #   - today's 10 largest emitters, sorted largest to smallest
 #   - every 5 years plus the latest year; value printed in each cell
-#   - colour bar legend marked at 1, 2, 5, 10, 20 and 30%, light end = larger
+#   - colour bar legend marked at 1, 2, 5, 10, 20 and 30%; darker = larger,
+#     the direction most readers assume (Schloss et al., 2019), stated in
+#     the legend; cells run from cream to dark brown so even the darkest
+#     cells stand apart from the green page
 # =============================================================================
 heat_years <- sort(unique(c(seq(base_year, latest, by = 5), latest)))
 
@@ -258,7 +260,7 @@ heat <- ghg |>
 
 heat_order <- heat |> filter(year == latest) |> arrange(share) |> pull(country)
 
-heat_ramp   <- c("#2A443A", "#2F6150", "#4A8A6A", "#9DB68A", "#D9C9A0", "#F6EBD3")  # forest -> sage -> sand -> cream
+heat_ramp   <- c("#F6EBD3", "#E3CFA6", "#C9A877", "#A9825A", "#7A5634", "#4E321C")  # cream -> sand -> brown -> dark chocolate
 heat_limits <- c(0.6, 32)
 heat_pal    <- function(x) gradient_n_pal(heat_ramp)(rescale(log10(x), from = log10(heat_limits)))
 
@@ -276,7 +278,7 @@ fig06 <- ggplot(heat, aes(year_f, country)) +
   scale_fill_gradientn(colours = heat_ramp, trans = "log10", limits = heat_limits,
                        breaks = c(1, 2, 5, 10, 20, 30),
                        labels = c("1%", "2%", "5%", "10%", "20%", "30%"),
-                       name = "Share of world emissions  (lighter = larger)") +
+                       name = "Share of world emissions  (darker = larger)") +
   scale_colour_identity() +
   scale_x_discrete(position = "top") +
   labs(title = paste0("China's share of world emissions rose from ", pct_of("China", base_year),

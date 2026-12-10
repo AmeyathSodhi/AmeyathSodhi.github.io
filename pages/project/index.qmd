@@ -64,10 +64,10 @@ Figure 3 removes total growth and shows only how the world's emissions are divid
 
 Figure 5 follows the countries that were among the ten largest emitters in either 1990 or 2024. China overtook the United States in the mid-2000s and has been the world's largest emitter since. Fast-growing economies climbed the ranking: Indonesia from 18th to 5th, Iran from 19th to 8th, and Saudi Arabia from 25th to 9th. The largest falls were in Europe. The United Kingdom dropped from 8th to 21st, consistent with its shift away from coal power, and Ukraine fell from 7th to 37th, first as its heavy industry contracted after the Soviet Union's collapse and again during the conflicts that began in 2014 and escalated in 2022. Rankings show order but not size, which raises the question of how large these countries' shares actually are.
 
-![](/pages/project/figs/fig06_country_share_heatmap.png){width=100% fig-alt="Heatmap of the share of world emissions held by today's 10 largest emitters every five years from 1990 to 2024, with the value printed in each cell and lighter cells meaning a larger share. China rises from 11.8% to 30.2% and the United States falls from 19.8% to 11.5%."}
+![](/pages/project/figs/fig06_country_share_heatmap.png){width=100% fig-alt="Heatmap of the share of world emissions held by today's 10 largest emitters every five years from 1990 to 2024, with the value printed in each cell and darker cells meaning a larger share. China rises from 11.8% to 30.2% and the United States falls from 19.8% to 11.5%."}
 
 <!-- UPDATE: the heatmap shows 10 countries (not 15), every 5 years, and
-LIGHTER cells mean a LARGER share. Germany and Vietnam are no longer in it. -->
+DARKER cells mean a LARGER share. Germany and Vietnam are no longer in it. -->
 Figure 6 shows how much of the world's emissions each of today's 15 largest emitters accounted for in every year since 1990. China's share rose from 11.8% to 30.2%, by far the largest increase of any country, while the United States' share fell from 19.8% to 11.5%. India's share roughly doubled, from 4.3% to 8.5%. Russia, Japan and Germany all moved into lighter bands over time, while Indonesia, Iran, Saudi Arabia and Vietnam moved into darker ones. Countries with large populations will naturally produce more emissions, which raises the question of whether these shares are large relative to the number of people they represent.
 
 ## Emissions per person
@@ -85,9 +85,9 @@ Figure 7 compares each country's share of world emissions with its share of worl
 
 [WRITE: 3–5 sentences about Figure 8, and why the rest of the page focuses on carbon dioxide. Numbers: CO₂ 69.6% to 73.8%; methane 23.3% to 18.5%; nitrous oxide 5.9% to 4.8%; F-gases 1.2% to 2.9%.]
 
-![](/pages/project/figs/fig09_co2_per_dollar.png){width=100% fig-alt="Line chart with a shaded band showing kilograms of carbon dioxide per US dollar of GDP from 1990 to 2024. The world figure falls from 0.61 to 0.39 kilograms, a 35% drop. The band covering the middle half of 186 countries runs from about 0.18 to 0.66 kilograms in 1990 and 0.16 to 0.52 kilograms in 2024."}
+![](/pages/project/figs/fig09_economy_vs_co2.png){width=100% fig-alt="Line chart of the change since 1990 in world GDP and world carbon dioxide emissions. By 2024 the world economy has grown 168% while carbon dioxide emissions have grown 75%; both lines dip briefly in 2009 and 2020."}
 
-[WRITE: 3–5 sentences about Figure 9. Numbers: world CO₂ per dollar of GDP fell from 0.61 kg to 0.39 kg (−35%). The band is the middle half of 186 countries: 0.18–0.66 kg in 1990, 0.16–0.52 kg in 2024. This chart is the page's view of spread: the world figure hides wide differences between countries.]
+[WRITE: 3–5 sentences about Figure 9. Numbers: since 1990 world GDP grew 168% and world CO₂ emissions grew 75% (same 186 countries in every year). Both dip in 2009 and 2020.]
 
 ![](/pages/project/figs/fig10_sector_growth.png){width=100% fig-alt="Dumbbell chart of world carbon dioxide emissions by sector in 1990 and 2024. Power generation rises from 7.6 to 15.3 billion tonnes, transport from 4.0 to 6.9, industrial fuel use from 3.9 to 6.4, industrial processes from 1.3 to 3.2 and fuel production from 1.7 to 2.7; buildings stay at about 3.3."}
 
@@ -114,13 +114,10 @@ Code: `pages/project/src/data/01_get_wdi.R`, `pages/project/src/data/02_clean_wd
 - Boger, T., Most, S. B., & Franconeri, S. L. (2021). Jurassic Mark: Inattentional blindness for a datasaurus reveals that visualizations are explored, not seen.
 - Borkin, M. A., et al. (2016). Beyond memorability: Visualization recognition and recall.
 - Cleveland, W. S., & McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods.
-- Correll, M., & Gleicher, M. (2014). Error bars considered harmful: Exploring alternate encodings for mean and error.
 - Fygenson, R., et al. (2024). The arrangement of marks impacts afforded messages: Ordering, partitioning, spacing, and coloring in bar charts.
 - Heer, J., & Bostock, M. (2010). Crowdsourcing graphical perception: Using Mechanical Turk to assess visualization design.
 - Liu, Y., & Heer, J. (2018). Somewhere over the rainbow: An empirical assessment of quantitative colormaps.
 - Matlen, B. J., Gentner, D., & Franconeri, S. L. (2020). Spatial alignment facilitates visual comparison.
-- Newman, G. E., & Scholl, B. J. (2012). Bar graphs depicting averages are perceptually misinterpreted: The within-the-bar bias.
-- Padilla, L. M., Hansen, G., Ruginski, I. T., Kramer, H. S., Thompson, W. B., & Creem-Regehr, S. H. (2015). The influence of different graphical displays on nonexpert decision making under uncertainty.
 - Schloss, K. B., et al. (2019). Mapping color to meaning in colormap data visualizations.
 - Strain, G., Stewart, A. J., Warren, P., & Jay, C. (2023). The effects of contrast on correlation perception in scatterplots.
 - Witt, J. K. (2019). Graph construction: An empirical investigation on setting the range of the y-axis.
