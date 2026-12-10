@@ -11,25 +11,28 @@ $headings-font-family:   "Source Serif 4", Georgia, serif;
 $clim-bg:      #1E2F28;   // muted forest green, same as the figure background
 $clim-surface: #243830;   // slightly lighter panels (navbar, code, callouts)
 $clim-border:  #33493F;
-$clim-text:    #F1F4EF;   // off-white body text
-$clim-muted:   #B4C2BA;   // secondary text
+$clim-text:    #F3EFE6;   // off-white body text
+$clim-muted:   #C9BDA8;   // secondary text
 $clim-green:   #8ED3B9;   // teal-green accent
 $clim-green-lt:#C3E8DA;   // light green for links
 $clim-amber:   #F0B44C;   // used sparingly: matches "share rose" in the figures
+$clim-beige:   #E3D3B4;   // headings and highlights
+$clim-brown:   #A9825A;   // warm brown accent lines
+$clim-walnut:  #2A251D;   // navbar
 
 $body-bg:          #1E2F28;
-$body-color:       #F1F4EF;
-$headings-color:   #F3F6F2;
+$body-color:       #F3EFE6;
+$headings-color:   #E3D3B4;
 $link-color:       #C3E8DA;
-$text-muted:       #B4C2BA;
+$text-muted:       #C9BDA8;
 $border-color:     #33493F;
 $code-color:       #C3E8DA;
-$navbar-bg:        #1A2923;
-$navbar-fg:        #D9E2DC;
+$navbar-bg:        #2A251D;
+$navbar-fg:        #E3D3B4;
 $navbar-hl:        #C3E8DA;
 $footer-bg:        #1E2F28;
-$footer-fg:        #B4C2BA;
-$toc-color:        #B4C2BA;
+$footer-fg:        #C9BDA8;
+$toc-color:        #C9BDA8;
 
 /*-- scss:rules --*/
 
@@ -52,17 +55,17 @@ h1.title {
 h2 {
   margin-top: 2.75rem;
   padding-bottom: 0.4rem;
-  border-bottom: 2px solid $clim-green;   // green accent line
+  border-bottom: 2px solid $clim-brown;   // warm brown accent line
 }
 h3 {
-  color: $clim-green-lt;
+  color: $clim-beige;
 }
 
 // Figures share the page background, so no white cards; a thin border
 // separates each figure from the text around it
 main img:not(.about-image) {
   background: $clim-bg;
-  border: 1px solid $clim-border;
+  border: 1px solid rgba($clim-beige, 0.25);
   border-radius: 8px;
   margin: 1.25rem 0 0.75rem 0;
 }
@@ -74,7 +77,7 @@ main img:not(.about-image) {
 
 // Navbar
 .navbar {
-  border-bottom: 1px solid $clim-border;
+  border-bottom: 2px solid $clim-brown;
   box-shadow: none;
 }
 .navbar-brand, .navbar .nav-link {
@@ -101,4 +104,13 @@ a {
 // Text selection in the accent colour
 ::selection {
   background: rgba($clim-green, 0.35);
+}
+
+// Blockquotes and horizontal rules in warm tones
+blockquote {
+  border-left: 3px solid $clim-brown;
+  color: $clim-muted;
+}
+hr {
+  border-color: rgba($clim-beige, 0.3);
 }

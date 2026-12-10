@@ -1,35 +1,36 @@
 # ---------------------------------------------------------------------------
-# Script:   06_part3_drivers.R
-# Location: pages/project/src/06_part3_drivers.R
-# Purpose:  Part 3 of the project: what lies beneath the totals. Each
-#           figure makes one point:
-#             fig07  Regional averages hide wide differences between
-#                    countries (violin plot of emissions per person)
-#             fig08  How the mix of gases has changed (100% stacked bar)
-#             fig09  Which sectors drove the growth in CO2 (dumbbell)
-#             fig10  Which countries grew richer while cutting emissions
-#                    per person (scatter)
+# Script:   06_part3_co2.R
+# Location: pages/project/src/06_part3_co2.R
+# Purpose:  Part 3 of the project: carbon dioxide. Each figure makes one
+#           point:
+#             fig08  CO2 is about three-quarters of all greenhouse gas
+#                    emissions, so the rest of the page focuses on it
+#                    (100% stacked bar of gases)
+#             fig09  Each dollar of world GDP produces less CO2 than in 1990,
+#                    with a wide spread between countries (line + ribbon)
+#             fig10  Which sectors drove the growth in CO2 (dumbbell)
+#             fig11  Which countries grew richer while cutting CO2 per
+#                    person (scatter)
 # Input:    pages/project/data/cleaned/countries_wide.Rds
-# Output:   pages/project/figs/fig07_per_person_spread.png
-#           pages/project/figs/fig08_gas_mix.png
-#           pages/project/figs/fig09_sector_growth.png
-#           pages/project/figs/fig10_growth_vs_emissions.png
+# Output:   pages/project/figs/fig08_gas_mix.png
+#           pages/project/figs/fig09_co2_per_dollar.png
+#           pages/project/figs/fig10_sector_growth.png
+#           pages/project/figs/fig11_growth_vs_co2.png
 # Notes:    Run 01_get_wdi.R and 02_clean_wdi.R first.
-#           Sector data cover CO2 only (not methane, nitrous oxide or
-#           F-gases). GDP per person is in constant 2015 US$.
+#           CO2 = carbon dioxide excluding land use (EDGAR via WDI).
+#           GDP per person is in constant 2015 US$.
 # Design (course readings):
 #   - One message per figure, stated in the title (class slides on titles;
 #     Borkin et al., 2016).
-#   - Fig 7 shows the full spread of countries rather than a bar of the
-#     average with error bars, which readers misread (Correll & Gleicher,
-#     2014; Newman & Scholl, 2012). Individual countries are drawn as dots
-#     so small regions are not hidden inside a shape.
-#   - Fig 8: two groups compared part-to-whole; every slice labelled.
-#   - Fig 9: dumbbell shows both the level and the change, sorted by size
+#   - Fig 8: two years compared part-to-whole; every slice labelled.
+#   - Fig 9 shows spread as a band rather than error bars, which readers
+#     misread (Correll & Gleicher, 2014; Newman & Scholl, 2012), and says in
+#     words what the band means (Padilla et al., 2015).
+#   - Fig 10: dumbbell shows both the level and the change, sorted by size
 #     (Fygenson et al., 2023); the change is printed (Boger et al., 2021).
-#   - Fig 10: one colour for the quadrant the message is about, grey for
-#     the rest; quadrant labels written on the plot; only the largest
-#     emitters labelled to keep clutter low (Strain et al., 2023).
+#   - Fig 11: one colour for the quadrant the message is about, warm taupe
+#     for the rest; quadrant labels written on the plot; only the largest
+#     emitters labelled (Strain et al., 2023).
 # ---------------------------------------------------------------------------
 
 library(here)
@@ -71,72 +72,10 @@ message("Using ", base_year, " to ", latest)
 
 ghg <- cw |> filter(year >= base_year, year <= latest, !is.na(ghg_total))
 
-# =============================================================================
-# FIG 7. Regional averages hide wide differences (violin plot)
-#   - emissions per person for every country with at least 1 million people
-#   - violins only for regions with 5+ countries; every country is a dot
-#   - white tick = regional median; dashed amber line = world average
-#   - log scale, because values run from under 1 t to over 50 t
-# =============================================================================
-pp <- ghg |>
-  filter(year == latest, !is.na(pop), pop >= 1e6) |>
-  mutate(t_pp = ghg_total * 1e6 / pop)
-
-world_avg <- ghg |> filter(year == latest, !is.na(pop)) |>
-  summarise(w = sum(ghg_total) * 1e6 / sum(pop)) |> pull(w)
-
-reg_stats <- pp |>
-  group_by(region) |>
-  summarise(n = n(), med = median(t_pp),
-            hi = max(t_pp), lo = min(t_pp),
-            top = country[which.max(t_pp)], bot = country[which.min(t_pp)],
-            .groups = "drop") |>
-  mutate(ratio = hi / lo)
-
-widest <- reg_stats |> slice_max(ratio, n = 1)
-
-pp <- pp |>
-  left_join(select(reg_stats, region, n, med), by = "region") |>
-  mutate(region_lab = paste0(region, " (", n, ")"),
-         region_lab = fct_reorder(region_lab, med))
-
-# label the highest and lowest country in each region
-extremes <- pp |>
-  group_by(region) |>
-  filter(t_pp == max(t_pp) | t_pp == min(t_pp)) |>
-  ungroup()
-
-fig07 <- ggplot(pp, aes(t_pp, region_lab)) +
-  geom_violin(data = filter(pp, n >= 5), fill = clim$context3, colour = NA,
-              alpha = 0.9, scale = "width", width = 0.8) +
-  geom_point(colour = clim$context4, size = 1.6,
-             position = position_jitter(height = 0.12, width = 0, seed = 1)) +
-  geom_point(data = distinct(pp, region_lab, med), aes(x = med),
-             shape = 124, size = 6.5, colour = clim$text) +
-  geom_vline(xintercept = world_avg, colour = clim$rose, linetype = "dashed") +
-  annotate("text", x = world_avg, y = 7.65,
-           label = paste0("World average ", number(world_avg, 0.1), " t"),
-           hjust = -0.05, colour = clim$rose, size = 3.4, fontface = "bold") +
-  geom_text_repel(data = extremes, aes(label = country),
-                  size = 3, colour = clim$subtext, direction = "y",
-                  nudge_y = 0.36, segment.colour = NA, seed = 3) +
-  scale_x_log10(breaks = c(0.5, 1, 2, 5, 10, 20, 50),
-                labels = label_number(suffix = " t", drop0trailing = TRUE)) +
-  scale_y_discrete(expand = expansion(add = c(0.6, 1))) +
-  labs(title = paste0("Within regions, emissions per person can differ ",
-                      round(widest$ratio), "-fold: from ", number(widest$lo, 0.1),
-                      " t in ", widest$bot, "\nto ", number(widest$hi, 0.1), " t in ", widest$top),
-       subtitle = paste0("Greenhouse gas emissions per person by country, tonnes of CO₂-equivalent, ",
-                         latest, " (log scale). Each dot is a country\nwith at least 1 million people; ",
-                         "white tick = regional median; shapes show the spread where a region has 5+ countries"),
-       x = NULL, y = NULL) +
-  theme_climate() +
-  theme(panel.grid.major.y = element_blank(),
-        axis.text.y = element_text(colour = clim$text))
-save_fig(fig07, "fig07_per_person_spread", width = 10.5, height = 6.6)
+x_breaks <- sort(unique(c(seq(base_year, latest, by = 5), latest)))
 
 # =============================================================================
-# FIG 8. How the mix of gases has changed (100% stacked bar)
+# FIG 8. CO2 is about three-quarters of all emissions (100% stacked bar)
 #   - share of total emissions by gas, 1990 vs latest; every slice labelled
 #   - CO2 in amber (the subject), the other gases in sage greys
 # =============================================================================
@@ -156,7 +95,7 @@ gas <- ghg |>
   mutate(gas    = factor(gas_labels[gas], levels = gas_labels),
          year_f = factor(year, levels = c(latest, base_year)))
 
-gas_cols <- setNames(c(clim$rose, clim$context4, clim$context2, clim$fell), gas_labels)
+gas_cols <- setNames(c(clim$rose, clim$beige, clim$brown, clim$fell), gas_labels)
 
 share_of <- function(g, y) gas$share[gas$gas == gas_labels[g] & gas$year == y]
 fgas_x   <- share_of("fgas_total", latest) / share_of("fgas_total", base_year)
@@ -176,11 +115,11 @@ fig08 <- ggplot(gas, aes(share, year_f, fill = gas)) +
   scale_colour_identity() +
   scale_x_continuous(expand = expansion(mult = c(0, 0.09))) +
   coord_cartesian(clip = "off") +
-  labs(title = paste0("Carbon dioxide's share of emissions rose to ",
-                      percent(share_of("co2_total", latest), 1), ", while methane's fell to ",
-                      percent(share_of("ch4_total", latest), 1)),
+  labs(title = paste0("Carbon dioxide makes up ", percent(share_of("co2_total", latest), 1),
+                      " of greenhouse gas emissions, up from ",
+                      percent(share_of("co2_total", base_year), 1), " in ", base_year),
        subtitle = paste0("Share of global greenhouse gas emissions by gas, ", base_year, " and ", latest,
-                         ". F-gases are small but their share grew ", number(fgas_x, 0.1), "-fold"),
+                         ". The rest of this page focuses on carbon dioxide (CO\u2082)"),
        x = NULL, y = NULL) +
   theme_climate() +
   theme(panel.grid.major = element_blank(),
@@ -190,7 +129,67 @@ fig08 <- ggplot(gas, aes(share, year_f, fill = gas)) +
 save_fig(fig08, "fig08_gas_mix", width = 10.5, height = 4.4)
 
 # =============================================================================
-# FIG 9. Which sectors drove the growth in CO2 (dumbbell)
+# FIG 9. Each dollar of world GDP produces less CO2 than in 1990 (line + band)
+#   - line: world CO2 per dollar of GDP (total CO2 / total GDP), kg per US$
+#   - band: the middle half of countries (25th to 75th percentile), so the
+#     spread between countries is visible, not just the world figure
+#   - same set of countries every year (those with data in all years)
+# =============================================================================
+intens <- ghg |>
+  filter(!is.na(co2_total), !is.na(gdp_pc), !is.na(pop), pop > 0, gdp_pc > 0) |>
+  mutate(gdp = gdp_pc * pop,
+         kg_per_usd = co2_total * 1e9 / gdp)                # Mt -> kg
+
+n_years   <- latest - base_year + 1
+full_ids  <- intens |> count(iso3c) |> filter(n == n_years) |> pull(iso3c)
+
+intens_year <- intens |>
+  filter(iso3c %in% full_ids) |>
+  group_by(year) |>
+  summarise(world = sum(co2_total) * 1e9 / sum(gdp),
+            q25   = quantile(kg_per_usd, 0.25),
+            q75   = quantile(kg_per_usd, 0.75),
+            .groups = "drop")
+
+w_start  <- intens_year$world[intens_year$year == base_year]
+w_end    <- intens_year$world[intens_year$year == latest]
+fall_pct <- round(100 * (1 - w_end / w_start))
+band_end <- intens_year |> filter(year == latest)
+
+fig09 <- ggplot(intens_year, aes(year)) +
+  geom_ribbon(aes(ymin = q25, ymax = q75), fill = clim$brown, alpha = 0.45) +
+  geom_line(aes(y = world), colour = clim$beige, linewidth = 1.6) +
+  geom_point(data = filter(intens_year, year %in% c(base_year, latest)),
+             aes(y = world), colour = clim$beige, size = 3) +
+  annotate("text", x = base_year, y = w_start, vjust = -1, hjust = 0.1,
+           label = paste0(number(w_start, 0.01), " kg"),
+           colour = clim$text, fontface = "bold", size = 3.8) +
+  annotate("text", x = latest, y = w_end, vjust = -1.2, hjust = 0.9,
+           label = paste0(number(w_end, 0.01), " kg"),
+           colour = clim$text, fontface = "bold", size = 3.8) +
+  annotate("text", x = latest + 0.6, y = w_end, label = "World",
+           hjust = 0, colour = clim$beige, fontface = "bold", size = 3.7) +
+  annotate("text", x = latest + 0.6, y = band_end$q25 + 0.04,
+           label = "Middle half\nof countries", hjust = 0, vjust = 0, lineheight = 0.95,
+           colour = clim$brown, fontface = "bold", size = 3.5) +
+  scale_y_continuous(labels = label_number(suffix = " kg", accuracy = 0.1),
+                     limits = c(0, NA), expand = expansion(mult = c(0, 0.08))) +
+  scale_x_continuous(breaks = x_breaks, expand = expansion(add = c(0.8, 0))) +
+  coord_cartesian(xlim = c(base_year, latest), clip = "off") +
+  labs(title = paste0("Each dollar of world GDP now produces ", fall_pct,
+                      "% less CO\u2082 than in ", base_year),
+       subtitle = paste0("Kilograms of CO\u2082 per US dollar of GDP (constant 2015 US$), ",
+                         base_year, "\u2013", latest, ". The line is the world as a whole;\n",
+                         "the brown band spans the middle half of ", length(full_ids),
+                         " countries, showing how widely countries differ"),
+       x = NULL, y = NULL) +
+  theme_climate() +
+  theme(panel.grid.major.x = element_blank(),
+        plot.margin = margin(14, 120, 12, 14))
+save_fig(fig09, "fig09_co2_per_dollar", width = 10.5, height = 5.6)
+
+# =============================================================================
+# FIG 10. Which sectors drove the growth in CO2 (dumbbell)
 #   - world CO2 by sector, 1990 (hollow) to latest (filled), Gt
 #   - sorted by the size of the increase; the increase is printed
 # =============================================================================
@@ -198,7 +197,7 @@ sector_labels <- c(co2_power       = "Power generation",
                    co2_transport   = "Transport",
                    co2_ind_comb    = "Industry (fuel burned)",
                    co2_ind_proc    = "Industry (processes, e.g. cement)",
-                   co2_fugitive    = "Fuel extraction leaks",
+                   co2_fugitive    = "Fuel production (flaring & leaks)",
                    co2_buildings   = "Buildings",
                    co2_agriculture = "Agriculture & waste",
                    co2_waste       = "Agriculture & waste")
@@ -221,10 +220,10 @@ co2_added   <- sum(sector$change)
 power       <- sector |> filter(sector == "Power generation")
 power_share <- power$change / co2_added
 
-fig09 <- ggplot(sector, aes(y = sector)) +
+fig10 <- ggplot(sector, aes(y = sector)) +
   geom_segment(aes(x = start, xend = end, yend = sector, colour = dir), linewidth = 1.4) +
   geom_point(aes(x = start), shape = 21, size = 3.6, stroke = 1.1,
-             colour = clim$context4, fill = clim$bg) +
+             colour = clim$beige, fill = clim$bg) +
   geom_point(aes(x = end, colour = dir), size = 3.9) +
   geom_text(aes(x = pmax(start, end) + 0.4,
                 label = paste0(ifelse(change >= 0, "+", "−"), number(abs(change), 0.1), " Gt")),
@@ -241,39 +240,40 @@ fig09 <- ggplot(sector, aes(y = sector)) +
   theme_climate() +
   theme(panel.grid.major.y = element_blank(),
         axis.text.y = element_text(colour = clim$text))
-save_fig(fig09, "fig09_sector_growth", width = 10, height = 5.2)
+save_fig(fig10, "fig10_sector_growth", width = 10, height = 5.2)
 
 # =============================================================================
-# FIG 10. Which countries grew richer while cutting emissions per person
-#         (scatter)
+# FIG 11. Which countries grew richer while cutting CO2 per person (scatter)
 #   - x: GDP per person in the latest year relative to 1990 (x2 = doubled)
-#   - y: emissions per person in the latest year relative to 1990
-#   - mint = grew richer and cut emissions per person (the subject);
-#     grey = everyone else; the 12 largest emitters are labelled
+#   - y: CO2 per person in the latest year relative to 1990
+#   - mint = grew richer and cut CO2 per person (the subject);
+#     warm taupe = everyone else; the 12 largest emitters are labelled
 # =============================================================================
 growth <- ghg |>
-  filter(year %in% c(base_year, latest), !is.na(pop), pop > 0, !is.na(gdp_pc)) |>
-  mutate(t_pp = ghg_total * 1e6 / pop) |>
-  select(iso3c, country, year, gdp_pc, t_pp, pop, ghg_total) |>
+  filter(year %in% c(base_year, latest), !is.na(pop), pop > 0, !is.na(gdp_pc),
+         !is.na(co2_total), co2_total > 0) |>
+  mutate(t_pp = co2_total * 1e6 / pop) |>
+  select(iso3c, country, year, gdp_pc, t_pp, pop, co2_total) |>
   pivot_wider(id_cols = c(iso3c, country), names_from = year,
-              values_from = c(gdp_pc, t_pp, pop, ghg_total)) |>
+              values_from = c(gdp_pc, t_pp, pop, co2_total)) |>
   rename_with(~ sub(paste0("_", base_year, "$"), "_start", .x)) |>
   rename_with(~ sub(paste0("_", latest, "$"), "_end", .x)) |>
-  filter(!is.na(gdp_pc_start), !is.na(gdp_pc_end), pop_end >= 1e6) |>
+  filter(!is.na(gdp_pc_start), !is.na(gdp_pc_end), !is.na(t_pp_start), !is.na(t_pp_end),
+         pop_end >= 1e6) |>
   mutate(gdp_x  = gdp_pc_end / gdp_pc_start,
          ghg_x  = t_pp_end / t_pp_start,
          decoup = gdp_x > 1 & ghg_x < 1)
 
 n_dec <- sum(growth$decoup)
 n_all <- nrow(growth)
-label_ids <- growth |> slice_max(ghg_total_end, n = 12) |> pull(iso3c)
+label_ids <- growth |> slice_max(co2_total_end, n = 12) |> pull(iso3c)
 
-fig10 <- ggplot(growth, aes(gdp_x, ghg_x)) +
+fig11 <- ggplot(growth, aes(gdp_x, ghg_x)) +
   geom_hline(yintercept = 1, colour = clim$rule, linewidth = 0.5) +
   geom_vline(xintercept = 1, colour = clim$rule, linewidth = 0.5) +
-  annotate("text", x = 14, y = 0.3, label = "Richer, and lower\nemissions per person",
+  annotate("text", x = 14, y = 0.3, label = "Richer, and lower\nCO\u2082 per person",
            hjust = 1, vjust = 0, colour = clim$fell, size = 3.6, fontface = "bold") +
-  annotate("text", x = 1.08, y = 9, label = "Richer, and higher\nemissions per person",
+  annotate("text", x = 1.08, y = 26, label = "Richer, and higher\nCO\u2082 per person",
            hjust = 0, vjust = 1, colour = clim$subtext, size = 3.4) +
   geom_point(data = filter(growth, !decoup), colour = clim$context2, size = 2.4) +
   geom_point(data = filter(growth, decoup), colour = clim$fell, size = 2.8) +
@@ -286,27 +286,29 @@ fig10 <- ggplot(growth, aes(gdp_x, ghg_x)) +
                   force = 3, max.overlaps = Inf, seed = 7) +
   scale_x_log10(breaks = c(0.5, 1, 2, 4, 8, 16),
                 labels = c("×0.5", "×1", "×2", "×4", "×8", "×16")) +
-  scale_y_log10(breaks = c(0.25, 0.5, 1, 2, 4, 8),
-                labels = c("×0.25", "×0.5", "×1", "×2", "×4", "×8")) +
+  scale_y_log10(breaks = c(0.25, 0.5, 1, 2, 4, 8, 16),
+                labels = c("×0.25", "×0.5", "×1", "×2", "×4", "×8", "×16")) +
   labs(title = paste0(n_dec, " of ", n_all, " countries grew richer while cutting ",
-                      "their emissions per person"),
+                      "their CO\u2082 per person"),
        subtitle = paste0("Change from ", base_year, " to ", latest,
-                         " in GDP per person (across) and greenhouse gas emissions per person (up),\n",
+                         " in GDP per person (across) and CO\u2082 emissions per person (up),\n",
                          "countries with at least 1 million people (log scales; ×2 = doubled)"),
        x = "GDP per person, latest year vs. 1990",
-       y = "Emissions per person, latest year vs. 1990") +
+       y = "CO\u2082 per person, latest year vs. 1990") +
   theme_climate()
-save_fig(fig10, "fig10_growth_vs_emissions", width = 9.5, height = 8)
+save_fig(fig11, "fig11_growth_vs_co2", width = 9.5, height = 8)
 
 # ---- Numbers behind the figures (for your own writing) ----------------------
-cat("\nFig 7 - emissions per person by region (t):\n")
-print(reg_stats |> mutate(across(c(med, hi, lo, ratio), ~ round(.x, 1))) |> arrange(desc(med)))
 cat("\nFig 8 - gas shares:\n")
 print(gas |> transmute(year, gas, share = percent(share, 0.1)) |>
         pivot_wider(names_from = year, values_from = share))
-cat("\nFig 9 - CO2 by sector (Gt):\n")
+cat("\nFig 9 - kg CO2 per US$ of GDP (world, middle half of countries):\n")
+print(intens_year |> filter(year %in% c(base_year, 2000, 2010, 2020, latest)) |>
+        mutate(across(-year, ~ round(.x, 3))))
+cat("World figure fell", fall_pct, "%\n")
+cat("\nFig 10 - CO2 by sector (Gt):\n")
 print(sector |> arrange(desc(change)) |> mutate(across(c(start, end, change), ~ round(.x, 2))))
-cat("\nFig 10 -", n_dec, "of", n_all, "countries grew richer and cut emissions per person\n")
+cat("\nFig 11 -", n_dec, "of", n_all, "countries grew richer and cut CO2 per person\n")
 print(growth |> filter(iso3c %in% label_ids) |>
-        transmute(country, gdp_x = round(gdp_x, 2), ghg_x = round(ghg_x, 2)) |>
+        transmute(country, gdp_x = round(gdp_x, 2), co2_x = round(ghg_x, 2)) |>
         arrange(desc(gdp_x)), n = Inf)

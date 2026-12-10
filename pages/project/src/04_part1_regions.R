@@ -1,25 +1,31 @@
 # ---------------------------------------------------------------------------
 # Script:   04_part1_regions.R
 # Location: pages/project/src/04_part1_regions.R
-# Purpose:  Part 1 of the project: where the growth in global greenhouse gas
-#           emissions came from, by World Bank region. Each figure makes one
-#           point:
-#             fig01  Where the extra emissions since 1990 came from
-#                    (waterfall chart)
-#             fig02  How each region's share of the world changed over time
+# Purpose:  Part 1 of the project: how much world emissions grew and where
+#           the growth came from, by World Bank region. Each figure makes
+#           one point:
+#             fig01  World emissions rose from 1990 to today (line chart)
+#             fig02  How much each region added or cut (bar chart, every
+#                    bar starting from zero, net world change on the right)
+#             fig03  How each region's share of the world changed over time
 #                    (line chart)
 # Input:    pages/project/data/cleaned/countries_wide.Rds
-# Output:   pages/project/figs/fig01_growth_waterfall.png
-#           pages/project/figs/fig02_region_share_lines.png
+# Output:   pages/project/figs/fig01_world_total_line.png
+#           pages/project/figs/fig02_region_change_bars.png
+#           pages/project/figs/fig03_region_share_lines.png
 # Notes:    Run 01_get_wdi.R and 02_clean_wdi.R first.
 #           Regional totals = sum of countries in each region (excludes land
 #           use / LULUCF and international aviation and shipping).
 # Design (course readings):
 #   - One message per figure, stated in the title (class slides on titles;
 #     Borkin et al., 2016).
-#   - Waterfall: each region's contribution is its own bar, so readers see
-#     the difference directly instead of judging layer thickness in a
-#     stacked area (Boger et al., 2021; Heer & Bostock, 2010).
+#   - Fig 1 is a single line, the simplest view of a trend (Zacks &
+#     Tversky, 1999); the y-axis starts at zero so the size of the growth
+#     is not exaggerated (Witt, 2019).
+#   - Fig 2: every bar starts at zero, so each region's change is read as a
+#     length on a common scale (Cleveland & McGill, 1984; Heer & Bostock,
+#     2010); bars sorted by size (Fygenson et al., 2023); the value is
+#     printed on each bar (Boger et al., 2021).
 #   - Lines for trends over time (Zacks & Tversky, 1999); colour only the
 #     regions the message is about, grey for the rest, labels at the line
 #     ends instead of a legend (Boger et al., 2021).
@@ -58,11 +64,44 @@ region_share <- region_year |>
 x_breaks <- sort(unique(c(seq(base_year, latest, by = 5), latest)))
 
 # =============================================================================
-# FIG 1. Where the extra emissions came from (waterfall)
-#   - first bar: world total in 1990; one step per region (amber = added,
-#     mint = removed), sorted from largest addition to largest cut;
-#     last bar: world total in the latest year
-#   - every step labelled with its size, so nothing has to be estimated
+# FIG 1. World emissions rose from 1990 to today (line chart)
+#   - one line: the world total each year; start and end values labelled
+# =============================================================================
+world_year <- region_year |>
+  group_by(year) |>
+  summarise(gt = sum(ghg) / 1000, .groups = "drop")
+
+tot_start  <- world_year$gt[world_year$year == base_year]
+tot_end    <- world_year$gt[world_year$year == latest]
+growth_pct <- round(100 * (tot_end / tot_start - 1))
+
+fig01 <- ggplot(world_year, aes(year, gt)) +
+  geom_line(colour = clim$beige, linewidth = 1.6) +
+  geom_point(data = filter(world_year, year %in% c(base_year, latest)),
+             colour = clim$beige, size = 3.2) +
+  annotate("text", x = base_year, y = tot_start, vjust = -1, hjust = 0.1,
+           label = paste0(base_year, ": ", number(tot_start, 0.1), " Gt"),
+           colour = clim$text, fontface = "bold", size = 3.9) +
+  annotate("text", x = latest, y = tot_end, vjust = -1, hjust = 0.9,
+           label = paste0(latest, ": ", number(tot_end, 0.1), " Gt"),
+           colour = clim$text, fontface = "bold", size = 3.9) +
+  scale_y_continuous(labels = label_number(suffix = " Gt"), limits = c(0, NA),
+                     expand = expansion(mult = c(0, 0.12))) +
+  scale_x_continuous(breaks = x_breaks, expand = expansion(add = 0.8)) +
+  labs(title = paste0("World greenhouse gas emissions rose ", growth_pct, "% between ",
+                      base_year, " and ", latest),
+       subtitle = paste0("Annual global greenhouse gas emissions, billion tonnes of ",
+                         "CO\u2082-equivalent (Gt)"),
+       x = NULL, y = NULL) +
+  theme_climate() +
+  theme(panel.grid.major.x = element_blank())
+save_fig(fig01, "fig01_world_total_line", width = 10, height = 5.4)
+
+# =============================================================================
+# FIG 2. How much each region added or cut (bar chart)
+#   - change in each region's annual emissions, 1990 to latest, in Gt
+#   - every bar starts at zero; amber = added, mint = cut
+#   - the net world change sits on the right in beige, set apart by a line
 # =============================================================================
 reg_change <- region_year |>
   filter(year %in% c(base_year, latest)) |>
@@ -72,10 +111,8 @@ reg_change <- region_year |>
   mutate(change = (end - start) / 1000) |>               # Gt
   arrange(desc(change))
 
-tot_start <- sum(reg_change$start) / 1000
-tot_end   <- sum(reg_change$end) / 1000
-added     <- tot_end - tot_start
-eap_add   <- reg_change$change[reg_change$region == "East Asia & Pacific"]
+added   <- tot_end - tot_start
+eap_add <- reg_change$change[reg_change$region == "East Asia & Pacific"]
 
 # Short labels so the bars stay readable on the x-axis
 wf_label <- function(x) {
@@ -89,61 +126,42 @@ wf_label <- function(x) {
     "North America"                       = "North\nAmerica")
 }
 
-wf <- bind_rows(
-  tibble(step = paste0(base_year, "\ntotal"), ymin = 0, ymax = tot_start,
-         type = "total", lab = paste0(number(tot_start, 0.1), " Gt")),
-  reg_change |>
-    mutate(step = wf_label(as.character(region)),
-           ymax_cum = tot_start + cumsum(change),
-           ymin_cum = ymax_cum - change) |>
-    transmute(step,
-              ymin = pmin(ymin_cum, ymax_cum),
-              ymax = pmax(ymin_cum, ymax_cum),
-              type = ifelse(change >= 0, "add", "cut"),
-              lab  = paste0(ifelse(change >= 0, "+", "−"), number(abs(change), 0.1))),
-  tibble(step = paste0(latest, "\ntotal"), ymin = 0, ymax = tot_end,
-         type = "total", lab = paste0(number(tot_end, 0.1), " Gt"))
+bars <- bind_rows(
+  reg_change |> transmute(step = wf_label(as.character(region)), change,
+                          type = ifelse(change >= 0, "add", "cut")),
+  tibble(step = "World\nnet change", change = added, type = "total")
 ) |>
   mutate(step = factor(step, levels = step),
-         x    = as.integer(step))
+         lab  = paste0(ifelse(change >= 0, "+", "\u2212"), number(abs(change), 0.1), " Gt"))
 
-# connector lines between the tops of consecutive steps
-wf_conn <- wf |>
-  mutate(level = case_when(type == "total" ~ ymax,
-                           type == "add"   ~ ymax,
-                           TRUE            ~ ymin)) |>
-  transmute(x = x + 0.36, xend = x + 1 - 0.36, y = level) |>
-  slice(-n())
+n_reg <- nrow(reg_change)
 
-wf_cols <- c(total = clim$context4, add = clim$rose, cut = clim$fell)
-
-fig01 <- ggplot(wf) +
-  geom_segment(data = wf_conn, aes(x = x, xend = xend, y = y, yend = y),
-               colour = clim$rule, linewidth = 0.4, linetype = "dotted") +
-  geom_rect(aes(xmin = x - 0.36, xmax = x + 0.36, ymin = ymin, ymax = ymax, fill = type)) +
-  geom_text(aes(x = x, y = ymax, label = lab, colour = type),
-            vjust = -0.6, size = 3.7, fontface = "bold") +
-  scale_fill_manual(values = wf_cols, guide = "none") +
-  scale_colour_manual(values = c(total = clim$text, add = clim$rose, cut = clim$fell),
+fig02 <- ggplot(bars, aes(step, change, fill = type)) +
+  geom_col(width = 0.66) +
+  geom_hline(yintercept = 0, colour = clim$subtext, linewidth = 0.5) +
+  geom_vline(xintercept = n_reg + 0.5, colour = clim$rule, linetype = "dashed", linewidth = 0.4) +
+  geom_text(aes(label = lab, colour = type, vjust = ifelse(change >= 0, -0.6, 1.6)),
+            size = 3.7, fontface = "bold") +
+  scale_fill_manual(values = c(add = clim$rose, cut = clim$fell, total = clim$beige),
+                    guide = "none") +
+  scale_colour_manual(values = c(add = clim$rose, cut = clim$fell, total = clim$beige),
                       guide = "none") +
-  scale_x_continuous(breaks = wf$x, labels = levels(wf$step),
-                     expand = expansion(add = 0.5)) +
-  scale_y_continuous(labels = label_number(suffix = " Gt"),
-                     expand = expansion(mult = c(0, 0.08))) +
+  scale_y_continuous(labels = function(x) paste0(ifelse(x > 0, "+", ifelse(x < 0, "\u2212", "")), abs(x), " Gt"),
+                     expand = expansion(mult = c(0.12, 0.1))) +
   labs(title = paste0("East Asia & Pacific added ", number(eap_add, 0.1),
-                      " Gt of the ", number(added, 0.1),
-                      " Gt rise in world emissions since ", base_year),
-       subtitle = paste0("Change in annual greenhouse gas emissions by region, ", base_year,
-                         " to ", latest, ", billion tonnes of CO₂-equivalent (Gt).\n",
-                         "Amber = region added emissions, mint = region cut emissions"),
+                      " Gt of the world's ", number(added, 0.1), " Gt increase"),
+       subtitle = paste0("Change in each region's annual greenhouse gas emissions, ", base_year,
+                         " to ", latest, ", billion tonnes of CO\u2082-equivalent (Gt).\n",
+                         "Amber = region added emissions, mint = region cut emissions; ",
+                         "the beige bar is the net change for the whole world"),
        x = NULL, y = NULL) +
   theme_climate() +
   theme(panel.grid.major.x = element_blank(),
         axis.text.x = element_text(colour = clim$text, size = rel(0.85), lineheight = 0.95))
-save_fig(fig01, "fig01_growth_waterfall", width = 10.5, height = 6)
+save_fig(fig02, "fig02_region_change_bars", width = 10.5, height = 6)
 
 # =============================================================================
-# FIG 2. How each region's share changed (line chart)
+# FIG 3. How each region's share changed (line chart)
 #   - three regions in colour, the other four as thin grey context
 #   - labels at the line ends give the change since 1990 in percentage points
 #   - the year East Asia & Pacific became the largest region is marked
@@ -179,7 +197,7 @@ end_labels <- fig02_data |>
   left_join(select(pts_change, region, change), by = "region") |>
   mutate(lab = paste0(region, "  ", ifelse(change > 0, "+", "−"), abs(change), " pts"))
 
-fig02 <- ggplot(fig02_data, aes(year, share, group = region)) +
+fig03 <- ggplot(fig02_data, aes(year, share, group = region)) +
   geom_line(data = filter(fig02_data, !is_focus),
             colour = clim$context3, linewidth = 0.7) +
   geom_line(data = filter(fig02_data, is_focus),
@@ -214,11 +232,11 @@ fig02 <- ggplot(fig02_data, aes(year, share, group = region)) +
   theme_climate() +
   theme(panel.grid.major.x = element_blank(),
         plot.margin = margin(14, 230, 12, 14))
-save_fig(fig02, "fig02_region_share_lines", width = 10.5, height = 5.8)
+save_fig(fig03, "fig03_region_share_lines", width = 10.5, height = 5.8)
 
 # ---- Numbers behind the figures (for your own writing) ----------------------
 cat("\nWorld total (Gt):", number(tot_start, 0.1), "->", number(tot_end, 0.1),
-    " (added", number(added, 0.1), "Gt)\n")
+    " (added", number(added, 0.1), "Gt,", growth_pct, "%)\n")
 cat("East Asia & Pacific became the largest region in", lead_year, "\n")
 print(reg_change |> transmute(region, start_gt = round(start / 1000, 1),
                               end_gt = round(end / 1000, 1), change_gt = round(change, 1)))

@@ -8,7 +8,7 @@
 # Design notes (course readings):
 #   - Colour highlights the subject; grey is context (project requirements).
 #   - One meaning per colour across the whole page: amber = rose / above,
-#     mint = fell / below, sage grey = little change / context. Green for a
+#     mint = fell / below, beige/taupe = totals, little change or context. Green for a
 #     falling share also matches its everyday "good news" meaning
 #     (Schloss et al., 2019, colour-meaning associations).
 #   - Amber vs. teal-green differ in both hue and lightness, so they stay
@@ -24,22 +24,25 @@ library(ggplot2)
 library(dplyr)
 
 # ---- Core colours ------------------------------------------------------------
-# "Forest" palette: muted green background, off-white text, sage greys,
-# warm amber for "rising" and soft mint for "falling".
+# "Forest & sand" palette: muted forest-green background, off-white text,
+# warm beige and taupe-brown for neutral/context marks, amber for "rising"
+# and soft mint for "falling".
 clim <- list(
   bg       = "#1E2F28",   # page and plot background (muted forest green)
-  text     = "#F1F4EF",   # main text (off-white)
-  subtext  = "#B4C2BA",   # subtitles, axis text
-  grid     = "#2C4239",   # gridlines (low contrast)
-  rule     = "#6B8077",   # reference lines
+  text     = "#F3EFE6",   # main text (warm off-white)
+  subtext  = "#C9BDA8",   # subtitles, axis text (light sand)
+  grid     = "#2E433A",   # gridlines (low contrast)
+  rule     = "#7A6F5E",   # reference lines (taupe)
   rose     = "#F0B44C",   # amber: rose / above average
   rose_lt  = "#F6D597",   # light amber
   fell     = "#8ED3B9",   # mint: fell / below
   fell_lt  = "#C3E8DA",   # light mint
-  context  = "#6F847B",   # sage greys: context
-  context2 = "#8B9E95",
-  context3 = "#53685F",
-  context4 = "#A8B8B0"
+  beige    = "#E3D3B4",   # beige: totals and neutral highlights
+  brown    = "#A9825A",   # warm brown: secondary neutral
+  context  = "#8E8170",   # warm taupes: context
+  context2 = "#A8998A",
+  context3 = "#6B5F52",
+  context4 = "#C4B6A2"
 )
 
 # ---- Regions -----------------------------------------------------------------

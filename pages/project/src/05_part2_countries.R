@@ -3,27 +3,27 @@
 # Location: pages/project/src/05_part2_countries.R
 # Purpose:  Part 2 of the project: which countries drove the shift, and how
 #           emissions compare per person. Each figure makes one point:
-#             fig03a  Which countries in Europe & Central Asia and North
+#             fig04a  Which countries in Europe & Central Asia and North
 #                     America lost the most share (bar chart)
-#             fig03b  Which countries elsewhere gained the most share
+#             fig04b  Which countries elsewhere gained the most share
 #                     (bar chart, same scale as 3a)
-#             fig04   Who joined and left the top 10 (slope chart)
-#             fig05   How large the biggest emitters' shares are (heatmap)
-#             fig06   Emissions per person for the 20 largest emitters
+#             fig06   Who joined and left the top 10 (slope chart)
+#             fig07   How large the biggest emitters' shares are (heatmap)
+#             fig07   Emissions per person for the 20 largest emitters
 #                     (dot chart against the world average)
 # Input:    pages/project/data/cleaned/countries_wide.Rds
-# Output:   pages/project/figs/fig03a_share_losers.png
-#           pages/project/figs/fig03b_share_gainers.png
-#           pages/project/figs/fig04_rank_slope.png
-#           pages/project/figs/fig05_country_share_heatmap.png
-#           pages/project/figs/fig06_emissions_per_person.png
+# Output:   pages/project/figs/fig04a_share_losers.png
+#           pages/project/figs/fig04b_share_gainers.png
+#           pages/project/figs/fig05_rank_slope.png
+#           pages/project/figs/fig06_country_share_heatmap.png
+#           pages/project/figs/fig07_emissions_per_person.png
 # Notes:    Run 01_get_wdi.R and 02_clean_wdi.R first.
 #           World totals = sum over countries (excludes land use / LULUCF and
 #           international aviation and shipping).
 # Design (course readings):
 #   - One message per figure, stated in the title (class slides on titles;
 #     Borkin et al., 2016).
-#   - 3a and 3b share the same axis range and size so they can be compared
+#   - 4a and 4b share the same axis range and size so they can be compared
 #     directly (Matlen et al., 2020); bars sorted by size (Fygenson et al.,
 #     2023); values printed on the bars (Boger et al., 2021).
 #   - Colour only what the message is about; grey for context; direct
@@ -84,9 +84,9 @@ ghg <- cw |> filter(year >= base_year, year <= latest, !is.na(ghg_total))
 world <- ghg |> group_by(year) |> summarise(world = sum(ghg_total), .groups = "drop")
 
 # =============================================================================
-# FIG 3a / 3b. Which countries lost and gained share
+# FIG 4a / 4b. Which countries lost and gained share
 #   - change in each country's share of world emissions, 1990 to latest
-#   - 3a: countries in Europe & Central Asia and North America (the two
+#   - 4a: countries in Europe & Central Asia and North America (the two
 #     regions that lost share); 3b: countries everywhere else
 #   - the top 8 in each are shown; the rest of each group is one grey bar,
 #     so the bars add up to the group's total change
@@ -142,7 +142,7 @@ bar_chart <- function(d, fill_col, title, subtitle, sign_chr) {
           axis.text.y = element_text(colour = clim$text, size = rel(1)))
 }
 
-fig03a <- bar_chart(
+fig04a <- bar_chart(
   losers, clim$fell,
   title = paste0("The US lost ", number(losers$size[losers$label == "US"], 0.1),
                  " points of world emissions, more than any other country\nin Europe or North America"),
@@ -151,9 +151,9 @@ fig03a <- bar_chart(
                     "Together these regions lost ", number(grp_loss, 0.1), " points; ",
                     "\"All other countries\" groups the remaining ", max(losers$n_rest, na.rm = TRUE)),
   sign_chr = "−")
-save_fig(fig03a, "fig03a_share_losers", width = 10, height = 5)
+save_fig(fig04a, "fig04a_share_losers", width = 10, height = 5)
 
-fig03b <- bar_chart(
+fig04b <- bar_chart(
   gainers, clim$rose,
   title = paste0("China alone gained ", number(gainers$size[gainers$label == "China"], 0.1),
                  " of the ", number(grp_gain, 0.1), " points picked up\nby the rest of the world"),
@@ -162,10 +162,10 @@ fig03b <- bar_chart(
                     "\"All other countries\" groups the remaining ", max(gainers$n_rest, na.rm = TRUE),
                     " (some gained, some lost)"),
   sign_chr = "+")
-save_fig(fig03b, "fig03b_share_gainers", width = 10, height = 5)
+save_fig(fig04b, "fig04b_share_gainers", width = 10, height = 5)
 
 # =============================================================================
-# FIG 4. Who joined and left the top 10 (slope chart)
+# FIG 5. Who joined and left the top 10 (slope chart)
 #   - two moments only, 1990 and the latest year
 #   - countries that moved 5+ places in colour (amber = up, mint = down)
 # =============================================================================
@@ -198,7 +198,7 @@ num_word <- function(n) c("No", "One", "Two", "Three", "Four", "Five", "Six")[n 
 move_cols <- c(Climbed = clim$rose, Fell = clim$fell, Stable = clim$context3)
 lab_cols  <- c(Climbed = clim$rose, Fell = clim$fell, Stable = clim$subtext)
 
-fig04 <- ggplot(slope) +
+fig05 <- ggplot(slope) +
   geom_segment(data = filter(slope, group == "Stable"),
                aes(x = 0, xend = 1, y = start, yend = end_plot),
                colour = clim$context3, linewidth = 0.9) +
@@ -236,10 +236,10 @@ fig04 <- ggplot(slope) +
   theme_climate() +
   theme(panel.grid.major = element_blank(),
         axis.text  = element_blank())
-save_fig(fig04, "fig04_rank_slope", width = 9, height = 7.5)
+save_fig(fig05, "fig05_rank_slope", width = 9, height = 7.5)
 
 # =============================================================================
-# FIG 5. How large the biggest emitters' shares are (heatmap)
+# FIG 6. How large the biggest emitters' shares are (heatmap)
 #   - today's 10 largest emitters, sorted largest to smallest
 #   - every 5 years plus the latest year; value printed in each cell
 #   - colour bar legend marked at 1, 2, 5, 10, 20 and 30%, light end = larger
@@ -258,7 +258,7 @@ heat <- ghg |>
 
 heat_order <- heat |> filter(year == latest) |> arrange(share) |> pull(country)
 
-heat_ramp   <- c("#2A443A", "#2F6150", "#3F8468", "#74AE82", "#C2DA98", "#F6F1BE")
+heat_ramp   <- c("#2A443A", "#2F6150", "#4A8A6A", "#9DB68A", "#D9C9A0", "#F6EBD3")  # forest -> sage -> sand -> cream
 heat_limits <- c(0.6, 32)
 heat_pal    <- function(x) gradient_n_pal(heat_ramp)(rescale(log10(x), from = log10(heat_limits)))
 
@@ -269,7 +269,7 @@ heat <- heat |>
 
 pct_of <- function(cty, yr) number(heat$share[heat$country == cty & heat$year == yr], 0.1)
 
-fig05 <- ggplot(heat, aes(year_f, country)) +
+fig06 <- ggplot(heat, aes(year_f, country)) +
   geom_tile(aes(fill = share), colour = clim$bg, linewidth = 1.2) +
   geom_text(aes(label = number(share, 0.1), colour = txt_col),
             size = 3.6, fontface = "bold") +
@@ -295,10 +295,10 @@ fig05 <- ggplot(heat, aes(year_f, country)) +
   guides(fill = guide_colourbar(title.position = "top",
                                 barwidth = unit(9, "cm"), barheight = unit(0.35, "cm"),
                                 ticks.colour = clim$bg))
-save_fig(fig05, "fig05_country_share_heatmap", width = 10, height = 6.6)
+save_fig(fig06, "fig06_country_share_heatmap", width = 10, height = 6.6)
 
 # =============================================================================
-# FIG 6. Emissions per person for the 20 largest emitters (dot chart)
+# FIG 7. Emissions per person for the 20 largest emitters (dot chart)
 #   - tonnes of CO2-equivalent per person, sorted
 #   - one accent colour: amber = above the world average, grey = below
 #   - world average shown as a labelled line; a thin stem joins each dot
@@ -318,7 +318,7 @@ pp20 <- per_person |>
 times_of <- function(cty) number(pp20$t_pp[pp20$country == cty] / world_avg, 0.1)
 top_pp   <- pp20 |> slice_max(t_pp, n = 1)
 
-fig06 <- ggplot(pp20, aes(t_pp, country)) +
+fig07 <- ggplot(pp20, aes(t_pp, country)) +
   geom_vline(xintercept = world_avg, colour = clim$subtext, linetype = "dashed") +
   annotate("text", x = world_avg, y = 20.9,
            label = paste0("World average: ", number(world_avg, 0.1), " t"),
@@ -342,12 +342,12 @@ fig06 <- ggplot(pp20, aes(t_pp, country)) +
   theme_climate() +
   theme(panel.grid.major.y = element_blank(),
         axis.text.y = element_text(colour = clim$text))
-save_fig(fig06, "fig06_emissions_per_person", width = 9.5, height = 7.5)
+save_fig(fig07, "fig07_emissions_per_person", width = 9.5, height = 7.5)
 
 # ---- Numbers behind the figures (for your own writing) ----------------------
-cat("\nFig 3a - share lost (pts):\n"); print(losers |> arrange(desc(size)))
-cat("\nFig 3b - share gained (pts):\n"); print(gainers |> arrange(desc(size)))
-cat("\nFig 4 - Ranks:\n"); print(slope |> arrange(end) |> select(country, start, end, move), n = Inf)
-cat("\nFig 6 - tonnes per person (world average ", number(world_avg, 0.1), "):\n", sep = "")
+cat("\nFig 4a - share lost (pts):\n"); print(losers |> arrange(desc(size)))
+cat("\nFig 4b - share gained (pts):\n"); print(gainers |> arrange(desc(size)))
+cat("\nFig 5 - Ranks:\n"); print(slope |> arrange(end) |> select(country, start, end, move), n = Inf)
+cat("\nFig 7 - tonnes per person (world average ", number(world_avg, 0.1), "):\n", sep = "")
 print(pp20 |> arrange(desc(t_pp)) |> transmute(country, t_pp = round(t_pp, 1),
                                                x_world = round(t_pp / world_avg, 1)), n = Inf)
