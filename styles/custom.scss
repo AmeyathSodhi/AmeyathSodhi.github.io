@@ -8,28 +8,28 @@ $headings-font-family:   "Source Serif 4", Georgia, serif;
 
 // Colours: dark climate palette, matched to the figures
 // (pages/project/src/functions/theme_climate.R)
-$clim-bg:      #0E1613;   // deep green-charcoal, same as the figure background
-$clim-surface: #15201C;   // slightly lighter panels (navbar, code, callouts)
-$clim-border:  #26342F;
-$clim-text:    #DDE5E0;   // off-white body text
-$clim-muted:   #A3B1AA;   // secondary text
-$clim-green:   #3BAE95;   // teal-green accent
-$clim-green-lt:#9DDCC9;   // light green for links
-$clim-amber:   #E8B04B;   // used sparingly: matches "share rose" in the figures
+$clim-bg:      #1E2F28;   // muted forest green, same as the figure background
+$clim-surface: #243830;   // slightly lighter panels (navbar, code, callouts)
+$clim-border:  #33493F;
+$clim-text:    #F1F4EF;   // off-white body text
+$clim-muted:   #B4C2BA;   // secondary text
+$clim-green:   #8ED3B9;   // teal-green accent
+$clim-green-lt:#C3E8DA;   // light green for links
+$clim-amber:   #F0B44C;   // used sparingly: matches "share rose" in the figures
 
-$body-bg:          $clim-bg;
-$body-color:       $clim-text;
+$body-bg:          #1E2F28;
+$body-color:       #F1F4EF;
 $headings-color:   #F3F6F2;
-$link-color:       $clim-green-lt;
-$text-muted:       $clim-muted;
-$border-color:     $clim-border;
-$code-color:       $clim-green-lt;
-$navbar-bg:        #0A110E;
-$navbar-fg:        #C9D4CE;
-$navbar-hl:        $clim-green-lt;
-$footer-bg:        $clim-bg;
-$footer-fg:        $clim-muted;
-$toc-color:        $clim-muted;
+$link-color:       #C3E8DA;
+$text-muted:       #B4C2BA;
+$border-color:     #33493F;
+$code-color:       #C3E8DA;
+$navbar-bg:        #1A2923;
+$navbar-fg:        #D9E2DC;
+$navbar-hl:        #C3E8DA;
+$footer-bg:        #1E2F28;
+$footer-fg:        #B4C2BA;
+$toc-color:        #B4C2BA;
 
 /*-- scss:rules --*/
 

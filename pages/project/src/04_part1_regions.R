@@ -1,31 +1,28 @@
 # ---------------------------------------------------------------------------
 # Script:   04_part1_regions.R
 # Location: pages/project/src/04_part1_regions.R
-# Purpose:  Part 1 of the project: where global greenhouse gas emissions come
-#           from, by World Bank region. Each figure makes one point:
-#             fig01  The world total grew, mostly because of East Asia
-#                    (2-layer stacked area)
-#             fig02  East Asia overtook Europe as the largest source
-#                    (line chart of regional shares)
-#             fig03  The gains and losses were concentrated in three regions
-#                    (diverging bar chart of change in share)
+# Purpose:  Part 1 of the project: where the growth in global greenhouse gas
+#           emissions came from, by World Bank region. Each figure makes one
+#           point:
+#             fig01  Where the extra emissions since 1990 came from
+#                    (waterfall chart)
+#             fig02  How each region's share of the world changed over time
+#                    (line chart)
 # Input:    pages/project/data/cleaned/countries_wide.Rds
-# Output:   pages/project/figs/fig01_world_total_area.png
+# Output:   pages/project/figs/fig01_growth_waterfall.png
 #           pages/project/figs/fig02_region_share_lines.png
-#           pages/project/figs/fig03_region_share_change.png
 # Notes:    Run 01_get_wdi.R and 02_clean_wdi.R first.
 #           Regional totals = sum of countries in each region (excludes land
 #           use / LULUCF and international aviation and shipping).
 # Design (course readings):
 #   - One message per figure, stated in the title (class slides on titles;
 #     Borkin et al., 2016).
-#   - Lines for trends over time, bars for comparing categories
-#     (Zacks & Tversky, 1999).
-#   - Colour only the regions the message is about; the rest are grey
-#     context, labelled directly instead of with a legend (Boger et al., 2021;
-#     course slides on attention).
-#   - Show differences directly rather than asking readers to compute them
-#     (Boger et al., 2021); sort bars by value (Fygenson et al., 2023).
+#   - Waterfall: each region's contribution is its own bar, so readers see
+#     the difference directly instead of judging layer thickness in a
+#     stacked area (Boger et al., 2021; Heer & Bostock, 2010).
+#   - Lines for trends over time (Zacks & Tversky, 1999); colour only the
+#     regions the message is about, grey for the rest, labels at the line
+#     ends instead of a legend (Boger et al., 2021).
 # ---------------------------------------------------------------------------
 
 library(here)
@@ -59,87 +56,128 @@ region_share <- region_year |>
   ungroup()
 
 x_breaks <- sort(unique(c(seq(base_year, latest, by = 5), latest)))
-focus    <- c("East Asia & Pacific", "Europe & Central Asia", "North America")
 
 # =============================================================================
-# FIG 1. The world total grew, mostly because of East Asia & Pacific
-#   - only two layers: East Asia & Pacific and everyone else, so the one
-#     comparison that matters is easy to see
-#   - world totals printed at both ends; y-axis starts at zero
+# FIG 1. Where the extra emissions came from (waterfall)
+#   - first bar: world total in 1990; one step per region (amber = added,
+#     mint = removed), sorted from largest addition to largest cut;
+#     last bar: world total in the latest year
+#   - every step labelled with its size, so nothing has to be estimated
 # =============================================================================
-fig01_data <- region_year |>
-  mutate(group = ifelse(region == "East Asia & Pacific",
-                        "East Asia & Pacific", "Rest of the world")) |>
-  group_by(year, group) |>
-  summarise(gt = sum(ghg) / 1000, .groups = "drop") |>
-  mutate(group = factor(group, levels = c("Rest of the world", "East Asia & Pacific")))
+reg_change <- region_year |>
+  filter(year %in% c(base_year, latest)) |>
+  mutate(when = ifelse(year == base_year, "start", "end")) |>
+  select(region, when, ghg) |>
+  pivot_wider(names_from = when, values_from = ghg) |>
+  mutate(change = (end - start) / 1000) |>               # Gt
+  arrange(desc(change))
 
-totals <- fig01_data |> group_by(year) |> summarise(gt = sum(gt), .groups = "drop")
-tot_start  <- totals$gt[totals$year == base_year]
-tot_end    <- totals$gt[totals$year == latest]
-eap        <- fig01_data |> filter(group == "East Asia & Pacific")
-eap_start  <- eap$gt[eap$year == base_year]
-eap_end    <- eap$gt[eap$year == latest]
-growth_pct <- round(100 * (tot_end / tot_start - 1))
-eap_pct    <- round(100 * (eap_end - eap_start) / (tot_end - tot_start))
+tot_start <- sum(reg_change$start) / 1000
+tot_end   <- sum(reg_change$end) / 1000
+added     <- tot_end - tot_start
+eap_add   <- reg_change$change[reg_change$region == "East Asia & Pacific"]
 
-fig01 <- ggplot(fig01_data, aes(year, gt, fill = group)) +
-  geom_area(colour = clim$bg, linewidth = 0.4) +
-  # layer labels inside the layers
-  annotate("text", x = 2016, y = eap_end * 0.45, label = "East Asia & Pacific",
-           colour = clim$bg, fontface = "bold", size = 4.2) +
-  annotate("text", x = 2016, y = eap_end + (tot_end - eap_end) * 0.45,
-           label = "Rest of the world", colour = clim$bg, fontface = "bold", size = 4.2) +
-  # world totals at each end
-  annotate("text", x = base_year, y = tot_start, vjust = -0.8, hjust = 0,
-           label = paste0(number(tot_start, 0.1), " Gt"),
-           colour = clim$text, fontface = "bold", size = 3.8) +
-  annotate("text", x = latest, y = tot_end, vjust = -0.8, hjust = 1,
-           label = paste0(number(tot_end, 0.1), " Gt"),
-           colour = clim$text, fontface = "bold", size = 3.8) +
-  scale_fill_manual(values = c("East Asia & Pacific" = clim$rose,
-                               "Rest of the world"   = clim$context4)) +
+# Short labels so the bars stay readable on the x-axis
+wf_label <- function(x) {
+  recode(x,
+    "East Asia & Pacific"                 = "East Asia\n& Pacific",
+    "South Asia"                          = "South\nAsia",
+    "Middle East, N. Africa, Afg. & Pak." = "Middle East,\nN. Africa,\nAfg. & Pak.",
+    "Sub-Saharan Africa"                  = "Sub-Saharan\nAfrica",
+    "Latin America & Carib."              = "Latin America\n& Carib.",
+    "Europe & Central Asia"               = "Europe &\nCentral Asia",
+    "North America"                       = "North\nAmerica")
+}
+
+wf <- bind_rows(
+  tibble(step = paste0(base_year, "\ntotal"), ymin = 0, ymax = tot_start,
+         type = "total", lab = paste0(number(tot_start, 0.1), " Gt")),
+  reg_change |>
+    mutate(step = wf_label(as.character(region)),
+           ymax_cum = tot_start + cumsum(change),
+           ymin_cum = ymax_cum - change) |>
+    transmute(step,
+              ymin = pmin(ymin_cum, ymax_cum),
+              ymax = pmax(ymin_cum, ymax_cum),
+              type = ifelse(change >= 0, "add", "cut"),
+              lab  = paste0(ifelse(change >= 0, "+", "−"), number(abs(change), 0.1))),
+  tibble(step = paste0(latest, "\ntotal"), ymin = 0, ymax = tot_end,
+         type = "total", lab = paste0(number(tot_end, 0.1), " Gt"))
+) |>
+  mutate(step = factor(step, levels = step),
+         x    = as.integer(step))
+
+# connector lines between the tops of consecutive steps
+wf_conn <- wf |>
+  mutate(level = case_when(type == "total" ~ ymax,
+                           type == "add"   ~ ymax,
+                           TRUE            ~ ymin)) |>
+  transmute(x = x + 0.36, xend = x + 1 - 0.36, y = level) |>
+  slice(-n())
+
+wf_cols <- c(total = clim$context4, add = clim$rose, cut = clim$fell)
+
+fig01 <- ggplot(wf) +
+  geom_segment(data = wf_conn, aes(x = x, xend = xend, y = y, yend = y),
+               colour = clim$rule, linewidth = 0.4, linetype = "dotted") +
+  geom_rect(aes(xmin = x - 0.36, xmax = x + 0.36, ymin = ymin, ymax = ymax, fill = type)) +
+  geom_text(aes(x = x, y = ymax, label = lab, colour = type),
+            vjust = -0.6, size = 3.7, fontface = "bold") +
+  scale_fill_manual(values = wf_cols, guide = "none") +
+  scale_colour_manual(values = c(total = clim$text, add = clim$rose, cut = clim$fell),
+                      guide = "none") +
+  scale_x_continuous(breaks = wf$x, labels = levels(wf$step),
+                     expand = expansion(add = 0.5)) +
   scale_y_continuous(labels = label_number(suffix = " Gt"),
-                     expand = expansion(mult = c(0, 0.12))) +
-  scale_x_continuous(breaks = x_breaks, expand = c(0, 0)) +
-  labs(title = paste0("World emissions grew ", growth_pct, "% after ", base_year,
-                      ", and East Asia & Pacific accounts for ", eap_pct,
-                      "% of that growth"),
-       subtitle = paste0("Annual greenhouse gas emissions, billion tonnes of CO₂-equivalent (Gt), ",
-                         base_year, "–", latest),
+                     expand = expansion(mult = c(0, 0.08))) +
+  labs(title = paste0("East Asia & Pacific added ", number(eap_add, 0.1),
+                      " Gt of the ", number(added, 0.1),
+                      " Gt rise in world emissions since ", base_year),
+       subtitle = paste0("Change in annual greenhouse gas emissions by region, ", base_year,
+                         " to ", latest, ", billion tonnes of CO₂-equivalent (Gt).\n",
+                         "Amber = region added emissions, mint = region cut emissions"),
        x = NULL, y = NULL) +
   theme_climate() +
-  theme(legend.position = "none",
-        panel.grid.major.x = element_blank())
-save_fig(fig01, "fig01_world_total_area", width = 10, height = 5.6)
+  theme(panel.grid.major.x = element_blank(),
+        axis.text.x = element_text(colour = clim$text, size = rel(0.85), lineheight = 0.95))
+save_fig(fig01, "fig01_growth_waterfall", width = 10.5, height = 6)
 
 # =============================================================================
-# FIG 2. East Asia & Pacific overtook Europe & Central Asia
-#   - each region's share of the world over time (a trend, so lines)
+# FIG 2. How each region's share changed (line chart)
 #   - three regions in colour, the other four as thin grey context
-#   - labels at the line ends replace the legend; the crossover year is marked
+#   - labels at the line ends give the change since 1990 in percentage points
+#   - the year East Asia & Pacific became the largest region is marked
 # =============================================================================
-cross_year <- region_share |>
-  filter(region %in% c("East Asia & Pacific", "Europe & Central Asia")) |>
-  select(year, region, share) |>
-  pivot_wider(names_from = region, values_from = share) |>
-  filter(`East Asia & Pacific` > `Europe & Central Asia`) |>
+focus <- c("East Asia & Pacific", "Europe & Central Asia", "North America")
+
+# first year East Asia & Pacific has the largest share of any region
+lead_year <- region_share |>
+  group_by(year) |>
+  slice_max(share, n = 1) |>
+  ungroup() |>
+  filter(region == "East Asia & Pacific") |>
   summarise(y = min(year)) |>
   pull(y)
-cross_share <- region_share |>
-  filter(year == cross_year, region == "East Asia & Pacific") |> pull(share)
+lead_share <- region_share |>
+  filter(year == lead_year, region == "East Asia & Pacific") |> pull(share)
 
 line_cols <- c("East Asia & Pacific"   = clim$rose,
                "Europe & Central Asia" = clim$fell,
                "North America"         = clim$fell_lt)
 
 fig02_data <- region_share |>
-  mutate(region = as.character(region),
-         is_focus = region %in% focus)
+  mutate(region = as.character(region), is_focus = region %in% focus)
+
+pts_change <- fig02_data |>
+  filter(year %in% c(base_year, latest)) |>
+  select(region, year, share, is_focus) |>
+  pivot_wider(names_from = year, values_from = share, names_prefix = "y") |>
+  mutate(change = round(100 * (.data[[paste0("y", latest)]] - .data[[paste0("y", base_year)]])))
 
 end_labels <- fig02_data |>
   filter(year == latest, is_focus) |>
-  mutate(lab = paste0(region, "  ", percent(share, 1)))
+  left_join(select(pts_change, region, change), by = "region") |>
+  mutate(lab = paste0(region, "  ", ifelse(change > 0, "+", "−"), abs(change), " pts"))
 
 fig02 <- ggplot(fig02_data, aes(year, share, group = region)) +
   geom_line(data = filter(fig02_data, !is_focus),
@@ -152,72 +190,36 @@ fig02 <- ggplot(fig02_data, aes(year, share, group = region)) +
             hjust = 0, nudge_x = 0.7, size = 3.7, fontface = "bold") +
   annotate("text", x = latest + 0.7, y = 0.07, label = "Four other regions",
            hjust = 0, colour = clim$subtext, size = 3.4) +
-  # crossover marker
-  annotate("point", x = cross_year, y = cross_share, shape = 21, size = 5,
+  # marker for the year East Asia & Pacific became the largest region
+  annotate("point", x = lead_year, y = lead_share, shape = 21, size = 5,
            stroke = 1.2, colour = clim$text, fill = NA) +
-  annotate("text", x = cross_year + 1, y = cross_share + 0.045,
-           label = paste0("Largest source from ", cross_year), hjust = 0.5,
-           colour = clim$text, size = 3.5) +
+  annotate("segment", x = lead_year, xend = lead_year,
+           y = lead_share + 0.012, yend = lead_share + 0.075,
+           colour = clim$subtext, linewidth = 0.4) +
+  annotate("text", x = lead_year, y = lead_share + 0.085,
+           label = paste0(lead_year, ": East Asia & Pacific becomes\nthe largest-emitting region"),
+           hjust = 0.1, vjust = 0, colour = clim$text, size = 3.5, lineheight = 1) +
   scale_colour_manual(values = line_cols, guide = "none") +
   scale_y_continuous(labels = percent, limits = c(0, 0.45),
                      breaks = seq(0, 0.4, 0.1),
                      expand = expansion(mult = c(0, 0.02))) +
   scale_x_continuous(breaks = x_breaks, expand = expansion(add = c(0.5, 0))) +
   coord_cartesian(xlim = c(base_year, latest), clip = "off") +
-  labs(title = paste0("East Asia & Pacific overtook Europe & Central Asia as the ",
-                      "largest source of emissions in ", cross_year),
+  labs(title = paste0("East Asia & Pacific's share of world emissions nearly doubled,\n",
+                      "while Europe's and North America's shrank"),
        subtitle = paste0("Each region's share of global greenhouse gas emissions, ",
-                         base_year, "–", latest),
+                         base_year, "–", latest,
+                         ". Labels show the change since ", base_year, " in percentage points"),
        x = NULL, y = NULL) +
   theme_climate() +
   theme(panel.grid.major.x = element_blank(),
-        plot.margin = margin(14, 210, 12, 14))
-save_fig(fig02, "fig02_region_share_lines", width = 10.5, height = 5.6)
-
-# =============================================================================
-# FIG 3. The gains and losses were concentrated in three regions
-#   - change in share, 1990 to latest, as bars sorted from largest gain to
-#     largest loss; the number is printed on each bar
-#   - amber = gained share, green = lost share
-# =============================================================================
-fig03_data <- region_share |>
-  filter(year %in% c(base_year, latest)) |>
-  select(region, year, share) |>
-  pivot_wider(names_from = year, values_from = share, names_prefix = "y") |>
-  rename(start = !!paste0("y", base_year), end = !!paste0("y", latest)) |>
-  mutate(change = 100 * (end - start),                    # percentage points
-         region = fct_reorder(as.character(region), change),
-         dir    = ifelse(change >= 0, "gain", "loss"),
-         lab    = paste0(ifelse(change >= 0, "+", "−"),
-                         number(abs(change), 0.1), " pts"))
-
-# largest move by any region other than the three in focus (for the title)
-other_max <- fig03_data |> filter(!region %in% focus) |> pull(change) |> abs() |> max()
-stopifnot(other_max < 5)
-
-fig03 <- ggplot(fig03_data, aes(change, region, fill = dir)) +
-  geom_col(width = 0.65) +
-  geom_vline(xintercept = 0, colour = clim$subtext, linewidth = 0.5) +
-  geom_text(aes(label = lab, colour = dir,
-                hjust = ifelse(change >= 0, -0.15, 1.15)),
-            size = 3.7, fontface = "bold") +
-  scale_fill_manual(values = c(gain = clim$rose, loss = clim$fell), guide = "none") +
-  scale_colour_manual(values = c(gain = clim$rose, loss = clim$fell), guide = "none") +
-  scale_x_continuous(labels = function(x) paste0(ifelse(x > 0, "+", ""), x),
-                     expand = expansion(mult = 0.18)) +
-  labs(title = "Three regions account for almost all of the shift; no other region moved by more than 5 points",
-       subtitle = paste0("Change in each region's share of global greenhouse gas emissions, ",
-                         base_year, " to ", latest, " (percentage points)"),
-       x = NULL, y = NULL) +
-  theme_climate() +
-  theme(panel.grid.major.y = element_blank(),
-        axis.text.y = element_text(colour = clim$text, size = rel(1)))
-save_fig(fig03, "fig03_region_share_change", width = 10, height = 5)
+        plot.margin = margin(14, 230, 12, 14))
+save_fig(fig02, "fig02_region_share_lines", width = 10.5, height = 5.8)
 
 # ---- Numbers behind the figures (for your own writing) ----------------------
 cat("\nWorld total (Gt):", number(tot_start, 0.1), "->", number(tot_end, 0.1),
-    " | East Asia & Pacific:", number(eap_start, 0.1), "->", number(eap_end, 0.1), "\n")
-cat("East Asia & Pacific became the largest source in", cross_year, "\n")
-print(fig03_data |> arrange(desc(change)) |>
-        transmute(region, start = percent(start, 0.1), end = percent(end, 0.1),
-                  change_pts = round(change, 1)))
+    " (added", number(added, 0.1), "Gt)\n")
+cat("East Asia & Pacific became the largest region in", lead_year, "\n")
+print(reg_change |> transmute(region, start_gt = round(start / 1000, 1),
+                              end_gt = round(end / 1000, 1), change_gt = round(change, 1)))
+print(pts_change |> select(region, change))
