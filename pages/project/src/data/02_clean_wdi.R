@@ -7,14 +7,15 @@
 # Output:   pages/project/data/cleaned/countries_wide.Rds
 #           pages/project/data/cleaned/countries_long.Rds
 #           pages/project/data/cleaned/aggregates_long.Rds
-# Notes:    Run 01_get_wdi.R first. Run from the project root.
+# Notes:    Run 01_get_wdi.R first. File paths are managed with {here}.
 # ---------------------------------------------------------------------------
 
+library(here)
 library(dplyr)
 library(tidyr)
 
-wdi_raw <- readRDS("pages/project/data/wdi_raw.Rds")
-labels  <- readRDS("pages/project/data/wdi_indicator_labels.Rds")
+wdi_raw <- readRDS(here("pages", "project", "data", "wdi_raw.Rds"))
+labels  <- readRDS(here("pages", "project", "data", "wdi_indicator_labels.Rds"))
 
 value_vars <- labels$var
 
@@ -43,11 +44,11 @@ countries_long  <- to_long(countries_wide)
 aggregates_long <- to_long(aggregates_wide)
 
 # ---- Save -------------------------------------------------------------------
-dir.create("pages/project/data/cleaned", recursive = TRUE, showWarnings = FALSE)
+dir.create(here("pages", "project", "data", "cleaned"), recursive = TRUE, showWarnings = FALSE)
 
-saveRDS(countries_wide,  "pages/project/data/cleaned/countries_wide.Rds")
-saveRDS(countries_long,  "pages/project/data/cleaned/countries_long.Rds")
-saveRDS(aggregates_long, "pages/project/data/cleaned/aggregates_long.Rds")
+saveRDS(countries_wide,  here("pages", "project", "data", "cleaned", "countries_wide.Rds"))
+saveRDS(countries_long,  here("pages", "project", "data", "cleaned", "countries_long.Rds"))
+saveRDS(aggregates_long, here("pages", "project", "data", "cleaned", "aggregates_long.Rds"))
 
 # ---- Coverage check: which years and how many countries per indicator -------
 coverage <- countries_long |>

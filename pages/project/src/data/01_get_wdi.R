@@ -9,9 +9,10 @@
 #           pages/project/data/wdi_indicator_labels.Rds
 # Source:   World Bank, World Development Indicators (CC BY 4.0).
 #           GHG series (EN.GHG.*) originate from EDGAR (JRC/IEA).
-# Notes:    Run from the project root (where the .Rproj lives).
+# Notes:    File paths are managed with {here}.
 # ---------------------------------------------------------------------------
 
+library(here)
 library(WDI)
 
 # ---- Indicators -------------------------------------------------------------
@@ -57,9 +58,9 @@ wdi_raw <- WDI(
 )
 
 # ---- Save raw data ----------------------------------------------------------
-dir.create("pages/project/data", recursive = TRUE, showWarnings = FALSE)
+dir.create(here("pages", "project", "data"), recursive = TRUE, showWarnings = FALSE)
 
-saveRDS(wdi_raw, "pages/project/data/wdi_raw.Rds", compress = "xz")
+saveRDS(wdi_raw, here("pages", "project", "data", "wdi_raw.Rds"), compress = "xz")
 
 # Indicator code -> full World Bank name, for axis labels and documentation.
 # Labels come from the downloaded data's "label" attribute; if a label is
@@ -81,6 +82,6 @@ labels <- data.frame(
   name = mapply(get_name, names(indicators), unname(indicators),
                 USE.NAMES = FALSE)
 )
-saveRDS(labels, "pages/project/data/wdi_indicator_labels.Rds")
+saveRDS(labels, here("pages", "project", "data", "wdi_indicator_labels.Rds"))
 
 message("Saved ", nrow(wdi_raw), " rows x ", ncol(wdi_raw), " columns.")

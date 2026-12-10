@@ -1,61 +1,5 @@
 [
   {
-    "objectID": "pages/project/page01.html",
-    "href": "pages/project/page01.html",
-    "title": "This is the pages/project/page01.qmd title",
-    "section": "",
-    "text": "This is a Quarto website. This is a file for a decidated page for your website. This file is only needed if you do not build your website as a single page in pages/index.qmd"
-  },
-  {
-    "objectID": "pages/project/page01.html#this-is-a-header",
-    "href": "pages/project/page01.html#this-is-a-header",
-    "title": "This is the pages/project/page01.qmd title",
-    "section": "This is a header",
-    "text": "This is a header\nWith content …\n\nAnd a sub-header\nAnd more content …\nalong with full URL links https://quarto.org/docs/websites or labelled Claremont McKenna College links.\n\n\nAnd a code block"
-  },
-  {
-    "objectID": "pages/project/page01.html#plot-header",
-    "href": "pages/project/page01.html#plot-header",
-    "title": "This is the pages/project/page01.qmd title",
-    "section": "Plot Header",
-    "text": "Plot Header"
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "My Motivation",
-    "section": "",
-    "text": "My interest in sustainable technologies made climate data a natural place to start. Studying economics, I’ve learned that growth and emissions tend to move together, and I wanted to see that relationship in the actual numbers and this project provides just that oppurtunity."
-  },
-  {
-    "objectID": "about.html#why-this-project",
-    "href": "about.html#why-this-project",
-    "title": "My Motivation",
-    "section": "",
-    "text": "My interest in sustainable technologies made climate data a natural place to start. Studying economics, I’ve learned that growth and emissions tend to move together, and I wanted to see that relationship in the actual numbers and this project provides just that oppurtunity."
-  },
-  {
-    "objectID": "about.html#what-i-wanted-to-find-out",
-    "href": "about.html#what-i-wanted-to-find-out",
-    "title": "My Motivation",
-    "section": "What I wanted to find out",
-    "text": "What I wanted to find out\nI set out to see how the world’s carbon emissions have shifted between regions and countries since 1990. Total emissions tell only part of the story. Who is producing the most harmful emissions, and how that has changed, says a lot about where economic growth has happened over the last three decades."
-  },
-  {
-    "objectID": "about.html#what-i-hope-readers-take-away",
-    "href": "about.html#what-i-hope-readers-take-away",
-    "title": "My Motivation",
-    "section": "What I hope readers take away",
-    "text": "What I hope readers take away\nI hope readers come away with a clearer sense of how much the map of global emissions has changed since 1990, and why that matters when we talk about who is responsible for reducing global emissions"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Ameyath Sodhi",
-    "section": "",
-    "text": "My name is Ameyath, I’m a senior at Claremont McKenna College studying Economics and Data Science. I’m interested in a career in growth equity, where I hope to work with companies that are scaling and the people building them.\nOutside of school, I play on CMC’s club lacrosse team and follow Soccer and Formula 1 closely. I’ve also been interested in sustainable technologies for some time, especially how economies change the way they produce and use energy. That interest led me to this project, which looks at how countries’ energy profiles have shifted alongside their economic development.\nDownload my resume"
-  },
-  {
     "objectID": "pages/project/index.html",
     "href": "pages/project/index.html",
     "title": "Shifting Sources: How the Composition of Global Greenhouse Gas Emissions Changed, 1990–2024",
@@ -116,7 +60,7 @@
     "href": "pages/project/index.html#data-source",
     "title": "Shifting Sources: How the Composition of Global Greenhouse Gas Emissions Changed, 1990–2024",
     "section": "Data source",
-    "text": "Data source\nData: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. From Figure 8 on, figures cover carbon dioxide only. GDP per person is in constant 2015 US dollars. Since 2024 the World Bank groups Afghanistan and Pakistan with the Middle East & North Africa region. This site is not affiliated with or endorsed by the World Bank.\nCode: pages/project/src/data/01_get_wdi.R, pages/project/src/data/02_clean_wdi.R, pages/project/src/04_part1_regions.R, pages/project/src/05_part2_countries.R, pages/project/src/06_part3_co2.R, pages/project/src/functions/theme_climate.R."
+    "text": "Data source\nData: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. From Figure 9 on, figures cover carbon dioxide only. GDP per person is in constant 2015 US dollars. Since 2024 the World Bank groups Afghanistan and Pakistan with the Middle East & North Africa region. This site is not affiliated with or endorsed by the World Bank.\nCode: pages/project/src/data/01_get_wdi.R, pages/project/src/data/02_clean_wdi.R, pages/project/src/04_part1_regions.R, pages/project/src/05_part2_countries.R, pages/project/src/06_part3_co2.R, pages/project/src/functions/theme_climate.R."
   },
   {
     "objectID": "pages/project/index.html#readings-that-guided-the-design",
@@ -131,5 +75,47 @@
     "title": "Shifting Sources: How the Composition of Global Greenhouse Gas Emissions Changed, 1990–2024",
     "section": "Integrity disclosure",
     "text": "Integrity disclosure\n[WRITE: your integrity / AI disclosure statement, as your professor asked.]"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "My Motivation",
+    "section": "",
+    "text": "My interest in sustainable technologies made climate data a natural place to start. Studying economics, I’ve learned that growth and emissions tend to move together, and I wanted to see that relationship in the actual numbers and this project provides just that oppurtunity."
+  },
+  {
+    "objectID": "about.html#why-this-project",
+    "href": "about.html#why-this-project",
+    "title": "My Motivation",
+    "section": "",
+    "text": "My interest in sustainable technologies made climate data a natural place to start. Studying economics, I’ve learned that growth and emissions tend to move together, and I wanted to see that relationship in the actual numbers and this project provides just that oppurtunity."
+  },
+  {
+    "objectID": "about.html#what-i-wanted-to-find-out",
+    "href": "about.html#what-i-wanted-to-find-out",
+    "title": "My Motivation",
+    "section": "What I wanted to find out",
+    "text": "What I wanted to find out\nI set out to see how the world’s carbon emissions have shifted between regions and countries since 1990. Total emissions tell only part of the story. Who is producing the most harmful emissions, and how that has changed, says a lot about where economic growth has happened over the last three decades."
+  },
+  {
+    "objectID": "about.html#what-i-hope-readers-take-away",
+    "href": "about.html#what-i-hope-readers-take-away",
+    "title": "My Motivation",
+    "section": "What I hope readers take away",
+    "text": "What I hope readers take away\nI hope readers come away with a clearer sense of how much the map of global emissions has changed since 1990, and why that matters when we talk about who is responsible for reducing global emissions"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Ameyath Sodhi",
+    "section": "",
+    "text": "My name is Ameyath, I’m a senior at Claremont McKenna College studying Economics and Data Science. I’m interested in a career in growth equity, where I hope to work with companies that are scaling and the people building them.\nOutside of school, I play on CMC’s club lacrosse team and follow Soccer and Formula 1 closely. I’ve also been interested in sustainable technologies for some time, especially how economies change the way they produce and use energy. That interest led me to this project, which looks at how countries’ energy profiles have shifted alongside their economic development.\nDownload my resume"
+  },
+  {
+    "objectID": "now.html",
+    "href": "now.html",
+    "title": "Now",
+    "section": "",
+    "text": "[WRITE: a few short lines on what you are doing now: for example your final semester, what you are studying, what you are working on outside class, and what you are reading or learning. See https://nownownow.com/about for the idea behind a Now page.]\nLast updated: December 2026"
   }
 ]

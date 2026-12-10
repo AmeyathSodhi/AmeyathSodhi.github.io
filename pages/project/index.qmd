@@ -118,7 +118,7 @@ For the final chart, I wanted to compare changes in income per person with chang
 
 ## Data source
 
-Data: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. From Figure 8 on, figures cover carbon dioxide only. GDP per person is in constant 2015 US dollars. Since 2024 the World Bank groups Afghanistan and Pakistan with the Middle East & North Africa region. This site is not affiliated with or endorsed by the World Bank.
+Data: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. From Figure 9 on, figures cover carbon dioxide only. GDP per person is in constant 2015 US dollars. Since 2024 the World Bank groups Afghanistan and Pakistan with the Middle East & North Africa region. This site is not affiliated with or endorsed by the World Bank.
 
 Code: `pages/project/src/data/01_get_wdi.R`, `pages/project/src/data/02_clean_wdi.R`, `pages/project/src/04_part1_regions.R`, `pages/project/src/05_part2_countries.R`, `pages/project/src/06_part3_co2.R`, `pages/project/src/functions/theme_climate.R`.
 

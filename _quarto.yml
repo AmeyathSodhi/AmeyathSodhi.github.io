@@ -6,6 +6,7 @@ project:
   render:
     - "index.qmd"                    # index/landing page
     - "about.qmd"                    # motivation page
+    - "now.qmd"                      # now page
     - "pages/"                       # page files
     - "!pages/project/page01.qmd"    # don't render the template example page
     - "!posts/"                      # don't render blog posts
@@ -21,6 +22,9 @@ website:
 
       - href: about.qmd
         text: "My Motivation"
+
+      - href: now.qmd
+        text: "Now"
 
       - href: files/resume.pdf
         text: Resume

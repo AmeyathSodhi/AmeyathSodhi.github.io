@@ -336,7 +336,8 @@ fig07 <- ggplot(pp20, aes(t_pp, country)) +
   scale_y_discrete(expand = expansion(add = c(0.6, 1.4))) +
   labs(title = paste0("The average person in ", top_pp$country, " emits ",
                       times_of(top_pp$country), " times the world average;\nthe average person in India emits ",
-                      ifelse(as.numeric(times_of("India")) < 0.5, "less than half", "about half")),
+                      ifelse(pp20$t_pp[pp20$country == "India"] / world_avg < 0.5,
+                             "less than half", "about half")),
        subtitle = paste0("Greenhouse gas emissions per person, tonnes of CO₂-equivalent, ",
                          latest, ", for the 20 largest emitters.\n",
                          "Amber = above the world average"),
