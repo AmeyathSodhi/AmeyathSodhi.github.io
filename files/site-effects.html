@@ -1,0 +1,23 @@
+<!-- Fade page sections in as they scroll into view. Included on every page
+     by _quarto.yml (include-after-body). If JavaScript is off, nothing is
+     hidden, because the .reveal class is only added here. -->
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var targets = document.querySelectorAll(
+    'main.content > p, main.content > section > p, main.content img, ' +
+    '.chart-card, main.content h2, .callout, .about-entity');
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  targets.forEach(function (el) {
+    // anything already on screen when the page loads shows straight away
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight) return;
+    el.classList.add('reveal');
+    obs.observe(el);
+  });
+})();
+</script>

@@ -6,15 +6,18 @@ project:
   render:
     - "index.qmd"                    # index/landing page
     - "about.qmd"                    # motivation page
-    - "now.qmd"                      # now page
+    - "ai.qmd"                       # AI disclosure page
     - "pages/"                       # page files
     - "!pages/project/page01.qmd"    # don't render the template example page
     - "!posts/"                      # don't render blog posts
+  resources:
+    - "files/img/"                   # background artwork used by styles/custom.scss
 
   preview:
     port: 1909
 
 website:
+  page-navigation: true
   navbar:
     left:
       - href: index.qmd
@@ -23,14 +26,14 @@ website:
       - href: about.qmd
         text: "My Motivation"
 
-      - href: now.qmd
-        text: "Now"
+      - text: "Project: Shifting Sources"
+        href: pages/project/index.qmd
+
+      - href: ai.qmd
+        text: "AI Disclosure"
 
       - href: files/resume.pdf
         text: Resume
-
-      - text: "Project: Shifting Sources"
-        href: pages/project/index.qmd
 
     right:
       - icon: github
@@ -38,8 +41,13 @@ website:
       - icon: linkedin
         href: https://www.linkedin.com/in/ameyath-sodhi/
 
+  page-footer:
+    left: "Data: World Bank, World Development Indicators (CC BY 4.0). Not affiliated with or endorsed by the World Bank."
+    right: "Ameyath Sodhi · Claremont McKenna College"
+
 format:
   html:
     theme:
       - darkly
       - styles/custom.scss
+    include-after-body: files/site-effects.html

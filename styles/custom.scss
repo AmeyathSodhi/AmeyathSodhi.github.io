@@ -6,43 +6,151 @@
 $font-family-sans-serif: "Inter", system-ui, -apple-system, sans-serif;
 $headings-font-family:   "Source Serif 4", Georgia, serif;
 
-// Colours: dark climate palette, matched to the figures
+// Colours: dark "forest & earth" palette, matched to the figures
 // (pages/project/src/functions/theme_climate.R)
 $clim-bg:      #1E2F28;   // muted forest green, same as the figure background
-$clim-surface: #243830;   // slightly lighter panels (navbar, code, callouts)
+$clim-deep:    #13221C;   // deepest forest green
+$clim-surface: #243830;   // slightly lighter panels
 $clim-border:  #33493F;
 $clim-text:    #F3EFE6;   // off-white body text
 $clim-muted:   #C9BDA8;   // secondary text
-$clim-green:   #8ED3B9;   // teal-green accent
-$clim-green-lt:#C3E8DA;   // light green for links
-$clim-amber:   #F0B44C;   // used sparingly: matches "share rose" in the figures
+$clim-green:   #8ED3B9;   // mint accent
+$clim-green-lt:#C3E8DA;   // light mint for links
+$clim-amber:   #F0B44C;   // amber: matches "share rose" in the figures
 $clim-beige:   #E3D3B4;   // headings and highlights
 $clim-brown:   #A9825A;   // warm brown accent lines
+$clim-bark:    #2E2418;   // dark bark brown
 $clim-walnut:  #2A251D;   // navbar
 
-$body-bg:          #1E2F28;
-$body-color:       #F3EFE6;
-$headings-color:   #E3D3B4;
-$link-color:       #C3E8DA;
-$text-muted:       #C9BDA8;
-$border-color:     #33493F;
-$code-color:       #C3E8DA;
-$navbar-bg:        #2A251D;
-$navbar-fg:        #E3D3B4;
-$navbar-hl:        #C3E8DA;
-$footer-bg:        #1E2F28;
-$footer-fg:        #C9BDA8;
-$toc-color:        #C9BDA8;
+$body-bg:          $clim-bg;
+$body-color:       $clim-text;
+$headings-color:   $clim-beige;
+$link-color:       $clim-green-lt;
+$text-muted:       $clim-muted;
+$border-color:     $clim-border;
+$code-color:       $clim-green-lt;
+$navbar-bg:        rgba(26, 22, 16, 0.82);
+$navbar-fg:        $clim-beige;
+$navbar-hl:        $clim-green-lt;
+$footer-bg:        transparent;
+$footer-fg:        $clim-muted;
+$toc-color:        $clim-muted;
 
 /*-- scss:rules --*/
 
-// Comfortable reading width and line spacing
-main.content {
-  max-width: 900px;
-  line-height: 1.7;
+// ---------------------------------------------------------------------------
+// Background: a slow fade between forest green and earthy brown, with a
+// treeline along the bottom of the screen and a faint globe in the corner.
+// All artwork is original SVG in files/img/.
+// ---------------------------------------------------------------------------
+@keyframes earth-fade {
+  0%   { background-position: 0% 0%; }
+  50%  { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
 }
 
-// Headings
+body {
+  background: linear-gradient(135deg,
+              $clim-deep 0%, $clim-bg 25%, #2B2A1E 50%, $clim-bark 65%, $clim-bg 85%, $clim-deep 100%);
+  background-size: 300% 300%;
+  background-attachment: fixed;
+  animation: earth-fade 40s ease-in-out infinite;
+  min-height: 100vh;
+}
+
+// treeline fixed along the bottom of the window
+body::after {
+  content: "";
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 170px;
+  background: url("/files/img/treeline.svg") repeat-x bottom center / auto 170px;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+
+// faint globe in the top-right corner, slowly "breathing"
+@keyframes globe-breathe {
+  0%, 100% { opacity: 0.10; transform: translateY(0) rotate(0deg); }
+  50%      { opacity: 0.20; transform: translateY(-10px) rotate(6deg); }
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: 90px; right: -60px;
+  width: 340px; height: 340px;
+  background: url("/files/img/globe.svg") no-repeat center / contain;
+  animation: globe-breathe 18s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+// keep page content above the background artwork
+#quarto-content, .nav-footer, .quarto-title-banner {
+  position: relative;
+  z-index: 1;
+}
+#quarto-header { z-index: 1000; }   // keep Quarto's own fixed positioning
+
+// leave room at the bottom so the last lines of text clear the treeline
+#quarto-content { padding-bottom: 150px; }
+
+@media (prefers-reduced-motion: reduce) {
+  body, body::before { animation: none; }
+}
+@media (max-width: 768px) {
+  body::before { display: none; }          // no globe on phones
+  body::after  { height: 110px; background-size: auto 110px; }
+}
+
+// ---------------------------------------------------------------------------
+// Navbar: translucent bark-brown bar that blurs what scrolls under it
+// ---------------------------------------------------------------------------
+.navbar {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba($clim-brown, 0.6);
+  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.25);
+}
+.navbar-brand, .navbar .nav-link {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.navbar .nav-link.active {
+  color: $clim-green-lt !important;
+  border-bottom: 2px solid $clim-green;
+}
+
+// ---------------------------------------------------------------------------
+// Title banner (project page): Earth rising over a treeline
+// ---------------------------------------------------------------------------
+.quarto-title-banner {
+  background: url("/files/img/hero.svg") center bottom / cover no-repeat, $clim-deep !important;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid rgba($clim-brown, 0.6);
+  .quarto-title .title {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    color: #FFF8EC;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+  }
+  .quarto-title .subtitle, .description {
+    color: $clim-beige !important;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    max-width: 640px;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Text
+// ---------------------------------------------------------------------------
+main.content {
+  line-height: 1.75;
+  font-size: 1.04rem;
+}
 h1.title {
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -53,43 +161,106 @@ h1.title {
   font-weight: 400;
 }
 h2 {
-  margin-top: 2.75rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 2px solid $clim-brown;   // warm brown accent line
+  margin-top: 3.25rem;
+  padding-bottom: 0.45rem;
+  border-bottom: none;
+  position: relative;
+  &::after {                                  // short brown-to-amber rule
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 90px; height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, $clim-brown, $clim-amber);
+  }
 }
-h3 {
-  color: $clim-beige;
+h3 { color: $clim-beige; }
+
+// Figure labels such as "Figure 1. World Total Emissions"
+main p > strong:first-child:only-child,
+main p > strong:first-child {
+  color: $clim-amber;
+  letter-spacing: 0.02em;
 }
 
-// Figures share the page background, so no white cards; a thin border
-// separates each figure from the text around it
-main img:not(.about-image) {
+// ---------------------------------------------------------------------------
+// Figures: static images and interactive charts sit on the same card
+// ---------------------------------------------------------------------------
+main img:not(.about-image),
+.chart-card {
   background: $clim-bg;
-  border: 1px solid rgba($clim-beige, 0.25);
-  border-radius: 8px;
-  margin: 1.25rem 0 0.75rem 0;
+  border: 1px solid rgba($clim-beige, 0.18);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  margin: 1.5rem 0 0.9rem 0;
+}
+main img:not(.about-image) {
+  padding: 6px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+  }
+}
+.chart-card {
+  padding: 18px 18px 10px 18px;
+  .chart-title {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 1.12rem;
+    line-height: 1.35;
+    color: $clim-text;
+  }
+  .chart-subtitle {
+    color: $clim-muted;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin: 4px 0 8px 0;
+  }
+  .chart-hint {
+    color: $clim-green;
+    font-size: 0.8rem;
+    margin-top: 4px;
+    opacity: 0.85;
+    &::before { content: "\2197\00a0"; }     // small arrow
+  }
 }
 
-// Figure labels (e.g. "Figure 1: ...")
-.figure-caption, figcaption {
-  color: $clim-muted;
+// ---------------------------------------------------------------------------
+// Fade-in on scroll (the .reveal class is added by files/site-effects.html)
+// ---------------------------------------------------------------------------
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
 
-// Navbar
-.navbar {
-  border-bottom: 2px solid $clim-brown;
-  box-shadow: none;
+// ---------------------------------------------------------------------------
+// Callouts (used for data notes, readings and disclosure)
+// ---------------------------------------------------------------------------
+.callout {
+  background-color: rgba($clim-surface, 0.85) !important;
+  border-radius: 10px;
+  border-left-color: $clim-brown !important;
 }
-.navbar-brand, .navbar .nav-link {
-  font-weight: 500;
-}
-
-// Code and callouts sit on a slightly lighter surface
-pre, code, .callout {
-  background-color: $clim-surface;
+.callout .callout-header {
+  background-color: rgba($clim-bark, 0.6) !important;
 }
 
-// Tables
+// Table of contents
+#TOC, .sidebar nav[role="doc-toc"] {
+  a.active { color: $clim-amber !important; border-left-color: $clim-amber !important; }
+}
+
+// Code and tables
+pre, code { background-color: $clim-surface; }
 .table {
   --bs-table-color: #{$clim-text};
   --bs-table-border-color: #{$clim-border};
@@ -101,16 +272,16 @@ a {
   &:hover { text-decoration: underline; }
 }
 
-// Text selection in the accent colour
-::selection {
-  background: rgba($clim-green, 0.35);
-}
+::selection { background: rgba($clim-green, 0.35); }
 
-// Blockquotes and horizontal rules in warm tones
 blockquote {
   border-left: 3px solid $clim-brown;
   color: $clim-muted;
 }
-hr {
-  border-color: rgba($clim-beige, 0.3);
+hr { border-color: rgba($clim-beige, 0.3); }
+
+// Homepage photo: soft ring
+.about-entity .about-image {
+  border: 3px solid rgba($clim-beige, 0.35);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }

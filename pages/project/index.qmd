@@ -1,6 +1,10 @@
 ---
-title: "Shifting Sources: How the Composition of Global Greenhouse Gas Emissions Changed, 1990–2024"
-subtitle: "How the composition of global greenhouse gas emissions has changed since 1990"
+title: "Shifting Sources"
+subtitle: "How the composition of global greenhouse gas emissions changed, 1990–2024"
+title-block-banner: true
+toc: true
+toc-title: "On this page"
+toc-location: right
 ---
 
 ```{r, setup}
@@ -26,6 +30,7 @@ knitr::opts_knit$set(root.dir = here())
 source(here("pages", "project", "src", "04_part1_regions.R"))    # figures 1-3
 source(here("pages", "project", "src", "05_part2_countries.R"))  # figures 4a-7
 source(here("pages", "project", "src", "06_part3_co2.R"))        # figures 8-11
+source(here("pages", "project", "src", "07_interactive.R"))      # hover versions of 1, 3, 7, 9, 11
 ```
 
 ## Introduction
@@ -36,7 +41,15 @@ Rather than focusing on total emissions alone, I look at how the makeup of that 
 
 ## Where the growth came from
 
-![](/pages/project/figs/fig01_world_total_line.png){width=100% fig-alt="Line chart of annual world greenhouse gas emissions from 1990 to 2024, starting at 31.4 billion tonnes and rising to 51.5 billion tonnes, a 64% increase, with small dips around 2009 and 2020."}
+```{r, int01-chart}
+#| echo: false
+#| message: false
+#| warning: false
+
+# interactive version; the static image is still saved as
+# pages/project/figs/fig01_world_total_line.png
+int01
+```
 
 **Figure 1.** World Total Emissions
 
@@ -48,7 +61,15 @@ I started by looking at how global greenhouse gas emissions have changed over ti
 
 After looking at the global trend, I wanted to break the increase down by region to see where most of the additional emissions came from. East Asia and the Pacific accounted for 14.4 billion tonnes of the 20.1 billion tonne increase, roughly 72% of the global total. South Asia and the Middle East and North Africa also recorded substantial increases, while Europe and Central Asia were the largest region to reduce emissions. I used bars starting at zero to make the differences in the size of these changes easier to compare. The next chart looks at these regions from a different angle, focusing on their respective shares of global emissions rather than their absolute increases.
 
-![](/pages/project/figs/fig03_region_share_lines.png){width=100% fig-alt="Line chart of each World Bank region's share of world emissions from 1990 to 2024. East Asia and Pacific rises by 19 percentage points to 42% and becomes the largest-emitting region in 1997; Europe and Central Asia falls by 20 points and North America by 9 points. Four other regions stay below 10%."}
+```{r, int03-chart}
+#| echo: false
+#| message: false
+#| warning: false
+
+# interactive version; the static image is still saved as
+# pages/project/figs/fig03_region_share_lines.png
+int03
+```
 
 **Figure 3.** Regional Shares Over Time
 
@@ -78,7 +99,15 @@ I used a heatmap to look more closely at how the share of global emissions chang
 
 ## Emissions per person
 
-![](/pages/project/figs/fig07_emissions_per_person.png){width=100% fig-alt="Dot chart of greenhouse gas emissions per person in 2024 for the 20 largest emitters, against a world average of 6.4 tonnes. Saudi Arabia is highest at 23.8 tonnes, followed by Australia, Canada, Russia and the United States at 17 to 22 tonnes; China is at 11.0, India at 3.0 and Pakistan at 2.1."}
+```{r, int07-chart}
+#| echo: false
+#| message: false
+#| warning: false
+
+# interactive version; the static image is still saved as
+# pages/project/figs/fig07_emissions_per_person.png
+int07
+```
 
 **Figure 7.** Emissions Per Person
 
@@ -92,7 +121,15 @@ Looking at total emissions alone can make countries with large populations appea
 
 Before narrowing the rest of the project to carbon dioxide, I wanted to see how much each greenhouse gas contributes to total global emissions. CO₂ made up 73.8% of emissions in 2024, up from 69.6% in 1990, which explains why I decided to focus on it in the remaining charts. Methane's share declined over the same period, although its actual emissions still increased from 7.3 to 9.5 billion tonnes. F-gases also remained a relatively small part of the total, but their share grew from 1.2% to 2.9%. With CO₂ accounting for nearly three-quarters of global greenhouse gas emissions, I next wanted to examine how its growth compares with the expansion of the world economy.
 
-![](/pages/project/figs/fig09_economy_vs_co2.png){width=100% fig-alt="Line chart of the change since 1990 in world GDP and world carbon dioxide emissions. By 2024 the world economy has grown 168% while carbon dioxide emissions have grown 75%; both lines dip briefly in 2009 and 2020."}
+```{r, int09-chart}
+#| echo: false
+#| message: false
+#| warning: false
+
+# interactive version; the static image is still saved as
+# pages/project/figs/fig09_economy_vs_co2.png
+int09
+```
 
 **Figure 9.** Economy vs. CO₂
 
@@ -106,7 +143,15 @@ I broke global CO₂ emissions down by sector to understand where the increase h
 
 ## Growing without emitting more
 
-![](/pages/project/figs/fig11_growth_vs_co2.png){width=100% fig-alt="Scatter plot of the change in GDP per person against the change in carbon dioxide emissions per person from 1990 to 2024 for 150 countries, on log scales. 61 countries, including the United States, Germany, Japan, Canada and Russia, grew richer while cutting CO2 per person. China's GDP per person grew about 14 times and its CO2 per person about 4.4 times."}
+```{r, int11-chart}
+#| echo: false
+#| message: false
+#| warning: false
+
+# interactive version; the static image is still saved as
+# pages/project/figs/fig11_growth_vs_co2.png
+int11
+```
 
 **Figure 11.** Getting Richer vs. CO₂ Per Person
 
@@ -116,12 +161,17 @@ For the final chart, I wanted to compare changes in income per person with chang
 
 [WRITE: a short discussion that wraps up the project: what the composition of global emissions looked like in 1990, what it looks like now, what emerged and what declined, and what the per-person and carbon dioxide views add.]
 
-## Data source
+## About this project
+
+::: {.callout-note collapse="true"}
+## Data source and code
 
 Data: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. From Figure 9 on, figures cover carbon dioxide only. GDP per person is in constant 2015 US dollars. Since 2024 the World Bank groups Afghanistan and Pakistan with the Middle East & North Africa region. This site is not affiliated with or endorsed by the World Bank.
 
-Code: `pages/project/src/data/01_get_wdi.R`, `pages/project/src/data/02_clean_wdi.R`, `pages/project/src/04_part1_regions.R`, `pages/project/src/05_part2_countries.R`, `pages/project/src/06_part3_co2.R`, `pages/project/src/functions/theme_climate.R`.
+Code: `pages/project/src/data/01_get_wdi.R`, `pages/project/src/data/02_clean_wdi.R`, `pages/project/src/04_part1_regions.R`, `pages/project/src/05_part2_countries.R`, `pages/project/src/06_part3_co2.R`, `pages/project/src/07_interactive.R`, `pages/project/src/functions/theme_climate.R`.
+:::
 
+::: {.callout-note collapse="true"}
 ## Readings that guided the design
 
 - Boger, T., Most, S. B., & Franconeri, S. L. (2021). Jurassic Mark: Inattentional blindness for a datasaurus reveals that visualizations are explored, not seen.
@@ -135,7 +185,12 @@ Code: `pages/project/src/data/01_get_wdi.R`, `pages/project/src/data/02_clean_wd
 - Strain, G., Stewart, A. J., Warren, P., & Jay, C. (2023). The effects of contrast on correlation perception in scatterplots.
 - Witt, J. K. (2019). Graph construction: An empirical investigation on setting the range of the y-axis.
 - Zacks, J., & Tversky, B. (1999). Bars and lines: A study of graphic communication.
+:::
 
-## Integrity disclosure
+::: {.callout-note collapse="false"}
+## Integrity and AI use
 
-[WRITE: your integrity / AI disclosure statement, as your professor asked.]
+[WRITE: your integrity statement, as your professor asked.]
+
+How I used AI tools on this project is described on the [AI Disclosure](/ai.qmd) page.
+:::

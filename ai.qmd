@@ -1,0 +1,35 @@
+---
+title: "AI Disclosure"
+subtitle: "How I used AI tools in this project"
+---
+
+<!--
+DRAFT: edit this page so it describes exactly how you used AI.
+Change or delete anything that isn't accurate. Lines marked [CHECK]
+need you to confirm them before you publish.
+-->
+
+## Tools used
+
+I used **Claude** (Anthropic) during this project. [CHECK: add any other tools you used, such as ChatGPT.]
+
+## What I used it for
+
+- **Code.** Help writing and debugging the R code that downloads the World Bank data with {WDI}, cleans it, and builds every figure (`pages/project/src/`), and the code behind the interactive charts.
+- **Design changes.** Turning my feedback on each draft figure into code, for example the colours, labels, axis ranges and which countries to highlight.
+- **Website.** The site's styling (`styles/custom.scss`), background artwork and scroll effects, and help with Quarto, Git and publishing to GitHub Pages.
+- **Graph descriptions.** Revising the wording of my figure descriptions after I wrote my own notes on what each figure shows, as allowed by the course policy on graph descriptions. [CHECK]
+
+## What I did myself
+
+- Chose the data set, the topic and the project type (change in composition over time), and the question the page answers.
+- Decided which indicators, countries and years to use, which chart types to use, and the story the figures tell in order.
+- Reviewed every draft figure and decided what to change.
+- Wrote [CHECK: the introduction, summary, My Motivation page and bio].
+- Checked every number and claim in the descriptions against my figures and data.
+
+## Responsibility
+
+I take full responsibility for everything on this site. Any errors are mine.
+
+*Last updated: December 2026*

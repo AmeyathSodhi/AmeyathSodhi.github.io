@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs><radialGradient id="g" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#3E6A5A"/><stop offset="0.6" stop-color="#1F3B33"/><stop offset="1" stop-color="#0F1E1A"/></radialGradient><radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0.78" stop-color="#8ED3B9" stop-opacity="0"/><stop offset="0.86" stop-color="#8ED3B9" stop-opacity="0.35"/><stop offset="1" stop-color="#8ED3B9" stop-opacity="0"/></radialGradient><clipPath id="c"><circle cx="200" cy="200" r="150"/></clipPath></defs>
+<circle cx="200" cy="200" r="185" fill="url(#halo)"/>
+<circle cx="200" cy="200" r="150" fill="url(#g)"/>
+<g clip-path="url(#c)" fill="#6B8A5C" opacity="0.85">
+<path d="M120,110 C150,90 190,95 205,120 C215,140 190,150 185,175 C180,200 150,205 140,185 C125,165 95,140 120,110 Z"/>
+<path d="M215,190 C240,175 275,185 285,210 C295,240 270,275 245,290 C228,300 220,270 222,250 C224,230 200,210 215,190 Z"/>
+<path d="M250,95 C275,85 310,100 320,125 C328,148 300,150 285,140 C270,130 240,115 250,95 Z" fill="#8C7650"/>
+<path d="M95,215 C110,205 130,215 128,235 C126,255 105,262 95,248 C88,238 85,222 95,215 Z" fill="#8C7650"/>
+</g>
+<g clip-path="url(#c)" fill="none" stroke="#E3D3B4" stroke-opacity="0.22" stroke-width="1.2">
+<ellipse cx="200" cy="200" rx="150" ry="150"/>
+<ellipse cx="200" cy="200" rx="112" ry="150"/>
+<ellipse cx="200" cy="200" rx="70" ry="150"/>
+<ellipse cx="200" cy="200" rx="26" ry="150"/>
+<ellipse cx="200" cy="90" rx="102" ry="12.2"/>
+<ellipse cx="200" cy="145" rx="142" ry="17.0"/>
+<ellipse cx="200" cy="200" rx="150" ry="18.0"/>
+<ellipse cx="200" cy="255" rx="142" ry="17.0"/>
+<ellipse cx="200" cy="310" rx="102" ry="12.2"/>
+</g><circle cx="200" cy="200" r="150" fill="none" stroke="#C3E8DA" stroke-opacity="0.35" stroke-width="1.5"/></svg>
