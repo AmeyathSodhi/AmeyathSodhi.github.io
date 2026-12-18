@@ -24,19 +24,22 @@ knitr::opts_knit$set(root.dir = here())
 #| warning: false
 #| include: false
 
-# Build every figure from the saved, cleaned data and save them as .png files
-# to pages/project/figs/. The data are downloaded and cleaned separately by
-# pages/project/src/data/01_get_wdi.R and 02_clean_wdi.R, so rendering this
-# page does not call the World Bank API.
-source(here("pages", "project", "src", "04_part1_regions.R"))    # figures 1-3
-source(here("pages", "project", "src", "05_part2_countries.R"))  # figures 4a-7
-source(here("pages", "project", "src", "06_part3_co2.R"))        # figures 8-11
-source(here("pages", "project", "src", "07_interactive.R"))      # hover versions of 1, 3, 7, 9, 11
+# Build every figure and save them as .png files to pages/project/figs/.
+# (The .png file names keep their original numbers; the figure numbers on
+# the page are the ones in the bold captions.) The raw data were downloaded once by
+# pages/project/src/data/01_get_wdi.R and saved as .Rds; 02_clean_wdi.R
+# rebuilds the cleaned files from that saved raw data on every render, so
+# rendering this page does not call the World Bank API.
+source(here("pages", "project", "src", "data", "02_clean_wdi.R"))  # raw .Rds -> data/cleaned/
+source(here("pages", "project", "src", "04_part1_regions.R"))    # figures 1-4
+source(here("pages", "project", "src", "05_part2_countries.R"))  # figures 5a-8
+source(here("pages", "project", "src", "06_part3_co2.R"))        # figures 9-12
+source(here("pages", "project", "src", "07_interactive.R"))      # hover versions of 1, 3, 4, 8, 10, 12
 ```
 
 ## Introduction
 
-Since 1990, the world has changed a great deal in where it produces goods, where its economies have grown fastest and where its energy comes from. Carbon emissions have followed those changes. This project uses World Bank data to trace how the share of global emissions has moved between regions and countries over the past three decades.
+Since 1990, the world has changed a great deal in where it produces goods, where its economies have grown fastest and where its energy comes from. Greenhouse gas emissions have followed those changes. This project uses World Bank data to trace how the share of global emissions has moved between regions and countries over the past three decades.
 
 Rather than focusing on total emissions alone, I look at how the makeup of that total has changed: which parts of the world account for more of it today, which account for less, and how those shifts line up with economic development. The charts that follow are designed to be read in order, starting with the global picture and then narrowing to the regions and countries that drove the biggest changes.
 
@@ -74,7 +77,7 @@ int03
 
 **Figure 3.** Regional Shares Over Time
 
-I wanted to see how the distribution of global emissions has shifted over the past three decades. East Asia and the Pacific increased its share from 22% in 1990 to 42% in 2024, becoming the largest-emitting region in 1997. Over the same period, Europe's share fell from 35% to 15%, while North America's declined from 22% to 13%. One detail I found interesting is that North America's actual emissions barely changed, meaning its share fell largely because emissions elsewhere grew. Since these regional changes are driven by individual countries, I next broke the figures down to see which countries gained and lost the most ground.
+I wanted to see how the distribution of global emissions has shifted over the past three decades. East Asia and the Pacific increased its share from 22% in 1990 to 42% in 2024, becoming the largest-emitting region in 1997. Over the same period, Europe's share fell from 35% to 15%, while North America's declined from 22% to 13%. One detail I found interesting is that North America's actual emissions barely changed, meaning its share fell largely because emissions elsewhere grew. Shares show where emissions ended up, so I next looked at how quickly each region's emissions grew from year to year.
 
 ```{r, int04-chart}
 #| echo: false
@@ -88,7 +91,7 @@ int04
 
 **Figure 4.** How Fast Each Region Grew
 
-[WRITE: 3–5 sentences in your own words for a general audience. Delete this line when done.]
+To see how quickly each region's emissions changed, I calculated the average yearly growth rate for each region between 1990 and 2024. East Asia and the Pacific grew fastest at about 3.7% a year, with South Asia (3.5%) and the Middle East and North Africa (3.1%) close behind. Europe and Central Asia (−0.6% a year) and North America (−0.2%) were the only regions where emissions fell. The line around each dot shows the range we can be 95% confident the true trend falls in, and because these ranges are narrow, the gaps between fast- and slow-growing regions are real rather than year-to-year noise, although East Asia and South Asia are too close to separate. Since these regional trends are driven by individual countries, I next broke the figures down to see which countries gained and lost the most ground.
 
 ## Which countries drove the shift
 
@@ -154,7 +157,7 @@ I was interested in whether economic growth has necessarily meant an equivalent 
 
 **Figure 11.** CO₂ by Sector
 
-I broke global CO₂ emissions down by sector to understand where the increase has actually come from. Power generation stands out, with emissions doubling from 7.6 billion tonnes in 1990 to 15.3 billion tonnes in 2024, accounting for almost half of the total increase. Transport and industrial fuel use also contributed considerably, while emissions from buildings remained relatively unchanged at around 3.3 billion tonnes. I found the scale of the increase in power generation particularly interesting, especially when thinking about the role of electricity in the transition to more sustainable technologies. This left me with one final question: have countries been able to grow their economies without increasing their emissions per person?
+I broke global CO₂ emissions down by sector to understand where the increase has actually come from. Power generation stands out, with emissions doubling from 7.6 billion tonnes in 1990 to 15.3 billion tonnes in 2024, accounting for almost half of the total increase. Transport and industrial fuel use also contributed considerably, and emissions from industrial processes such as cement more than doubled, while emissions from buildings remained relatively unchanged at around 3.3 billion tonnes. I found the scale of the increase in power generation particularly interesting, especially when thinking about the role of electricity in the transition to more sustainable technologies. This left me with one final question: have countries been able to grow their economies without increasing their emissions per person?
 
 ## Growing without emitting more
 
@@ -174,4 +177,4 @@ For the final chart, I wanted to compare changes in income per person with chang
 
 ## Summary
 
-In 1990, global emissions were largely concentrated in the West, with Europe and Central Asia accounting for 35% and North America 22% of the total. By 2024, this had shifted significantly, with East Asia and the Pacific becoming the largest contributor at 42%. China's share increased from 12% to 30%, while India's roughly doubled from 4% to 8.5%. Meanwhile, Europe and the US saw their shares decline. Despite this shift, total global emissions grew by 64%, from 31.4 to 51.5 Gt. Looking at emissions per person tells a different story: the US, Canada, Russia and Saudi Arabia remain well above the global average, while India emits less than half the average despite its large total. Finally, 61 out of 150 countries managed to grow their economies while reducing CO₂ emissions per person, showing that economic growth and rising emissions do not always go hand in hand.
+In 1990, global emissions were largely concentrated in the West, with Europe and Central Asia accounting for 35% and North America 22% of the total. By 2024, this had shifted significantly, with East Asia and the Pacific becoming the largest contributor at 42%. China's share increased from 12% to 30%, while India's roughly doubled from 4% to 8.5%. Meanwhile, Europe and the US saw their shares decline. Despite this shift, total global emissions grew by 64%, from 31.4 to 51.5 Gt. Most of this was carbon dioxide, and power generation alone accounted for almost half of the rise in CO₂. Looking at emissions per person tells a different story: the US, Canada, Russia and Saudi Arabia remain well above the global average, while India emits less than half the average despite its large total. Finally, 61 out of 150 countries managed to grow their economies while reducing CO₂ emissions per person, showing that economic growth and rising emissions do not always go hand in hand.

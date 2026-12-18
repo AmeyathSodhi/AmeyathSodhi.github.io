@@ -4,7 +4,7 @@ title: "My Motivation"
 
 ## Why this project
 
-My interest in sustainable technologies made climate data a natural place to start. Studying economics, I've learned that growth and emissions tend to move together, and I wanted to see that relationship in the actual numbers and this project provides just that oppurtunity. 
+My interest in sustainable technologies made climate data a natural place to start. Studying economics, I've learned that growth and emissions tend to move together, and I wanted to see that relationship in the actual numbers and this project provides just that opportunity. 
 
 ## What I wanted to find out
 
@@ -12,4 +12,4 @@ I set out to see how the world's carbon emissions have shifted between regions a
 
 ## What I hope readers take away
 
-I hope readers come away with a clearer sense of how much the map of global emissions has changed since 1990, and why that matters when we talk about who is responsible for reducing global emissions
+I hope readers come away with a clearer sense of how much the map of global emissions has changed since 1990, and why that matters when we talk about who is responsible for reducing global emissions.
