@@ -29,12 +29,23 @@ $link-color:       $clim-green-lt;
 $text-muted:       $clim-muted;
 $border-color:     $clim-border;
 $code-color:       $clim-green-lt;
+$code-bg:          $clim-surface;
 $navbar-bg:        rgba(26, 22, 16, 0.82);
 $navbar-fg:        $clim-beige;
 $navbar-hl:        $clim-green-lt;
 $footer-bg:        transparent;
 $footer-fg:        $clim-muted;
 $toc-color:        $clim-muted;
+
+// Replace the dark theme's default blue everywhere it would otherwise show
+// (callout icons, focus rings, buttons, search highlights)
+$primary:               #5E9A82;     // muted green
+$info:                  $clim-brown;
+$callout-color-note:    $clim-brown;
+$link-hover-color:      $clim-amber;
+$link-decoration:       none;
+$input-focus-border-color: $clim-amber;
+$focus-ring-color:      rgba(240, 180, 76, 0.35);
 
 /*-- scss:rules --*/
 
@@ -160,7 +171,7 @@ h1.title {
   font-family: "Inter", sans-serif;
   font-weight: 400;
 }
-h2 {
+main.content h2 {
   margin-top: 3.25rem;
   padding-bottom: 0.45rem;
   border-bottom: none;
@@ -176,9 +187,9 @@ h2 {
 }
 h3 { color: $clim-beige; }
 
-// Figure labels such as "Figure 1. World Total Emissions"
-main p > strong:first-child:only-child,
-main p > strong:first-child {
+// Figure labels such as "Figure 1. World Total Emissions" (a bold line on
+// its own); other bold words keep the normal text colour
+.project-page main p > strong:only-child {
   color: $clim-amber;
   letter-spacing: 0.02em;
 }
@@ -259,17 +270,39 @@ main img:not(.about-image) {
   a.active { color: $clim-amber !important; border-left-color: $clim-amber !important; }
 }
 
-// Code and tables
-pre, code { background-color: $clim-surface; }
+// Code and tables: inline file names on a dark chip, readable mint text
+pre, code, p code, li code {
+  background-color: rgba($clim-deep, 0.75) !important;
+  color: $clim-green-lt !important;
+  border: 1px solid rgba($clim-beige, 0.15);
+  border-radius: 5px;
+}
+p code, li code { padding: 0.1em 0.35em; font-size: 0.88em; }
 .table {
   --bs-table-color: #{$clim-text};
   --bs-table-border-color: #{$clim-border};
 }
 
-// Links
-a {
-  text-decoration: none;
-  &:hover { text-decoration: underline; }
+// Links: mint with a soft underline so they read as links on the dark
+// background; amber on hover
+main.content a, .about-contents a {
+  color: $clim-green-lt;
+  text-decoration: underline;
+  text-decoration-color: rgba($clim-green, 0.45);
+  text-underline-offset: 3px;
+  &:hover, &:focus {
+    color: $clim-amber;
+    text-decoration-color: $clim-amber;
+  }
+}
+// table of contents and navbar links stay plain
+#TOC a, .sidebar a, .navbar a { text-decoration: none; }
+a:focus-visible { outline: 2px solid $clim-amber; outline-offset: 2px; }
+
+// search highlights and <mark> in readable colours
+mark, .search-match, .aa-ItemContentTitle mark {
+  background: rgba($clim-amber, 0.85) !important;
+  color: $clim-deep !important;
 }
 
 ::selection { background: rgba($clim-green, 0.35); }

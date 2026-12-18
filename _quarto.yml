@@ -30,7 +30,7 @@ website:
         href: pages/project/index.qmd
 
       - href: ai.qmd
-        text: "AI Disclosure"
+        text: "AI & Sources"
 
       - href: files/resume.pdf
         text: Resume

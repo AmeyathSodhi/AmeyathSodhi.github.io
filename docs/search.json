@@ -53,14 +53,7 @@
     "href": "pages/project/index.html#summary",
     "title": "Shifting Sources",
     "section": "Summary",
-    "text": "Summary\n[WRITE: a short discussion that wraps up the project: what the composition of global emissions looked like in 1990, what it looks like now, what emerged and what declined, and what the per-person and carbon dioxide views add.]"
-  },
-  {
-    "objectID": "pages/project/index.html#about-this-project",
-    "href": "pages/project/index.html#about-this-project",
-    "title": "Shifting Sources",
-    "section": "About this project",
-    "text": "About this project\n\n\n\n\n\n\nData source and code\n\n\n\n\n\nData: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. From Figure 9 on, figures cover carbon dioxide only. GDP per person is in constant 2015 US dollars. Since 2024 the World Bank groups Afghanistan and Pakistan with the Middle East & North Africa region. This site is not affiliated with or endorsed by the World Bank.\nCode: pages/project/src/data/01_get_wdi.R, pages/project/src/data/02_clean_wdi.R, pages/project/src/04_part1_regions.R, pages/project/src/05_part2_countries.R, pages/project/src/06_part3_co2.R, pages/project/src/07_interactive.R, pages/project/src/functions/theme_climate.R.\n\n\n\n\n\n\n\n\n\nReadings that guided the design\n\n\n\n\n\n\nBoger, T., Most, S. B., & Franconeri, S. L. (2021). Jurassic Mark: Inattentional blindness for a datasaurus reveals that visualizations are explored, not seen.\nBorkin, M. A., et al. (2016). Beyond memorability: Visualization recognition and recall.\nCleveland, W. S., & McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods.\nFygenson, R., et al. (2024). The arrangement of marks impacts afforded messages: Ordering, partitioning, spacing, and coloring in bar charts.\nHeer, J., & Bostock, M. (2010). Crowdsourcing graphical perception: Using Mechanical Turk to assess visualization design.\nLiu, Y., & Heer, J. (2018). Somewhere over the rainbow: An empirical assessment of quantitative colormaps.\nMatlen, B. J., Gentner, D., & Franconeri, S. L. (2020). Spatial alignment facilitates visual comparison.\nSchloss, K. B., et al. (2019). Mapping color to meaning in colormap data visualizations.\nStrain, G., Stewart, A. J., Warren, P., & Jay, C. (2023). The effects of contrast on correlation perception in scatterplots.\nWitt, J. K. (2019). Graph construction: An empirical investigation on setting the range of the y-axis.\nZacks, J., & Tversky, B. (1999). Bars and lines: A study of graphic communication.\n\n\n\n\n\n\n\n\n\n\nIntegrity and AI use\n\n\n\n\n\n[WRITE: your integrity statement, as your professor asked.]\nHow I used AI tools on this project is described on the AI Disclosure page."
+    "text": "Summary\nIn 1990, global emissions were largely concentrated in the West, with Europe and Central Asia accounting for 35% and North America 22% of the total. By 2024, this had shifted significantly, with East Asia and the Pacific becoming the largest contributor at 42%. China’s share increased from 12% to 30%, while India’s roughly doubled from 4% to 8.5%. Meanwhile, Europe and the US saw their shares decline. Despite this shift, total global emissions grew by 64%, from 31.4 to 51.5 Gt. Looking at emissions per person tells a different story: the US, Canada, Russia and Saudi Arabia remain well above the global average, while India emits less than half the average despite its large total. Finally, 61 out of 150 countries managed to grow their economies while reducing CO₂ emissions per person, showing that economic growth and rising emissions do not always go hand in hand."
   },
   {
     "objectID": "about.html",
@@ -100,36 +93,50 @@
   {
     "objectID": "ai.html",
     "href": "ai.html",
-    "title": "AI Disclosure",
+    "title": "AI Disclosure & Sources",
     "section": "",
-    "text": "I used Claude (Anthropic) during this project. [CHECK: add any other tools you used, such as ChatGPT.]"
+    "text": "[WRITE: your integrity statement, as your professor asked.]"
+  },
+  {
+    "objectID": "ai.html#integrity-statement",
+    "href": "ai.html#integrity-statement",
+    "title": "AI Disclosure & Sources",
+    "section": "",
+    "text": "[WRITE: your integrity statement, as your professor asked.]"
   },
   {
     "objectID": "ai.html#tools-used",
     "href": "ai.html#tools-used",
-    "title": "AI Disclosure",
-    "section": "",
-    "text": "I used Claude (Anthropic) during this project. [CHECK: add any other tools you used, such as ChatGPT.]"
+    "title": "AI Disclosure & Sources",
+    "section": "Tools used",
+    "text": "Tools used\nI used Claude (Anthropic) during this project. [CHECK: add any other tools you used, such as ChatGPT.]"
   },
   {
     "objectID": "ai.html#what-i-used-it-for",
     "href": "ai.html#what-i-used-it-for",
-    "title": "AI Disclosure",
+    "title": "AI Disclosure & Sources",
     "section": "What I used it for",
     "text": "What I used it for\n\nCode. Help writing and debugging the R code that downloads the World Bank data with {WDI}, cleans it, and builds every figure (pages/project/src/), and the code behind the interactive charts.\nDesign changes. Turning my feedback on each draft figure into code, for example the colours, labels, axis ranges and which countries to highlight.\nWebsite. The site’s styling (styles/custom.scss), background artwork and scroll effects, and help with Quarto, Git and publishing to GitHub Pages.\nGraph descriptions. Revising the wording of my figure descriptions after I wrote my own notes on what each figure shows, as allowed by the course policy on graph descriptions. [CHECK]"
   },
   {
     "objectID": "ai.html#what-i-did-myself",
     "href": "ai.html#what-i-did-myself",
-    "title": "AI Disclosure",
+    "title": "AI Disclosure & Sources",
     "section": "What I did myself",
-    "text": "What I did myself\n\nChose the data set, the topic and the project type (change in composition over time), and the question the page answers.\nDecided which indicators, countries and years to use, which chart types to use, and the story the figures tell in order.\nReviewed every draft figure and decided what to change.\nWrote [CHECK: the introduction, summary, My Motivation page and bio].\nChecked every number and claim in the descriptions against my figures and data."
+    "text": "What I did myself\n\nChose the data set, the topic and the project type (change in composition over time), and the question the page answers.\nDecided which indicators, countries and years to use, which chart types to use, and the story the figures tell in order.\nReviewed every draft figure and decided what to change.\nWrote [CHECK: the introduction, summary, My Motivation page and bio].\nChecked every number and claim in the descriptions against my figures and data.\n\nI take full responsibility for everything on this site. Any errors are mine."
   },
   {
-    "objectID": "ai.html#responsibility",
-    "href": "ai.html#responsibility",
-    "title": "AI Disclosure",
-    "section": "Responsibility",
-    "text": "Responsibility\nI take full responsibility for everything on this site. Any errors are mine.\nLast updated: December 2026"
+    "objectID": "ai.html#data-source-and-code",
+    "href": "ai.html#data-source-and-code",
+    "title": "AI Disclosure & Sources",
+    "section": "Data source and code",
+    "text": "Data source and code\nData: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. From Figure 9 on, figures cover carbon dioxide only. GDP per person is in constant 2015 US dollars. Since 2024 the World Bank groups Afghanistan and Pakistan with the Middle East & North Africa region. This site is not affiliated with or endorsed by the World Bank.\nCode (in the GitHub repository):\n\npages/project/src/data/01_get_wdi.R: downloads the data and saves the raw copy\npages/project/src/data/02_clean_wdi.R: cleans and reshapes it\npages/project/src/04_part1_regions.R, 05_part2_countries.R, 06_part3_co2.R: build Figures 1–11\npages/project/src/07_interactive.R: the interactive (hover) versions\npages/project/src/functions/theme_climate.R: shared colours and chart style"
+  },
+  {
+    "objectID": "ai.html#readings-that-guided-the-design",
+    "href": "ai.html#readings-that-guided-the-design",
+    "title": "AI Disclosure & Sources",
+    "section": "Readings that guided the design",
+    "text": "Readings that guided the design\n\nBoger, T., Most, S. B., & Franconeri, S. L. (2021). Jurassic Mark: Inattentional blindness for a datasaurus reveals that visualizations are explored, not seen.\nBorkin, M. A., et al. (2016). Beyond memorability: Visualization recognition and recall.\nCleveland, W. S., & McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods.\nFygenson, R., et al. (2024). The arrangement of marks impacts afforded messages: Ordering, partitioning, spacing, and coloring in bar charts.\nHeer, J., & Bostock, M. (2010). Crowdsourcing graphical perception: Using Mechanical Turk to assess visualization design.\nLiu, Y., & Heer, J. (2018). Somewhere over the rainbow: An empirical assessment of quantitative colormaps.\nMatlen, B. J., Gentner, D., & Franconeri, S. L. (2020). Spatial alignment facilitates visual comparison.\nSchloss, K. B., et al. (2019). Mapping color to meaning in colormap data visualizations.\nStrain, G., Stewart, A. J., Warren, P., & Jay, C. (2023). The effects of contrast on correlation perception in scatterplots.\nWitt, J. K. (2019). Graph construction: An empirical investigation on setting the range of the y-axis.\nZacks, J., & Tversky, B. (1999). Bars and lines: A study of graphic communication.\n\nLast updated: December 2026"
   }
 ]

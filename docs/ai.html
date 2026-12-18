@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>AI Disclosure</title>
+<title>AI Disclosure &amp; Sources</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -39,7 +39,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b7fc707199ff9be717b12e7a7493e49a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-385f6e7ecfd9b9c7129e330c791d2d26.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -71,7 +71,7 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -97,7 +97,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./ai.html" aria-current="page"> 
-<span class="menu-text">AI Disclosure</span></a>
+<span class="menu-text">AI &amp; Sources</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./files/resume.pdf"> 
@@ -126,14 +126,27 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#integrity-statement" id="toc-integrity-statement" class="nav-link active" data-scroll-target="#integrity-statement">Integrity statement</a></li>
+  <li><a href="#tools-used" id="toc-tools-used" class="nav-link" data-scroll-target="#tools-used">Tools used</a></li>
+  <li><a href="#what-i-used-it-for" id="toc-what-i-used-it-for" class="nav-link" data-scroll-target="#what-i-used-it-for">What I used it for</a></li>
+  <li><a href="#what-i-did-myself" id="toc-what-i-did-myself" class="nav-link" data-scroll-target="#what-i-did-myself">What I did myself</a></li>
+  <li><a href="#data-source-and-code" id="toc-data-source-and-code" class="nav-link" data-scroll-target="#data-source-and-code">Data source and code</a></li>
+  <li><a href="#readings-that-guided-the-design" id="toc-readings-that-guided-the-design" class="nav-link" data-scroll-target="#readings-that-guided-the-design">Readings that guided the design</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">AI Disclosure</h1>
-<p class="subtitle lead">How I used AI tools in this project</p>
+<h1 class="title">AI Disclosure &amp; Sources</h1>
+<p class="subtitle lead">How I used AI tools, where the data comes from, and the readings behind the design</p>
 </div>
 
 
@@ -155,6 +168,10 @@ DRAFT: edit this page so it describes exactly how you used AI.
 Change or delete anything that isn't accurate. Lines marked [CHECK]
 need you to confirm them before you publish.
 -->
+<section id="integrity-statement" class="level2">
+<h2 class="anchored" data-anchor-id="integrity-statement">Integrity statement</h2>
+<p>[WRITE: your integrity statement, as your professor asked.]</p>
+</section>
 <section id="tools-used" class="level2">
 <h2 class="anchored" data-anchor-id="tools-used">Tools used</h2>
 <p>I used <strong>Claude</strong> (Anthropic) during this project. [CHECK: add any other tools you used, such as ChatGPT.]</p>
@@ -177,10 +194,35 @@ need you to confirm them before you publish.
 <li>Wrote [CHECK: the introduction, summary, My Motivation page and bio].</li>
 <li>Checked every number and claim in the descriptions against my figures and data.</li>
 </ul>
-</section>
-<section id="responsibility" class="level2">
-<h2 class="anchored" data-anchor-id="responsibility">Responsibility</h2>
 <p>I take full responsibility for everything on this site. Any errors are mine.</p>
+</section>
+<section id="data-source-and-code" class="level2">
+<h2 class="anchored" data-anchor-id="data-source-and-code">Data source and code</h2>
+<p><strong>Data:</strong> World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. From Figure 9 on, figures cover carbon dioxide only. GDP per person is in constant 2015 US dollars. Since 2024 the World Bank groups Afghanistan and Pakistan with the Middle East &amp; North Africa region. This site is not affiliated with or endorsed by the World Bank.</p>
+<p><strong>Code</strong> (in the <a href="https://github.com/AmeyathSodhi/AmeyathSodhi.github.io">GitHub repository</a>):</p>
+<ul>
+<li><code>pages/project/src/data/01_get_wdi.R</code>: downloads the data and saves the raw copy</li>
+<li><code>pages/project/src/data/02_clean_wdi.R</code>: cleans and reshapes it</li>
+<li><code>pages/project/src/04_part1_regions.R</code>, <code>05_part2_countries.R</code>, <code>06_part3_co2.R</code>: build Figures 1–11</li>
+<li><code>pages/project/src/07_interactive.R</code>: the interactive (hover) versions</li>
+<li><code>pages/project/src/functions/theme_climate.R</code>: shared colours and chart style</li>
+</ul>
+</section>
+<section id="readings-that-guided-the-design" class="level2">
+<h2 class="anchored" data-anchor-id="readings-that-guided-the-design">Readings that guided the design</h2>
+<ul>
+<li>Boger, T., Most, S. B., &amp; Franconeri, S. L. (2021). Jurassic Mark: Inattentional blindness for a datasaurus reveals that visualizations are explored, not seen.</li>
+<li>Borkin, M. A., et al.&nbsp;(2016). Beyond memorability: Visualization recognition and recall.</li>
+<li>Cleveland, W. S., &amp; McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods.</li>
+<li>Fygenson, R., et al.&nbsp;(2024). The arrangement of marks impacts afforded messages: Ordering, partitioning, spacing, and coloring in bar charts.</li>
+<li>Heer, J., &amp; Bostock, M. (2010). Crowdsourcing graphical perception: Using Mechanical Turk to assess visualization design.</li>
+<li>Liu, Y., &amp; Heer, J. (2018). Somewhere over the rainbow: An empirical assessment of quantitative colormaps.</li>
+<li>Matlen, B. J., Gentner, D., &amp; Franconeri, S. L. (2020). Spatial alignment facilitates visual comparison.</li>
+<li>Schloss, K. B., et al.&nbsp;(2019). Mapping color to meaning in colormap data visualizations.</li>
+<li>Strain, G., Stewart, A. J., Warren, P., &amp; Jay, C. (2023). The effects of contrast on correlation perception in scatterplots.</li>
+<li>Witt, J. K. (2019). Graph construction: An empirical investigation on setting the range of the y-axis.</li>
+<li>Zacks, J., &amp; Tversky, B. (1999). Bars and lines: A study of graphic communication.</li>
+</ul>
 <p><em>Last updated: December 2026</em></p>
 
 
