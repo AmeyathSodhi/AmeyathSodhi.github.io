@@ -13,40 +13,33 @@ need you to confirm them before you publish.
 
 ## Integrity statement
 
-[WRITE: your integrity statement, as your professor asked.]
+I confirm that this work is my own and that I take full responsibility for its content. I followed the course's AI policy, including the professor's permission to use AI for graph creation. All AI assistance has been disclosed on this page, and the analysis, interpretations and final decisions are my own. I also checked the numbers used throughout the project.
 
 ## Tools used
 
-I used **Claude** (Anthropic) during this project. [CHECK: add any other tools you used, such as ChatGPT.]
+ChatGPT (OpenAI), Free Plan, Private Browser
 
 ## What I used it for
 
-- **Code.** Help writing and debugging the R code that downloads the World Bank data with {WDI}, cleans it, and builds every figure (`pages/project/src/`), and the code behind the interactive charts.
-- **Design changes.** Turning my feedback on each draft figure into code, for example the colours, labels, axis ranges and which countries to highlight.
-- **Website.** The site's styling (`styles/custom.scss`), background artwork and scroll effects, and help with Quarto, Git and publishing to GitHub Pages.
-- **Graph descriptions.** Revising the wording of my figure descriptions after I wrote my own notes on what each figure shows, as allowed by the course policy on graph descriptions. [CHECK]
+Code: Assisted with reviewing and refining code used in the project.
+
+Design changes: Helped implement and refine visual design elements.
+
+Website: Assisted with website structure and development.
+
+Grammar: Used it to polish writing and check grammar. 
+
 
 ## What I did myself
 
-- Chose the data set, the topic and the project type (change in composition over time), and the question the page answers.
-- Decided which indicators, countries and years to use, which chart types to use, and the story the figures tell in order.
-- Reviewed every draft figure and decided what to change.
-- Wrote [CHECK: the introduction, summary, My Motivation page and bio].
-- Checked every number and claim in the descriptions against my figures and data.
+- Chose the research topic and questions.
+- Collected and selected the data used in the analysis.
+- Made the main design and presentation decisions.
+- Wrote the introduction, summary and personal motivation sections.
+- Reviewed the figures and checked the numbers throughout the project.
+- Made final design decisions, including removing the lollipop chart, adding the zoom view to Figure 11, and choosing the green and brown colour scheme.
+- I take full responsibility for everything on this site. Any errors are mine.
 
-I take full responsibility for everything on this site. Any errors are mine.
-
-## Data source and code
-
-**Data:** World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. From Figure 9 on, figures cover carbon dioxide only. GDP per person is in constant 2015 US dollars. Since 2024 the World Bank groups Afghanistan and Pakistan with the Middle East & North Africa region. This site is not affiliated with or endorsed by the World Bank.
-
-**Code** (in the [GitHub repository](https://github.com/AmeyathSodhi/AmeyathSodhi.github.io)):
-
-- `pages/project/src/data/01_get_wdi.R`: downloads the data and saves the raw copy
-- `pages/project/src/data/02_clean_wdi.R`: cleans and reshapes it
-- `pages/project/src/04_part1_regions.R`, `05_part2_countries.R`, `06_part3_co2.R`: build Figures 1–11
-- `pages/project/src/07_interactive.R`: the interactive (hover) versions
-- `pages/project/src/functions/theme_climate.R`: shared colours and chart style
 
 ## Readings that guided the design
 

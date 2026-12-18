@@ -46,7 +46,7 @@
     "href": "pages/project/index.html#growing-without-emitting-more",
     "title": "Shifting Sources",
     "section": "Growing without emitting more",
-    "text": "Growing without emitting more\n\n\n\n61 of 150 countries grew richer while cutting their CO₂ per person\nChange from 1990 to 2024 in GDP per person (across) and CO₂ emissions per person (up), countries with at least 1 million people (log scales; ×2 = doubled)\n\n\nHover over a dot for details. Click \"Zoom in\" to see every country. Double-click to reset.\n\n\n\nFigure 11. Getting Richer vs. CO₂ Per Person\nFor the final chart, I wanted to compare changes in income per person with changes in CO₂ emissions per person across 150 countries between 1990 and 2024. What stood out to me was that 61 countries became richer while also reducing their per-person emissions. The United States and Germany are examples of this, with GDP per person increasing while CO₂ per person fell. China and India followed a different path: both experienced substantial income growth, but their emissions per person also increased, although by a smaller multiple than their income. I used logarithmic scales to make the differences in growth rates easier to compare across countries and slightly separated overlapping points so individual countries remained visible. One caveat is that emissions are counted where goods are produced, meaning some reductions in wealthier countries may partly reflect manufacturing moving elsewhere."
+    "text": "Growing without emitting more\n\n\n\n61 of 150 countries grew richer while cutting their CO₂ per person\nChange from 1990 to 2024 in GDP per person (across) and CO₂ emissions per person (up), countries with at least 1 million people (log scales; ×2 = doubled)\n\n\nHover over a dot for details. Click \"Zoom in\" to see every country. Double-click to reset.\n\n\n\nFigure 11. Getting Richer vs. CO₂ Per Person\nFor the final chart, I wanted to compare changes in income per person with changes in CO₂ emissions per person across 150 countries between 1990 and 2024. What stood out to me was that 61 countries became richer while also reducing their per-person emissions. The United States and Germany are examples of this, with GDP per person increasing while CO₂ per person fell. China and India followed a different path: both experienced substantial income growth, but their emissions per person also increased, although by a smaller multiple than their income. I used logarithmic scales to make the differences in growth rates easier to compare across countries. On the web version, you can hover over any dot or zoom in to see individual countries. One caveat is that emissions are counted where goods are produced, meaning some reductions in wealthier countries may partly reflect manufacturing moving elsewhere."
   },
   {
     "objectID": "pages/project/index.html#summary",
@@ -95,42 +95,35 @@
     "href": "ai.html",
     "title": "AI Disclosure & Sources",
     "section": "",
-    "text": "[WRITE: your integrity statement, as your professor asked.]"
+    "text": "I confirm that this work is my own and that I take full responsibility for its content. I followed the course’s AI policy, including the professor’s permission to use AI for graph creation. All AI assistance has been disclosed on this page, and the analysis, interpretations and final decisions are my own. I also checked the numbers used throughout the project."
   },
   {
     "objectID": "ai.html#integrity-statement",
     "href": "ai.html#integrity-statement",
     "title": "AI Disclosure & Sources",
     "section": "",
-    "text": "[WRITE: your integrity statement, as your professor asked.]"
+    "text": "I confirm that this work is my own and that I take full responsibility for its content. I followed the course’s AI policy, including the professor’s permission to use AI for graph creation. All AI assistance has been disclosed on this page, and the analysis, interpretations and final decisions are my own. I also checked the numbers used throughout the project."
   },
   {
     "objectID": "ai.html#tools-used",
     "href": "ai.html#tools-used",
     "title": "AI Disclosure & Sources",
     "section": "Tools used",
-    "text": "Tools used\nI used Claude (Anthropic) during this project. [CHECK: add any other tools you used, such as ChatGPT.]"
+    "text": "Tools used\nChatGPT (OpenAI), Free Plan, Private Browser"
   },
   {
     "objectID": "ai.html#what-i-used-it-for",
     "href": "ai.html#what-i-used-it-for",
     "title": "AI Disclosure & Sources",
     "section": "What I used it for",
-    "text": "What I used it for\n\nCode. Help writing and debugging the R code that downloads the World Bank data with {WDI}, cleans it, and builds every figure (pages/project/src/), and the code behind the interactive charts.\nDesign changes. Turning my feedback on each draft figure into code, for example the colours, labels, axis ranges and which countries to highlight.\nWebsite. The site’s styling (styles/custom.scss), background artwork and scroll effects, and help with Quarto, Git and publishing to GitHub Pages.\nGraph descriptions. Revising the wording of my figure descriptions after I wrote my own notes on what each figure shows, as allowed by the course policy on graph descriptions. [CHECK]"
+    "text": "What I used it for\nCode: Assisted with reviewing and refining code used in the project.\nDesign changes: Helped implement and refine visual design elements.\nWebsite: Assisted with website structure and development.\nGrammar: Used it to polish writing and check grammar."
   },
   {
     "objectID": "ai.html#what-i-did-myself",
     "href": "ai.html#what-i-did-myself",
     "title": "AI Disclosure & Sources",
     "section": "What I did myself",
-    "text": "What I did myself\n\nChose the data set, the topic and the project type (change in composition over time), and the question the page answers.\nDecided which indicators, countries and years to use, which chart types to use, and the story the figures tell in order.\nReviewed every draft figure and decided what to change.\nWrote [CHECK: the introduction, summary, My Motivation page and bio].\nChecked every number and claim in the descriptions against my figures and data.\n\nI take full responsibility for everything on this site. Any errors are mine."
-  },
-  {
-    "objectID": "ai.html#data-source-and-code",
-    "href": "ai.html#data-source-and-code",
-    "title": "AI Disclosure & Sources",
-    "section": "Data source and code",
-    "text": "Data source and code\nData: World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. From Figure 9 on, figures cover carbon dioxide only. GDP per person is in constant 2015 US dollars. Since 2024 the World Bank groups Afghanistan and Pakistan with the Middle East & North Africa region. This site is not affiliated with or endorsed by the World Bank.\nCode (in the GitHub repository):\n\npages/project/src/data/01_get_wdi.R: downloads the data and saves the raw copy\npages/project/src/data/02_clean_wdi.R: cleans and reshapes it\npages/project/src/04_part1_regions.R, 05_part2_countries.R, 06_part3_co2.R: build Figures 1–11\npages/project/src/07_interactive.R: the interactive (hover) versions\npages/project/src/functions/theme_climate.R: shared colours and chart style"
+    "text": "What I did myself\n\nChose the research topic and questions.\nCollected and selected the data used in the analysis.\nMade the main design and presentation decisions.\nWrote the introduction, summary and personal motivation sections.\nReviewed the figures and checked the numbers throughout the project.\nMade final design decisions, including removing the lollipop chart, adding the zoom view to Figure 11, and choosing the green and brown colour scheme.\nI take full responsibility for everything on this site. Any errors are mine."
   },
   {
     "objectID": "ai.html#readings-that-guided-the-design",

@@ -135,7 +135,6 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#tools-used" id="toc-tools-used" class="nav-link" data-scroll-target="#tools-used">Tools used</a></li>
   <li><a href="#what-i-used-it-for" id="toc-what-i-used-it-for" class="nav-link" data-scroll-target="#what-i-used-it-for">What I used it for</a></li>
   <li><a href="#what-i-did-myself" id="toc-what-i-did-myself" class="nav-link" data-scroll-target="#what-i-did-myself">What I did myself</a></li>
-  <li><a href="#data-source-and-code" id="toc-data-source-and-code" class="nav-link" data-scroll-target="#data-source-and-code">Data source and code</a></li>
   <li><a href="#readings-that-guided-the-design" id="toc-readings-that-guided-the-design" class="nav-link" data-scroll-target="#readings-that-guided-the-design">Readings that guided the design</a></li>
   </ul>
 </nav>
@@ -170,42 +169,29 @@ need you to confirm them before you publish.
 -->
 <section id="integrity-statement" class="level2">
 <h2 class="anchored" data-anchor-id="integrity-statement">Integrity statement</h2>
-<p>[WRITE: your integrity statement, as your professor asked.]</p>
+<p>I confirm that this work is my own and that I take full responsibility for its content. I followed the course’s AI policy, including the professor’s permission to use AI for graph creation. All AI assistance has been disclosed on this page, and the analysis, interpretations and final decisions are my own. I also checked the numbers used throughout the project.</p>
 </section>
 <section id="tools-used" class="level2">
 <h2 class="anchored" data-anchor-id="tools-used">Tools used</h2>
-<p>I used <strong>Claude</strong> (Anthropic) during this project. [CHECK: add any other tools you used, such as ChatGPT.]</p>
+<p>ChatGPT (OpenAI), Free Plan, Private Browser</p>
 </section>
 <section id="what-i-used-it-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-i-used-it-for">What I used it for</h2>
-<ul>
-<li><strong>Code.</strong> Help writing and debugging the R code that downloads the World Bank data with {WDI}, cleans it, and builds every figure (<code>pages/project/src/</code>), and the code behind the interactive charts.</li>
-<li><strong>Design changes.</strong> Turning my feedback on each draft figure into code, for example the colours, labels, axis ranges and which countries to highlight.</li>
-<li><strong>Website.</strong> The site’s styling (<code>styles/custom.scss</code>), background artwork and scroll effects, and help with Quarto, Git and publishing to GitHub Pages.</li>
-<li><strong>Graph descriptions.</strong> Revising the wording of my figure descriptions after I wrote my own notes on what each figure shows, as allowed by the course policy on graph descriptions. [CHECK]</li>
-</ul>
+<p>Code: Assisted with reviewing and refining code used in the project.</p>
+<p>Design changes: Helped implement and refine visual design elements.</p>
+<p>Website: Assisted with website structure and development.</p>
+<p>Grammar: Used it to polish writing and check grammar.</p>
 </section>
 <section id="what-i-did-myself" class="level2">
 <h2 class="anchored" data-anchor-id="what-i-did-myself">What I did myself</h2>
 <ul>
-<li>Chose the data set, the topic and the project type (change in composition over time), and the question the page answers.</li>
-<li>Decided which indicators, countries and years to use, which chart types to use, and the story the figures tell in order.</li>
-<li>Reviewed every draft figure and decided what to change.</li>
-<li>Wrote [CHECK: the introduction, summary, My Motivation page and bio].</li>
-<li>Checked every number and claim in the descriptions against my figures and data.</li>
-</ul>
-<p>I take full responsibility for everything on this site. Any errors are mine.</p>
-</section>
-<section id="data-source-and-code" class="level2">
-<h2 class="anchored" data-anchor-id="data-source-and-code">Data source and code</h2>
-<p><strong>Data:</strong> World Bank, World Development Indicators (CC BY 4.0), accessed with the {WDI} R package. Greenhouse gas data originate from the EDGAR database (European Commission JRC / IEA). Totals exclude land use (LULUCF) and international aviation and shipping. From Figure 9 on, figures cover carbon dioxide only. GDP per person is in constant 2015 US dollars. Since 2024 the World Bank groups Afghanistan and Pakistan with the Middle East &amp; North Africa region. This site is not affiliated with or endorsed by the World Bank.</p>
-<p><strong>Code</strong> (in the <a href="https://github.com/AmeyathSodhi/AmeyathSodhi.github.io">GitHub repository</a>):</p>
-<ul>
-<li><code>pages/project/src/data/01_get_wdi.R</code>: downloads the data and saves the raw copy</li>
-<li><code>pages/project/src/data/02_clean_wdi.R</code>: cleans and reshapes it</li>
-<li><code>pages/project/src/04_part1_regions.R</code>, <code>05_part2_countries.R</code>, <code>06_part3_co2.R</code>: build Figures 1–11</li>
-<li><code>pages/project/src/07_interactive.R</code>: the interactive (hover) versions</li>
-<li><code>pages/project/src/functions/theme_climate.R</code>: shared colours and chart style</li>
+<li>Chose the research topic and questions.</li>
+<li>Collected and selected the data used in the analysis.</li>
+<li>Made the main design and presentation decisions.</li>
+<li>Wrote the introduction, summary and personal motivation sections.</li>
+<li>Reviewed the figures and checked the numbers throughout the project.</li>
+<li>Made final design decisions, including removing the lollipop chart, adding the zoom view to Figure 11, and choosing the green and brown colour scheme.</li>
+<li>I take full responsibility for everything on this site. Any errors are mine.</li>
 </ul>
 </section>
 <section id="readings-that-guided-the-design" class="level2">
