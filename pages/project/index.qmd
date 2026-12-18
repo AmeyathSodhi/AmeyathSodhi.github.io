@@ -134,7 +134,7 @@ int09
 
 **Figure 9.** Economy vs. CO₂
 
-I was interested in whether economic growth has necessarily meant an equivalent increase in carbon dioxide emissions. Since 1990, global GDP has grown by 168%, while CO₂ emissions increased by 75%, suggesting that the global economy has become less carbon-intensive over time. The gap between the two lines becomes increasingly noticeable, meaning that each dollar of economic output is associated with less CO₂ than it was in 1990. However, emissions have continued to rise, so improvements in efficiency have not yet translated into a decline in total emissions. I wanted to take this comparison further by looking at which economic activities have contributed most to the increase in CO₂.
+I was interested in whether economic growth has necessarily meant an equivalent increase in carbon dioxide emissions. Since 1990, global GDP has grown by 168%, while CO₂ emissions increased by 75%, suggesting that the global economy has become less carbon-intensive over time. The path falls further below the dashed line over time, meaning that each dollar of economic output is associated with less CO₂ than it was in 1990. However, emissions have continued to rise, so improvements in efficiency have not yet translated into a decline in total emissions. I wanted to take this comparison further by looking at which economic activities have contributed most to the increase in CO₂.
 
 ![](/pages/project/figs/fig10_sector_growth.png){width=100% fig-alt="Dumbbell chart of world carbon dioxide emissions by sector in 1990 and 2024. Power generation rises from 7.6 to 15.3 billion tonnes, transport from 4.0 to 6.9, industrial fuel use from 3.9 to 6.4, industrial processes from 1.3 to 3.2 and fuel production from 1.7 to 2.7; buildings stay at about 3.3."}
 
@@ -156,7 +156,7 @@ int11
 
 **Figure 11.** Getting Richer vs. CO₂ Per Person
 
-For the final chart, I wanted to compare changes in income per person with changes in CO₂ emissions per person across 150 countries between 1990 and 2024. What stood out to me was that 61 countries became richer while also reducing their per-person emissions. The United States and Germany are examples of this, with GDP per person increasing while CO₂ per person fell. China and India followed a different path: both experienced substantial income growth, but their emissions per person also increased, although by a smaller multiple than their income. I used logarithmic scales to make the differences in growth rates easier to compare across countries. On the web version, you can hover over any dot or zoom in to see individual countries. One caveat is that emissions are counted where goods are produced, meaning some reductions in wealthier countries may partly reflect manufacturing moving elsewhere.
+For the final chart, I wanted to compare changes in income per person with changes in CO₂ emissions per person across 150 countries between 1990 and 2024. What stood out to me was that 61 countries became richer while also reducing their per-person emissions. China and India followed a different path: both experienced substantial income growth, but their emissions per person also increased, although by a smaller multiple than their income. On the web version, you can hover over any dot or zoom in to see individual countries. One caveat is that emissions are counted where goods are produced, meaning some reductions in wealthier countries may partly reflect manufacturing moving elsewhere.
 
 ## Summary
 

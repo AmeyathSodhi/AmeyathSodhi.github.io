@@ -121,6 +121,7 @@ fig08 <- ggplot(gas, aes(share, year_f, fill = gas)) +
        subtitle = paste0("Share of global greenhouse gas emissions by gas, ", base_year, " and ", latest,
                          ". The rest of this page focuses on carbon dioxide (CO\u2082)"),
        x = NULL, y = NULL) +
+  labs(caption = cap_ghg) +
   theme_climate() +
   theme(panel.grid.major = element_blank(),
         axis.text.x = element_blank(),
@@ -129,11 +130,15 @@ fig08 <- ggplot(gas, aes(share, year_f, fill = gas)) +
 save_fig(fig08, "fig08_gas_mix", width = 10.5, height = 4.4)
 
 # =============================================================================
-# FIG 9. The world economy grew much faster than its CO2 (line chart)
-#   - two lines: % change since 1990 in world GDP and in world CO2
+# FIG 9. The world economy grew much faster than its CO2 (connected scatter)
+#   - each dot is one year: x = % change since 1990 in world GDP,
+#     y = % change since 1990 in world CO2
 #   - same set of countries every year (those with GDP and CO2 data in
 #     every year), so the comparison is like for like
-#   - labels at the line ends replace a legend
+#   - dashed line = where the dots would sit if CO2 had grown exactly as
+#     fast as the economy; the further the path falls below it, the less
+#     CO2 per dollar of output
+#   - a few years are labelled in amber so the direction of time is clear
 # =============================================================================
 n_years  <- latest - base_year + 1
 full_ids <- ghg |>
@@ -157,27 +162,35 @@ econ_cols <- setNames(c(clim$beige, clim$rose), c("World economy (GDP)", "CO\u20
 econ_end  <- econ |> filter(year == latest) |>
   mutate(lab = paste0(series, "  +", round(pct), "%"))
 
-fig09 <- ggplot(econ, aes(year, pct, colour = series)) +
-  geom_hline(yintercept = 0, colour = clim$subtext, linewidth = 0.5) +
-  geom_line(linewidth = 1.7) +
-  geom_point(data = filter(econ, year == latest), size = 3) +
-  geom_text(data = econ_end, aes(label = lab), hjust = 0, nudge_x = 0.7,
-            size = 3.9, fontface = "bold") +
-  scale_colour_manual(values = econ_cols, guide = "none") +
+econ_path <- econ |>
+  mutate(series = ifelse(series == "World economy (GDP)", "gdp", "co2")) |>
+  pivot_wider(names_from = series, values_from = pct)
+path_years <- c(base_year, 2000, 2009, 2020, latest)
+econ_lab   <- econ_path |> filter(year %in% path_years)
+
+fig09 <- ggplot(econ_path, aes(gdp, co2)) +
+  geom_abline(slope = 1, intercept = 0, colour = clim$rule, linetype = "dashed") +
+  annotate("text", x = 64, y = 74, hjust = 1, lineheight = 0.95, size = 3.6,
+           colour = clim$subtext, label = "If CO\u2082 had grown as\nfast as the economy") +
+  geom_path(colour = clim$context, linewidth = 1) +
+  geom_point(colour = clim$context2, size = 1.8) +
+  geom_point(data = econ_lab, colour = clim$rose, size = 3.4) +
+  geom_text_repel(data = econ_lab, aes(label = year), colour = clim$text, size = 3.8,
+                  nudge_y = -8, segment.colour = NA, seed = 2) +
+  scale_x_continuous(labels = function(x) paste0("+", x, "%"),
+                     limits = c(-8, max(econ_path$gdp) * 1.05)) +
   scale_y_continuous(labels = function(x) paste0(ifelse(x > 0, "+", ""), x, "%"),
-                     expand = expansion(mult = c(0.02, 0.08))) +
-  scale_x_continuous(breaks = x_breaks, expand = expansion(add = c(0.8, 0))) +
-  coord_cartesian(xlim = c(base_year, latest), clip = "off") +
+                     limits = c(-12, 100)) +
   labs(title = paste0("Since ", base_year, ", the world economy has grown ", round(gdp_end),
                       "%, while its CO\u2082 emissions grew ", round(co2_end), "%"),
-       subtitle = paste0("Change since ", base_year, " in world GDP (constant 2015 US$) and ",
-                         "world CO\u2082 emissions, ", length(full_ids),
+       subtitle = paste0("Each dot is one year: change since ", base_year, " in world GDP (constant 2015 US$) ",
+                         "and world CO\u2082 emissions,\n", length(full_ids),
                          " countries with data for every year"),
-       x = NULL, y = NULL) +
-  theme_climate() +
-  theme(panel.grid.major.x = element_blank(),
-        plot.margin = margin(14, 250, 12, 14))
-save_fig(fig09, "fig09_economy_vs_co2", width = 10.5, height = 5.6)
+       x = "World economy (GDP), change since 1990",
+       y = "CO\u2082 emissions, change since 1990") +
+  labs(caption = cap_gdp) +
+  theme_climate()
+save_fig(fig09, "fig09_economy_vs_co2", width = 9.5, height = 6)
 
 # =============================================================================
 # FIG 10. Which sectors drove the growth in CO2 (dumbbell)
@@ -228,6 +241,7 @@ fig10 <- ggplot(sector, aes(y = sector)) +
        subtitle = paste0("World CO₂ emissions by sector, ", base_year, " (hollow) to ", latest,
                          " (filled), billion tonnes (Gt). CO₂ only; other gases not included"),
        x = NULL, y = NULL) +
+  labs(caption = cap_ghg) +
   theme_climate() +
   theme(panel.grid.major.y = element_blank(),
         axis.text.y = element_text(colour = clim$text))
@@ -309,6 +323,7 @@ fig11 <- ggplot(growth, aes(gdp_j, co2_j)) +
                          "Dots are spread slightly so overlapping countries stay visible"),
        x = "GDP per person, latest year vs. 1990",
        y = "CO\u2082 per person, latest year vs. 1990") +
+  labs(caption = cap_gdp) +
   theme_climate()
 save_fig(fig11, "fig11_growth_vs_co2", width = 9.5, height = 8)
 

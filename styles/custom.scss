@@ -235,6 +235,12 @@ main img:not(.about-image) {
     opacity: 0.85;
     &::before { content: "\2197\00a0"; }     // small arrow
   }
+  .chart-source {
+    color: $clim-muted;
+    font-size: 0.72rem;
+    margin-top: 6px;
+    opacity: 0.8;
+  }
 }
 
 // ---------------------------------------------------------------------------

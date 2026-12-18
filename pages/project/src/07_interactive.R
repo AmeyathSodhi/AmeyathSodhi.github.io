@@ -66,12 +66,14 @@ style_plot <- function(p, xaxis = list(), yaxis = list(), legend = FALSE,
 # Wraps a chart in a titled card. The title and subtitle are HTML (not part
 # of the chart), so they wrap neatly on narrow screens. alt = text for
 # screen readers.
-chart_card <- function(p, title, subtitle, alt, hint = "Hover over the chart to see exact values.") {
+chart_card <- function(p, title, subtitle, alt, hint = "Hover over the chart to see exact values.",
+                       source = cap_ghg) {
   div(class = "chart-card", role = "figure", `aria-label` = alt,
       div(class = "chart-title", title),
       div(class = "chart-subtitle", subtitle),
       p,
-      div(class = "chart-hint", hint))
+      div(class = "chart-hint", hint),
+      div(class = "chart-source", source))   # data source stays with the chart
 }
 
 fmt1 <- function(x) formatC(x, format = "f", digits = 1, big.mark = ",")
@@ -180,34 +182,44 @@ int07 <- chart_card(
                "a world average of ", fmt1(world_avg), " tonnes."))
 
 # =============================================================================
-# INT09. World economy vs. CO2 since 1990 (both values shown on hover)
+# INT09. World economy vs. CO2 since 1990 (connected scatter, one dot per year)
 # =============================================================================
-int09_plot <- plot_ly()
-for (s in unique(econ$series)) {
-  d <- econ |> filter(series == s)
-  int09_plot <- int09_plot |>
-    add_trace(data = d, x = ~year, y = ~pct, type = "scatter", mode = "lines",
-              name = s, line = list(color = econ_cols[[s]], width = 3.5),
-              hovertemplate = paste0(s, ": %{y:+.0f}%<extra></extra>"))
-}
-int09_plot <- int09_plot |>
-  style_plot(xaxis = list(title = "", dtick = 5, showgrid = FALSE),
-             yaxis = list(title = "", ticksuffix = "%", tickprefix = "+",
-                          zeroline = TRUE, zerolinecolor = clim$subtext),
-             legend = TRUE,
-             margin = list(t = 15, r = 25, b = 45, l = 60)) |>
-  layout(hovermode = "x unified")
+diag_max <- max(econ_path$gdp) * 1.05
+int09_plot <- plot_ly() |>
+  add_trace(data = econ_path, x = ~gdp, y = ~co2, type = "scatter", mode = "lines+markers",
+            line = list(color = clim$context, width = 2.5),
+            marker = list(color = clim$context2, size = 7),
+            text = ~paste0("<b>", year, "</b><br>World economy: +", round(gdp), "%<br>",
+                           "CO\u2082 emissions: ", ifelse(co2 >= 0, "+", ""), round(co2), "%"),
+            hoverinfo = "text", showlegend = FALSE) |>
+  add_trace(data = econ_lab, x = ~gdp, y = ~co2, type = "scatter", mode = "markers+text",
+            marker = list(color = clim$rose, size = 12),
+            text = ~year, textposition = "bottom center",
+            textfont = list(color = clim$text, size = 13),
+            hoverinfo = "skip", showlegend = FALSE) |>
+  style_plot(xaxis = list(title = "World economy (GDP), change since 1990", ticksuffix = "%",
+                          tickprefix = "+", range = c(-8, diag_max), zeroline = FALSE),
+             yaxis = list(title = "CO\u2082 emissions, change since 1990", ticksuffix = "%",
+                          range = c(-12, 100), zeroline = FALSE),
+             margin = list(t = 15, r = 20, b = 60, l = 70)) |>
+  layout(shapes = list(list(type = "line", x0 = 0, y0 = 0, x1 = 100, y1 = 100,
+                            line = list(color = clim$rule, dash = "dash", width = 1.5))),
+         annotations = list(list(x = 64, y = 80, xanchor = "right", showarrow = FALSE,
+                                 text = "If CO\u2082 had grown as<br>fast as the economy",
+                                 font = list(color = clim$subtext, size = 12))))
 
 int09 <- chart_card(
   int09_plot,
   title = paste0("Since ", base_year, ", the world economy has grown ", round(gdp_end),
                  "%, while its CO\u2082 emissions grew ", round(co2_end), "%"),
-  subtitle = paste0("Change since ", base_year, " in world GDP (constant 2015 US$) and world CO\u2082 ",
-                    "emissions, ", length(full_ids), " countries with data for every year"),
-  alt = paste0("Interactive line chart comparing growth in world GDP and world CO2 emissions since ",
-               base_year, ". By ", latest, " GDP is up ", round(gdp_end), " percent and CO2 up ",
-               round(co2_end), " percent."),
-  hint = "Hover anywhere to compare both lines in a given year.")
+  subtitle = paste0("Each dot is one year: change since ", base_year, " in world GDP (constant 2015 US$) ",
+                    "and world CO\u2082 emissions, ", length(full_ids), " countries with data for every year"),
+  alt = paste0("Interactive connected scatter plot. Each dot is one year from ", base_year, " to ", latest,
+               ", showing the change since ", base_year, " in world GDP against world CO2 emissions. ",
+               "The path stays below the dashed line where both would grow equally, ending at GDP up ",
+               round(gdp_end), " percent and CO2 up ", round(co2_end), " percent."),
+  hint = "Hover over a dot to see that year's numbers.",
+  source = cap_gdp)
 
 # =============================================================================
 # INT11. Richer vs. CO2 per person (hover any country)
@@ -335,4 +347,5 @@ int11 <- chart_card(
   alt = paste0("Interactive scatter plot of the change in GDP per person against the change in CO2 per ",
                "person from ", base_year, " to ", latest, " for ", n_all, " countries. ", n_dec,
                " grew richer while cutting CO2 per person."),
-  hint = "Hover over a dot for details. Click \"Zoom in\" to see every country. Double-click to reset.")
+  hint = "Hover over a dot for details. Click \"Zoom in\" to see every country. Double-click to reset.",
+  source = cap_gdp)

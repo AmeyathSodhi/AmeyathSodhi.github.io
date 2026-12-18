@@ -136,6 +136,7 @@ bar_chart <- function(d, fill_col, title, subtitle, sign_chr) {
                        breaks = seq(0, 20, 5),
                        expand = expansion(mult = c(0, 0))) +
     labs(title = title, subtitle = subtitle, x = NULL, y = NULL) +
+    labs(caption = cap_ghg) +
     theme_climate() +
     theme(panel.grid.major.y = element_blank(),
           axis.text.y = element_text(colour = clim$text, size = rel(1)))
@@ -232,6 +233,7 @@ fig05 <- ggplot(slope) +
        subtitle = paste0("Rank by total greenhouse gas emissions, ", base_year, " and ", latest,
                          ". Coloured: moved 5 or more places up (amber) or down (mint)"),
        x = NULL, y = NULL) +
+  labs(caption = cap_ghg) +
   theme_climate() +
   theme(panel.grid.major = element_blank(),
         axis.text  = element_blank())
@@ -286,6 +288,7 @@ fig06 <- ggplot(heat, aes(year_f, country)) +
                       pct_of("US", base_year), "% to ", pct_of("US", latest), "%"),
        subtitle = "Share of global greenhouse gas emissions (%) for today's 10 largest emitters",
        x = NULL, y = NULL) +
+  labs(caption = cap_ghg) +
   theme_climate() +
   theme(panel.grid.major = element_blank(),
         axis.ticks  = element_blank(),
@@ -342,10 +345,12 @@ fig07 <- ggplot(pp20, aes(t_pp, country)) +
                          latest, ", for the 20 largest emitters.\n",
                          "Amber = above the world average"),
        x = NULL, y = NULL) +
+  labs(caption = cap_ghg) +
   theme_climate() +
   theme(panel.grid.major.y = element_blank(),
         axis.text.y = element_text(colour = clim$text))
 save_fig(fig07, "fig07_emissions_per_person", width = 9.5, height = 7.5)
+
 
 # ---- Numbers behind the figures (for your own writing) ----------------------
 cat("\nFig 4a - share lost (pts):\n"); print(losers |> arrange(desc(size)))

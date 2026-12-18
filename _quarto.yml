@@ -6,6 +6,7 @@ project:
   render:
     - "index.qmd"                    # index/landing page
     - "about.qmd"                    # motivation page
+    - "now.qmd"                      # now page
     - "ai.qmd"                       # AI disclosure page
     - "pages/"                       # page files
     - "!pages/project/page01.qmd"    # don't render the template example page
@@ -22,6 +23,9 @@ website:
     left:
       - href: index.qmd
         text: "Ameyath Sodhi"
+
+      - href: now.qmd
+        text: "Now"
 
       - href: about.qmd
         text: "My Motivation"

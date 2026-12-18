@@ -93,6 +93,7 @@ fig01 <- ggplot(world_year, aes(year, gt)) +
        subtitle = paste0("Annual global greenhouse gas emissions, billion tonnes of ",
                          "CO\u2082-equivalent (Gt)"),
        x = NULL, y = NULL) +
+  labs(caption = cap_ghg) +
   theme_climate() +
   theme(panel.grid.major.x = element_blank())
 save_fig(fig01, "fig01_world_total_line", width = 10, height = 5.4)
@@ -155,6 +156,7 @@ fig02 <- ggplot(bars, aes(step, change, fill = type)) +
                          "Amber = region added emissions, mint = region cut emissions; ",
                          "the beige bar is the net change for the whole world"),
        x = NULL, y = NULL) +
+  labs(caption = cap_ghg) +
   theme_climate() +
   theme(panel.grid.major.x = element_blank(),
         axis.text.x = element_text(colour = clim$text, size = rel(0.85), lineheight = 0.95))
@@ -229,6 +231,7 @@ fig03 <- ggplot(fig02_data, aes(year, share, group = region)) +
                          base_year, "–", latest,
                          ". Labels show the change since ", base_year, " in percentage points"),
        x = NULL, y = NULL) +
+  labs(caption = cap_ghg) +
   theme_climate() +
   theme(panel.grid.major.x = element_blank(),
         plot.margin = margin(14, 230, 12, 14))

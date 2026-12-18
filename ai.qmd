@@ -4,12 +4,6 @@ toc: true
 toc-title: "On this page"
 ---
 
-<!--
-DRAFT: edit this page so it describes exactly how you used AI.
-Change or delete anything that isn't accurate. Lines marked [CHECK]
-need you to confirm them before you publish.
--->
-
 ## Integrity statement
 
 I confirm that this work is my own and that I take full responsibility for its content. I followed the course's AI policy, including the professor's permission to use AI for graph creation. All AI assistance has been disclosed on this page, and the analysis, interpretations and final decisions are my own. I also checked the numbers used throughout the project.

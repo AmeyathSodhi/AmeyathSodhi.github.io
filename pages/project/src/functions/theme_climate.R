@@ -77,6 +77,12 @@ text_on <- function(fill) {
   ifelse(lum > 0.45, clim$bg, clim$text)
 }
 
+# ---- Source captions ---------------------------------------------------------
+# Added to each figure with labs(caption = ...) so the data source stays with
+# the plot even if the image is shared on its own.
+cap_ghg <- "Source: World Bank, World Development Indicators (emissions data from EDGAR, JRC/IEA). Chart: Ameyath Sodhi"
+cap_gdp <- "Source: World Bank, World Development Indicators (GDP: World Bank; emissions: EDGAR, JRC/IEA). Chart: Ameyath Sodhi"
+
 # ---- Theme -------------------------------------------------------------------
 theme_climate <- function(base_size = 12) {
   theme_minimal(base_size = base_size, base_family = "sans") +
@@ -91,6 +97,9 @@ theme_climate <- function(base_size = 12) {
                                          lineheight = 1.15,
                                          margin = margin(b = 12)),
       plot.title.position = "plot",
+      plot.caption        = element_text(colour = clim$subtext, size = rel(0.72),
+                                         hjust = 0, margin = margin(t = 10)),
+      plot.caption.position = "plot",
       axis.text           = element_text(colour = clim$subtext),
       axis.title          = element_text(colour = clim$subtext, size = rel(0.9)),
       panel.grid.major    = element_line(colour = clim$grid, linewidth = 0.4),
