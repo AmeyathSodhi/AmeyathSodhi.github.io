@@ -237,6 +237,55 @@ fig03 <- ggplot(fig02_data, aes(year, share, group = region)) +
         plot.margin = margin(14, 230, 12, 14))
 save_fig(fig03, "fig03_region_share_lines", width = 10.5, height = 5.8)
 
+# =============================================================================
+# FIG 4. How fast each region's emissions grew (dot and interval chart)
+#   - dot = average yearly growth rate, 1990 to latest year, from a
+#     straight-line fit to the log of each region's emissions
+#   - line = 95% confidence interval for that rate (the range we can be
+#     95% confident the true trend falls in); this is the page's
+#     uncertainty chart
+#   - amber = emissions rose, mint = emissions fell (same meaning as the
+#     other figures); regions sorted from fastest to slowest
+# =============================================================================
+reg_rate <- region_year |>
+  group_by(region) |>
+  group_modify(~ {
+    m  <- lm(log(ghg) ~ year, data = .x)
+    ci <- confint(m, "year", level = 0.95)
+    tibble(rate = 100 * (exp(coef(m)[["year"]]) - 1),
+           lo   = 100 * (exp(ci[1]) - 1),
+           hi   = 100 * (exp(ci[2]) - 1))
+  }) |>
+  ungroup() |>
+  mutate(region = short_region(region),
+         dir    = ifelse(rate > 0, "Rose", "Fell"),
+         region = fct_reorder(region, rate))
+
+signed <- function(x) paste0(ifelse(x > 0, "+", ""), number(x, 0.1), "%")
+fastest <- reg_rate |> slice_max(rate, n = 1)
+
+fig04 <- ggplot(reg_rate, aes(y = region)) +
+  geom_vline(xintercept = 0, colour = clim$subtext, linewidth = 0.5) +
+  geom_errorbarh(aes(xmin = lo, xmax = hi, colour = dir), height = 0.3, linewidth = 1) +
+  geom_point(aes(x = rate, colour = dir), size = 3.8) +
+  geom_text(aes(x = pmax(hi, 0) + 0.15,
+                label = paste0(signed(rate), " a year  (", signed(lo), " to ", signed(hi), ")")),
+            hjust = 0, colour = clim$text, size = 3.5) +
+  scale_colour_manual(values = c(Rose = clim$rose, Fell = clim$fell), guide = "none") +
+  scale_x_continuous(labels = function(x) paste0(ifelse(x > 0, "+", ""), x, "%"),
+                     expand = expansion(mult = c(0.05, 0.45))) +
+  labs(title = paste0(fastest$region, "'s emissions grew fastest, about ",
+                      number(fastest$rate, 0.1), "% a year"),
+       subtitle = paste0("Average yearly change in greenhouse gas emissions by region, ", base_year, "\u2013",
+                         latest, ".\nDot = best estimate; line = range we can be 95% confident the true trend falls in"),
+       x = NULL, y = NULL) +
+  labs(caption = cap_ghg) +
+  theme_climate() +
+  theme(panel.grid.major.y = element_blank(),
+        axis.text.y = element_text(colour = clim$text))
+save_fig(fig04, "fig04_region_growth_range", width = 10, height = 5.4)
+
+
 # ---- Numbers behind the figures (for your own writing) ----------------------
 cat("\nWorld total (Gt):", number(tot_start, 0.1), "->", number(tot_end, 0.1),
     " (added", number(added, 0.1), "Gt,", growth_pct, "%)\n")

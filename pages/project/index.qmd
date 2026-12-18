@@ -76,25 +76,39 @@ int03
 
 I wanted to see how the distribution of global emissions has shifted over the past three decades. East Asia and the Pacific increased its share from 22% in 1990 to 42% in 2024, becoming the largest-emitting region in 1997. Over the same period, Europe's share fell from 35% to 15%, while North America's declined from 22% to 13%. One detail I found interesting is that North America's actual emissions barely changed, meaning its share fell largely because emissions elsewhere grew. Since these regional changes are driven by individual countries, I next broke the figures down to see which countries gained and lost the most ground.
 
+```{r, int04-chart}
+#| echo: false
+#| message: false
+#| warning: false
+
+# interactive version; the static image is still saved as
+# pages/project/figs/fig04_region_growth_range.png
+int04
+```
+
+**Figure 4.** How Fast Each Region Grew
+
+[WRITE: 3–5 sentences in your own words for a general audience. Delete this line when done.]
+
 ## Which countries drove the shift
 
 ![](/pages/project/figs/fig04a_share_losers.png){width=100% fig-alt="Bar chart of the percentage points of world emissions lost from 1990 to 2024 by countries in Europe and Central Asia and North America. The United States lost 8.3 points, Russia 4.7, Ukraine 2.7, Germany 2.6 and the United Kingdom 1.7; Poland, France and Italy each lost about 1 point, and the other countries together lost 5.4."}
 
 ![](/pages/project/figs/fig04b_share_gainers.png){width=100% fig-alt="Bar chart, on the same scale as the previous chart, of the percentage points of world emissions gained from 1990 to 2024 by countries outside Europe and Central Asia and North America. China gained 18.3 points, India 4.2 and Indonesia 1.5; Iran, Saudi Arabia, Vietnam, Brazil and Pakistan each gained under 1 point."}
 
-**Figures 4a and 4b.** Who Lost and Gained Share
+**Figures 5a and 5b.** Who Lost and Gained Share
 
 I wanted to identify which countries were behind the shift in global emissions shares, so I separated the countries that lost share from those that gained it. The United States recorded the largest decline, losing 8.3 percentage points, followed by Russia, Ukraine, Germany and the United Kingdom. On the other side, China gained 18.3 percentage points on its own, accounting for roughly two-thirds of the total share gained by countries outside Europe, Central Asia and North America. I kept both charts on the same scale so the differences could be compared directly. Seeing China's gain next to the decline in the United States made the shift in global emissions particularly clear, which led me to look at how these changes affected the rankings of the world's largest emitters.
 
 ![](/pages/project/figs/fig05_rank_slope.png){width=100% fig-alt="Slope chart of emissions rank in 1990 and 2024 for countries in the top 10 in either year. Indonesia, Iran and Saudi Arabia climbed into the top 10, while Germany fell to 12th, the UK to 21st and Ukraine to 37th."}
 
-**Figure 5.** Ranking of the Largest Emitters
+**Figure 6.** Ranking of the Largest Emitters
 
 For this chart, I focused on how the rankings of the largest emitting countries changed between 1990 and 2024. China moved from second place to first, overtaking the United States, while India also moved up to become the third-largest emitter. Some of the biggest changes came from countries that were not among the top ten in 1990, including Indonesia, Iran and Saudi Arabia, which all entered the top ten by 2024. Germany, the United Kingdom and Ukraine moved in the opposite direction, with Ukraine falling from seventh to thirty-seventh. Rankings show how countries have moved relative to one another, but they do not tell us how much each country's share actually changed, so I wanted to examine that next.
 
 ![](/pages/project/figs/fig06_country_share_heatmap.png){width=100% fig-alt="Heatmap of the share of world emissions held by today's 10 largest emitters every five years from 1990 to 2024, with the value printed in each cell and darker cells meaning a larger share. China rises from 11.8% to 30.2% and the United States falls from 19.8% to 11.5%."}
 
-**Figure 6.** Shares of Today's Top 10
+**Figure 7.** Shares of Today's Top 10
 
 I used a heatmap to look more closely at how the share of global emissions changed for the ten largest emitting countries today. China's share grew from 11.8% in 1990 to 30.2% in 2024, passing the United States around 2005. The United States went in the opposite direction, falling from 19.8% to 11.5%, while India's share roughly doubled over the same period. I also found it interesting that Russia's share was almost cut in half, with most of that decline happening during the 1990s. After looking at total emissions by country, I wanted to introduce another perspective: how much each country emits relative to its population.
 
@@ -110,7 +124,7 @@ I used a heatmap to look more closely at how the share of global emissions chang
 int07
 ```
 
-**Figure 7.** Emissions Per Person
+**Figure 8.** Emissions Per Person
 
 Looking at total emissions alone can make countries with large populations appear to be the biggest contributors, so I wanted to see how the picture changes when emissions are measured per person. The world average in 2024 was 6.4 tonnes per person, but Saudi Arabia stood at 23.8 tonnes, followed by Australia, Canada, Russia and the United States. China was also above the world average at 11 tonnes per person, while India, despite ranking third in total emissions, produced just 3 tonnes per person. In fact, 13 of the 20 largest emitting countries were above the global average. This difference between total and per-person emissions made me want to look more closely at what types of greenhouse gases account for the overall figures.
 
@@ -118,7 +132,7 @@ Looking at total emissions alone can make countries with large populations appea
 
 ![](/pages/project/figs/fig08_gas_mix.png){width=100% fig-alt="Stacked bar chart of the share of world greenhouse gas emissions by gas in 1990 and 2024. Carbon dioxide rises from 69.6% to 73.8%, methane falls from 23.3% to 18.5%, nitrous oxide falls from 5.9% to 4.8%, and F-gases rise from 1.2% to 2.9%."}
 
-**Figure 8.** Mix of Gases
+**Figure 9.** Mix of Gases
 
 Before narrowing the rest of the project to carbon dioxide, I wanted to see how much each greenhouse gas contributes to total global emissions. CO₂ made up 73.8% of emissions in 2024, up from 69.6% in 1990, which explains why I decided to focus on it in the remaining charts. Methane's share declined over the same period, although its actual emissions still increased from 7.3 to 9.5 billion tonnes. F-gases also remained a relatively small part of the total, but their share grew from 1.2% to 2.9%. With CO₂ accounting for nearly three-quarters of global greenhouse gas emissions, I next wanted to examine how its growth compares with the expansion of the world economy.
 
@@ -132,13 +146,13 @@ Before narrowing the rest of the project to carbon dioxide, I wanted to see how 
 int09
 ```
 
-**Figure 9.** Economy vs. CO₂
+**Figure 10.** Economy vs. CO₂
 
-I was interested in whether economic growth has necessarily meant an equivalent increase in carbon dioxide emissions. Since 1990, global GDP has grown by 168%, while CO₂ emissions increased by 75%, suggesting that the global economy has become less carbon-intensive over time. The path falls further below the dashed line over time, meaning that each dollar of economic output is associated with less CO₂ than it was in 1990. However, emissions have continued to rise, so improvements in efficiency have not yet translated into a decline in total emissions. I wanted to take this comparison further by looking at which economic activities have contributed most to the increase in CO₂.
+I was interested in whether economic growth has necessarily meant an equivalent increase in carbon dioxide emissions. Since 1990, global GDP has grown by 168%, while CO₂ emissions increased by 75%, suggesting that the global economy has become less carbon-intensive over time. The path falls further below the dashed line over time, meaning each dollar of economic output produces less CO₂ than in 1990, although total emissions have still kept rising. The line briefly doubles back twice, in 2009 and 2020, when the financial crisis and the COVID-19 pandemic shrank both the economy and emissions for a year before both rebounded. I wanted to take this comparison further by looking at which economic activities have contributed most to the increase in CO₂.
 
 ![](/pages/project/figs/fig10_sector_growth.png){width=100% fig-alt="Dumbbell chart of world carbon dioxide emissions by sector in 1990 and 2024. Power generation rises from 7.6 to 15.3 billion tonnes, transport from 4.0 to 6.9, industrial fuel use from 3.9 to 6.4, industrial processes from 1.3 to 3.2 and fuel production from 1.7 to 2.7; buildings stay at about 3.3."}
 
-**Figure 10.** CO₂ by Sector
+**Figure 11.** CO₂ by Sector
 
 I broke global CO₂ emissions down by sector to understand where the increase has actually come from. Power generation stands out, with emissions doubling from 7.6 billion tonnes in 1990 to 15.3 billion tonnes in 2024, accounting for almost half of the total increase. Transport and industrial fuel use also contributed considerably, while emissions from buildings remained relatively unchanged at around 3.3 billion tonnes. I found the scale of the increase in power generation particularly interesting, especially when thinking about the role of electricity in the transition to more sustainable technologies. This left me with one final question: have countries been able to grow their economies without increasing their emissions per person?
 
@@ -154,7 +168,7 @@ I broke global CO₂ emissions down by sector to understand where the increase h
 int11
 ```
 
-**Figure 11.** Getting Richer vs. CO₂ Per Person
+**Figure 12.** Getting Richer vs. CO₂ Per Person
 
 For the final chart, I wanted to compare changes in income per person with changes in CO₂ emissions per person across 150 countries between 1990 and 2024. What stood out to me was that 61 countries became richer while also reducing their per-person emissions. China and India followed a different path: both experienced substantial income growth, but their emissions per person also increased, although by a smaller multiple than their income. On the web version, you can hover over any dot or zoom in to see individual countries. One caveat is that emissions are counted where goods are produced, meaning some reductions in wealthier countries may partly reflect manufacturing moving elsewhere.
 

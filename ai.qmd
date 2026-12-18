@@ -30,7 +30,7 @@ Grammar: Used it to polish writing and check grammar.
 - Made the main design and presentation decisions.
 - Wrote the introduction, summary and personal motivation sections.
 - Reviewed the figures and checked the numbers throughout the project.
-- Made final design decisions, including removing the lollipop chart, adding the zoom view to Figure 11, and choosing the green and brown colour scheme.
+- Made final design decisions, including removing the lollipop chart, adding the zoom view to Figure 12, and choosing the green and brown colour scheme.
 - I take full responsibility for everything on this site. Any errors are mine.
 
 

@@ -139,6 +139,41 @@ int03 <- chart_card(
   hint = "Hover for exact shares. Click a region in the legend to hide or show it.")
 
 # =============================================================================
+# INT04. Yearly growth by region with its 95% range (hover shows the range)
+# =============================================================================
+reg_rate_i <- reg_rate |> arrange(rate) |>
+  mutate(col = ifelse(dir == "Rose", clim$rose, clim$fell),
+         region_chr = sub("N. Africa, ", "N. Africa,<br>", as.character(region)),   # wrap the longest name
+         tip = paste0("<b>", region_chr, "</b><br>",
+                      "Best estimate: ", signed(rate), " a year<br>",
+                      "95% range: ", signed(lo), " to ", signed(hi)))
+
+int04_plot <- plot_ly(reg_rate_i, y = ~region_chr, x = ~rate, type = "scatter", mode = "markers",
+                      marker = list(color = ~col, size = 13),
+                      error_x = list(type = "data", symmetric = FALSE,
+                                     array = ~hi - rate, arrayminus = ~rate - lo,
+                                     color = clim$subtext, thickness = 2.5, width = 7),
+                      text = ~tip, hoverinfo = "text", showlegend = FALSE) |>
+  style_plot(xaxis = list(title = "", ticksuffix = "%", zeroline = TRUE,
+                          zerolinecolor = clim$subtext, zerolinewidth = 1.5),
+             yaxis = list(title = "", showgrid = FALSE, automargin = TRUE,
+                          categoryorder = "array", categoryarray = reg_rate_i$region_chr),
+             margin = list(t = 10, r = 20, b = 40, l = 10))
+
+int04 <- chart_card(
+  int04_plot,
+  title = paste0(fastest$region, "'s emissions grew fastest, about ",
+                 number(fastest$rate, 0.1), "% a year"),
+  subtitle = paste0("Average yearly change in greenhouse gas emissions by region, ", base_year, "\u2013",
+                    latest, ". Dot = best estimate; line = range we can be 95% confident the true trend falls in"),
+  alt = paste0("Interactive dot chart with interval lines of average yearly growth in greenhouse gas ",
+               "emissions by region, ", base_year, " to ", latest, ". ",
+               paste0(as.character(reg_rate_i$region)[order(-reg_rate_i$rate)], " ",
+                      signed(reg_rate_i$rate[order(-reg_rate_i$rate)]), " a year",
+                      collapse = "; "), "."),
+  hint = "Hover over a dot or line to see the exact range.")
+
+# =============================================================================
 # INT07. Emissions per person for the 20 largest emitters
 # =============================================================================
 pp_df <- pp20 |>
