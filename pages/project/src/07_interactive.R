@@ -215,6 +215,7 @@ int09 <- chart_card(
 #     in the static version to separate overlapping dots
 #   - taller chart, smaller see-through dots with outlines, so dots that
 #     overlap stay visible
+#   - the 12 largest emitters are ringed and labelled
 #   - two buttons: "All countries" and "Zoom in"
 #     (most countries sit between x1 and x3.5); the zoomed view labels
 #     every country. Readers can also drag a box to zoom; double-click resets
@@ -228,13 +229,30 @@ gr <- growth |>
                         "CO\u2082 per person: ", fmt1(t_pp_start), " t \u2192 ", fmt1(t_pp_end),
                         " t (", fmt1(ghg_x), "\u00d7)"))
 
-# Full view: the largest emitters labelled (four inside the crowded
-# cluster are left unlabelled here; they are labelled in the zoomed view)
-lab_big <- gr |>
-  filter(iso3c %in% label_ids, !country %in% c("Japan", "Russia", "Canada", "Mexico")) |>
-  mutate(pos = case_when(country == "US"      ~ "middle right",
-                         country == "Germany" ~ "bottom center",
-                         TRUE                 ~ "top center"))
+# The 12 largest emitters are highlighted with a ring and labelled. Five of
+# them sit almost on top of each other, so their labels are moved out with a
+# short pointer line (offsets in pixels). Annotations on log axes take log10
+# positions.
+lab_big <- gr |> filter(iso3c %in% label_ids)
+
+pointer <- list(Canada  = c(-55, -38), Russia = c(45, -40), Japan = c(-70, 12),
+                US      = c(55, 8),    Germany = c(-60, 30))
+
+big_annotations <- lapply(seq_len(nrow(lab_big)), function(i) {
+  r <- lab_big[i, ]
+  base <- list(x = log10(r$gdp_x), y = log10(r$ghg_x), xref = "x", yref = "y",
+               text = paste0("<b>", r$country, "</b>"),
+               font = list(color = "#FFF8EC", size = 12.5))
+  if (r$country %in% names(pointer)) {
+    off <- pointer[[r$country]]
+    c(base, list(showarrow = TRUE, ax = off[1], ay = off[2], arrowhead = 0,
+                 arrowwidth = 1, arrowcolor = "rgba(255,248,236,0.6)", standoff = 9))
+  } else if (r$country == "Saudi Arabia") {
+    c(base, list(showarrow = FALSE, xanchor = "right", xshift = -12))
+  } else {
+    c(base, list(showarrow = FALSE, yanchor = "bottom", yshift = 9))
+  }
+})
 
 # Axis ranges (log10 units) for the two views
 full_x <- log10(range(gr$gdp_x) * c(0.85, 1.2))
@@ -248,6 +266,10 @@ lab_all <- gr |>
 
 dot_line <- list(color = "rgba(243,239,230,0.55)", width = 0.8)
 
+quad_label <- list(x = log10(max(gr$gdp_x)), y = log10(0.3), xref = "x", yref = "y",
+                   text = "<b>Richer, and lower CO\u2082 per person</b>", showarrow = FALSE,
+                   xanchor = "right", font = list(color = clim$fell, size = 12))
+
 int11_plot <- plot_ly(height = 680) |>
   add_markers(data = filter(gr, !decoup), x = ~gdp_x, y = ~ghg_x, name = "Everyone else",
               marker = list(color = clim$context2, size = 8, opacity = 0.7, line = dot_line),
@@ -256,10 +278,11 @@ int11_plot <- plot_ly(height = 680) |>
               name = "Richer, and lower CO\u2082 per person",
               marker = list(color = clim$fell, size = 8, opacity = 0.8, line = dot_line),
               text = ~hover, hoverinfo = "text") |>
-  # trace 3: labels for the full view
-  add_text(data = lab_big, x = ~gdp_x, y = ~ghg_x, text = ~country, textposition = ~pos,
-           textfont = list(color = clim$text, size = 12), hoverinfo = "none",
-           showlegend = FALSE, visible = TRUE) |>
+  # trace 3: rings around the 12 largest emitters (shown in both views)
+  add_markers(data = lab_big, x = ~gdp_x, y = ~ghg_x, name = "12 largest emitters",
+              marker = list(symbol = "circle-open", size = 17, color = "#FFF8EC",
+                            line = list(color = "#FFF8EC", width = 2)),
+              text = ~hover, hoverinfo = "text") |>
   # trace 4: labels for every country in the zoomed view (hidden at first)
   add_text(data = lab_all, x = ~gdp_x, y = ~ghg_x, text = ~country, textposition = "top center",
            textfont = list(color = "rgba(243,239,230,0.85)", size = 9.5), hoverinfo = "none",
@@ -288,10 +311,7 @@ int11_plot <- plot_ly(height = 680) |>
            line = list(color = clim$rule, width = 1)),
       list(type = "line", xref = "paper", yref = "y", x0 = 0, x1 = 1, y0 = 1, y1 = 1,
            line = list(color = clim$rule, width = 1))),
-    annotations = list(
-      list(x = log10(max(gr$gdp_x)), y = log10(0.3), xref = "x", yref = "y",
-           text = "<b>Richer, and lower CO\u2082 per person</b>", showarrow = FALSE,
-           xanchor = "right", font = list(color = clim$fell, size = 12))),
+    annotations = c(list(quad_label), big_annotations),
     updatemenus = list(list(
       type = "buttons", direction = "right", x = 0, y = 1.09, xanchor = "left", yanchor = "bottom",
       showactive = TRUE, bgcolor = clim$beige, bordercolor = clim$brown,
@@ -299,10 +319,12 @@ int11_plot <- plot_ly(height = 680) |>
       buttons = list(
         list(label = "All countries", method = "update",
              args = list(list(visible = list(TRUE, TRUE, TRUE, FALSE)),
-                         list(xaxis.range = full_x, yaxis.range = full_y))),
+                         list(xaxis.range = full_x, yaxis.range = full_y,
+                              annotations = c(list(quad_label), big_annotations)))),
         list(label = "Zoom in", method = "update",
-             args = list(list(visible = list(TRUE, TRUE, FALSE, TRUE)),
-                         list(xaxis.range = zoom_x, yaxis.range = zoom_y)))))))
+             args = list(list(visible = list(TRUE, TRUE, TRUE, TRUE)),
+                         list(xaxis.range = zoom_x, yaxis.range = zoom_y,
+                              annotations = list(quad_label))))))))
 
 int11 <- chart_card(
   int11_plot,
@@ -313,5 +335,4 @@ int11 <- chart_card(
   alt = paste0("Interactive scatter plot of the change in GDP per person against the change in CO2 per ",
                "person from ", base_year, " to ", latest, " for ", n_all, " countries. ", n_dec,
                " grew richer while cutting CO2 per person."),
-  hint = paste0("Hover over any dot for that country's numbers. Use \"Zoom in\" ",
-                "to spread out and label the crowded middle, or drag a box to zoom; double-click to reset."))
+  hint = "Hover over a dot for details. Click \"Zoom in\" to see every country. Double-click to reset.")
